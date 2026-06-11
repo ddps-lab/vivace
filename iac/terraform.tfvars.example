@@ -1,0 +1,18 @@
+# Copy to terraform.tfvars and adjust.
+
+aws_region = "us-west-2"
+# aws_profile = "your-profile"     # omit to use the default credential chain
+
+project_name = "vivace"
+environment  = "artifact"
+
+# Globally unique bucket; created by this module. Cold datasets are staged
+# here by scripts/stage_s3_inputs.sh after `terraform apply`.
+s3_bucket_name = "vivace-artifact-data-CHANGE-ME"
+
+# Paper configuration. The final 3-dataset campaign runs mappers at 5120 MB;
+# the motivation experiment uses 3072 MB.
+coordinator_memory_mb    = 3072
+default_worker_memory_mb = "5120"
+worker_memory_tiers_mb   = ["1024", "1769", "3072", "5120", "5308", "10240"]
+max_poller_concurrency   = 300

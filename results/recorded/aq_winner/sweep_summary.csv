@@ -1,0 +1,12 @@
+system,runtime_mode,cohort_k,ok_repeats,e2e_wall_s_median,exchange_bytes_median,cost_usd_median,prepare_tasks,reduce_tasks,reducer_count,prepared_rows_median,partitioned_rows_median,max_memory_used_mb_median,note,client_e2e_wall_s_median,full_service_cost_usd_median,worker_count_median,all_equivalent,task_attempt_count_median,stage_expected_task_total_median
+generic_cohort_hash,lambada_like_remote,100,3,3.613,113550,0.00036168142240000005,12,1,8,7200,7200,368,,,,,,,
+generic_cohort_hash,lambada_like_remote,1000,3,12.814,675813,0.0007458033429999999,12,1,8,72000,72000,729,,,,,,,
+generic_cohort_hash,lambada_like_remote,10000,3,153.761,5158641,0.020503088795599998,12,1,8,720000,720000,4420,reduce OOM at 3072MB; measured with 10240MB reducer,,,,,,
+generic_time_range,lambada_like_remote,100,3,3.497,340193,0.0007148828384,12,8,8,7200,15574,722,,,,,,,
+generic_time_range,lambada_like_remote,1000,3,5.635,1552546,0.0012076453022,12,8,8,72000,155797,722,,,,,,,
+generic_time_range,lambada_like_remote,10000,3,34.034,11315618,0.007154955038600001,12,8,8,720000,1558049,1265,,,,,,,
+vivace_async_dag,async_dag_remote,100,3,2.023,25200,0.000566202445,,,,,,,,3.011,0.0008672329234,12,True,13.0,13.0
+vivace_async_dag,async_dag_remote,1000,3,6.14,90462,0.003055747146,,,,,,,,7.373,0.003988818345600001,48,True,49.0,49.0
+vivace_async_dag,async_dag_remote,10000,3,130.549,439560,0.019258089256,,,,,,,first 3 repeats; tail-contaminated,132.386,0.027943425326800005,192,True,242.0,241.0
+vivace_async_dag,async_dag_remote,10000,5,131.213,439560,0.018912554195000004,,,,,,,all repeats,133.199,0.027656770435200005,192,True,249.0,241.0
+vivace_async_dag_retry_free,async_dag_remote,10000,2,15.641,439560,0.018789353579000002,,,,,,,retry-free repeats,17.582,0.0229038418788,192,True,241.0,241.0

@@ -1,0 +1,89 @@
+{
+  "build": {
+    "entrypoint": "datasets/benchmark/spotlake_aws/build.py",
+    "mode": "wrapper",
+    "remote_required": false
+  },
+  "bundle_status": "complete",
+  "completion_gates": {
+    "build_py": true,
+    "content_hashes": true,
+    "deterministic_rebuild": "checked_existing_2026-06-06",
+    "local_exactness_all_equivalent": true,
+    "manifest_json": true,
+    "source_md": true
+  },
+  "dataset_id": "spotlake_aws",
+  "forms": {
+    "icp": {
+      "A_byte": 53468590.083333336,
+      "A_row": 9479146.666666666,
+      "A_source": "rows_and_bytes_divided_by_atom_count",
+      "atom_count": 12,
+      "bytes": 641623081,
+      "content_hash_sha256": "68ad0606f682ceab4c8e3bbdec0083b7649c83b71cb1f0c3705561b4ffe0a940",
+      "files": 12,
+      "layout": "monthly atom-closed INTERVAL parquet",
+      "layout_manifest": "experiments/eval_figures/02_athena_vivace_async_window_average/storage/icp_ref_normalized/vivace_cold_layout.json",
+      "layout_manifest_sha256": "ee257f7289d62c41ab69f7e5adddb850b011d0d407a78f8b304855d3759f7ddf",
+      "notes": "ICP-normalized monthly interval files cover the campaign window. The campaign root uses a dedicated S3 prefix with vivace_cold_layout metadata.",
+      "root": "experiments/eval_figures/02_athena_vivace_async_window_average/storage/icp_ref_normalized",
+      "rows": 113749760,
+      "s3_root": "s3://vivace-spotlake-data/experiments/benchmark_campaign/spotlake_aws/icp_202503_202603",
+      "shard_count": 12,
+      "shard_count_source": "physical parquet file count under root",
+      "status": "local_exactness_verified",
+      "storage_manifest": "datasets/benchmark/spotlake_aws/layouts/icp_storage_manifest.json",
+      "storage_manifest_sha256": "2603c7a117cdf8702e0847462ac76c133c24666a900d2d47917edd4ee5704288"
+    },
+    "scd2": {
+      "A_byte": 53322566.75,
+      "A_row": 9452065.833333334,
+      "A_source": "rows_and_bytes_divided_by_atom_count",
+      "athena_s3_root": "s3://vivace-spotlake-data/experiments/benchmark_campaign/spotlake_aws/scd2_hive_202503_202603",
+      "atom_count": 12,
+      "bytes": 639870801,
+      "content_hash_sha256": "0980098f577e25c86393407b50e9741f48f0a0a7839376ef865e94c8c8fe187c",
+      "files": 12,
+      "layout": "flat valid-from natural SCD2 parquet by source month",
+      "layout_manifest": "datasets/benchmark/spotlake_aws/layouts/scd2_storage_manifest.json",
+      "layout_manifest_sha256": "7cdb0d6b6c5c9d22a44a668819b9f689ff3f3adc0c26a535690c37fabb5f0558",
+      "notes": "Exactness root is generated from the same ICP corpus used by the reference. Athena uses a server-side copied Hive source_month staging prefix with identical monthly parquet payloads. Legacy bounded SCD2 measurement root is tracked under diagnostics.",
+      "root": "experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_always_on/staging_local/scd2",
+      "rows": 113424790,
+      "s3_root": "s3://vivace-spotlake-data/experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_natural_scd2_source_202503_202603/",
+      "shard_count": 12,
+      "shard_count_source": "physical parquet file count under root",
+      "status": "local_exactness_verified",
+      "storage_manifest": "datasets/benchmark/spotlake_aws/layouts/scd2_storage_manifest.json",
+      "storage_manifest_sha256": "7cdb0d6b6c5c9d22a44a668819b9f689ff3f3adc0c26a535690c37fabb5f0558"
+    }
+  },
+  "p1_status": "complete",
+  "query_options": {
+    "path": "experiments/eval_figures/02_athena_vivace_async_window_average/config/query_options_aws_10query_eval.json",
+    "status": "ready"
+  },
+  "schema_version": 1,
+  "source": {
+    "license": "public research dataset",
+    "local_references": [
+      "src/vivace_olap/core/config.py",
+      "experiments/eval_figures/02_athena_vivace_async_window_average/"
+    ],
+    "public_urls": [
+      "s3://vivace-spotlake-data/aws",
+      "s3://vivace-spotlake-data/experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_natural_scd2_source_202503_202603/"
+    ]
+  },
+  "title": "SpotLake AWS spot market history",
+  "verification": {
+    "method": "scripts/run_local_correctness.sh reproduces the ten-query SCD2-vs-ICP single-process oracle for this bundle",
+    "oracle": "SCD2 single-process compute_query_results",
+    "status": "local_scd2_vs_icp_all_equivalent"
+  },
+  "window": {
+    "end": "2026-03-01T00:00:00Z",
+    "start": "2025-03-01T00:00:00Z"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "build": {
+    "entrypoint": "datasets/benchmark/wiki/build.py",
+    "last_materialization": {
+      "atom": "month",
+      "carry_in_partition": "source_month=2026-03",
+      "end": "2026-06-01T00:00:00Z",
+      "periods": 3,
+      "revision_source_root": "datasets/EXTERNAL_TEMPORAL_DATASETS/MEDIAWIKI_HISTORY/derived/revision_size/forms_enwiki_202208_202605_halfmonth/scd2",
+      "start": "2026-03-01T00:00:00Z"
+    },
+    "last_materialization_summary": "datasets/EXTERNAL_TEMPORAL_DATASETS/MEDIAWIKI_HISTORY/derived/revision_size/forms_enwiki_202603_202605_month/materialization_summary.json",
+    "last_materialization_summary_sha256": "8908ebb5653260f342ff946a91db897e27be2c138b28372b57155c82e1c72885",
+    "mode": "campaign_bounded_month_builder",
+    "reuses": [
+      "datasets/EXTERNAL_TEMPORAL_DATASETS/MEDIAWIKI_HISTORY/derived/revision_size/forms_enwiki_202208_202605_halfmonth/scd2"
+    ]
+  },
+  "bundle_status": "complete",
+  "completion_gates": {
+    "build_py": true,
+    "content_hashes": true,
+    "deterministic_rebuild": "checked_existing_2026-06-06",
+    "local_exactness_all_equivalent": true,
+    "manifest_json": true,
+    "source_md": true
+  },
+  "dataset_id": "wiki_enwiki_revision_size",
+  "forms": {
+    "icp": {
+      "A_byte": 704236199.3333334,
+      "A_row": 46082759.333333336,
+      "A_source": "rows_and_bytes_divided_by_atom_count",
+      "atom_count": 3,
+      "bytes": 2112708598,
+      "campaign_window_files": 3,
+      "content_hash_sha256": "68e5959dc1e0cfd6734c09995a615ef3ee53928c6b52e708c4e4684f8eca7c20",
+      "files": 3,
+      "layout": "month atom-closed INTERVAL parquet",
+      "layout_manifest": "datasets/EXTERNAL_TEMPORAL_DATASETS/MEDIAWIKI_HISTORY/derived/revision_size/forms_enwiki_202603_202605_month/interval/vivace_cold_layout.json",
+      "layout_manifest_sha256": "d75c6ce24176701bda4eac16a519895b07849cf510c1b141dd73fe46a52f4bec",
+      "root": "datasets/EXTERNAL_TEMPORAL_DATASETS/MEDIAWIKI_HISTORY/derived/revision_size/forms_enwiki_202603_202605_month/interval",
+      "rows": 138248278,
+      "s3_root": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/mediawiki_history/revision_size/forms_enwiki_202603_202605_month/interval",
+      "shard_count": 3,
+      "shard_count_source": "physical parquet file count under root",
+      "status": "local_exactness_verified",
+      "storage_manifest": "datasets/benchmark/wiki/layouts/icp_storage_manifest.json",
+      "storage_manifest_sha256": "646b3ed03a79ac9da215effe541c9021258160efb07b458ca57a17bd3cf8f5f1"
+    },
+    "scd2": {
+      "A_byte": 378968750.3333333,
+      "A_row": 18780131.0,
+      "A_source": "rows_and_bytes_divided_by_atom_count",
+      "atom_count": 3,
+      "bytes": 1136906251,
+      "content_hash_sha256": "7e43b170509c2c7c894d8c4e5b46dce0f4d2167978695920d0ddf82afe5964ca",
+      "files": 3,
+      "layout": "campaign-bounded SCD2, source_month partitions, 2026-03 carry-in included",
+      "layout_manifest": "datasets/benchmark/wiki/layouts/scd2_storage_manifest.json",
+      "layout_manifest_sha256": "13443962e798a1da14b6ea0ceeeed3b2199ed96ac8e3060744198fe8e9049f7c",
+      "root": "datasets/EXTERNAL_TEMPORAL_DATASETS/MEDIAWIKI_HISTORY/derived/revision_size/forms_enwiki_202603_202605_month/scd2",
+      "rows": 56340393,
+      "s3_root": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/mediawiki_history/revision_size/forms_enwiki_202603_202605_month/scd2",
+      "shard_count": 3,
+      "shard_count_source": "physical parquet file count under root",
+      "status": "local_exactness_verified",
+      "storage_manifest": "datasets/benchmark/wiki/layouts/scd2_storage_manifest.json",
+      "storage_manifest_sha256": "13443962e798a1da14b6ea0ceeeed3b2199ed96ac8e3060744198fe8e9049f7c"
+    }
+  },
+  "p1_status": "complete",
+  "query_options": {
+    "path": "experiments/external_temporal_datasets/mediawiki_history/revision_size_full/wiki_query_options_10query_eval.json",
+    "status": "ready"
+  },
+  "schema_version": 1,
+  "source": {
+    "license": "Creative Commons CC0 public domain dedication (MediaWiki History analytics dataset)",
+    "local_references": [
+      "datasets/EXTERNAL_TEMPORAL_DATASETS/MEDIAWIKI_HISTORY/",
+      "experiments/external_temporal_datasets/mediawiki_history/revision_size_full/"
+    ],
+    "public_urls": [
+      "https://dumps.wikimedia.org/other/mediawiki_history/",
+      "s3://vivace-spotlake-data/experiments/external_temporal_datasets/mediawiki_history/revision_size/forms_enwiki_202603_202605_month"
+    ]
+  },
+  "title": "English Wikipedia revision-size history",
+  "verification": {
+    "dataset_runtime_id": "wikipedia_revision_size_campaign_202603_202605_month",
+    "method": "scripts/run_local_correctness.sh reproduces the ten-query SCD2-vs-ICP single-process oracle for this bundle",
+    "oracle": "SCD2 single-process compute_query_results",
+    "status": "local_scd2_vs_icp_all_equivalent"
+  },
+  "window": {
+    "end": "2026-06-01T00:00:00Z",
+    "start": "2026-03-01T00:00:00Z"
+  }
+}

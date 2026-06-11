@@ -1,0 +1,97 @@
+{
+  "A_byte": 53899009.416666664,
+  "A_row": 12355226.5,
+  "A_source": "rows_and_bytes_divided_by_atom_count",
+  "athena_s3_root": null,
+  "atom_count": 12,
+  "bytes": 646788113,
+  "content_hash_sha256": "57ae85c4728d910fd6d1010559db0c96c7b1db1b25311dec7ee07c0f60b4caa3",
+  "dataset_id": "caiso_dam_lmp",
+  "form": "icp",
+  "logical_layout_manifest": "datasets/EXTERNAL_TEMPORAL_DATASETS/POWER_MARKETS/caiso_oasis/derived/benchmark_campaign_202504_202604/interval/vivace_cold_layout.json",
+  "logical_layout_manifest_sha256": "99062c096576b744c48457a8eb5786a84f2fdb05d883149f7f0f34a8d1b03cf0",
+  "root": "datasets/EXTERNAL_TEMPORAL_DATASETS/POWER_MARKETS/caiso_oasis/derived/benchmark_campaign_202504_202604/interval",
+  "rows": 148262718,
+  "s3_root": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/power_markets/caiso_oasis/benchmark_campaign_202504_202604/interval",
+  "schema_version": 1,
+  "shard_count": 12,
+  "shard_count_source": "physical parquet file count under root",
+  "shards": [
+    {
+      "atom_id": "atom_00",
+      "bytes": 56906541,
+      "local_path": "datasets/EXTERNAL_TEMPORAL_DATASETS/POWER_MARKETS/caiso_oasis/derived/benchmark_campaign_202504_202604/interval/atom_00_INTERVAL.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/power_markets/caiso_oasis/benchmark_campaign_202504_202604/interval/atom_00_INTERVAL.parquet"
+    },
+    {
+      "atom_id": "atom_01",
+      "bytes": 56570652,
+      "local_path": "datasets/EXTERNAL_TEMPORAL_DATASETS/POWER_MARKETS/caiso_oasis/derived/benchmark_campaign_202504_202604/interval/atom_01_INTERVAL.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/power_markets/caiso_oasis/benchmark_campaign_202504_202604/interval/atom_01_INTERVAL.parquet"
+    },
+    {
+      "atom_id": "atom_02",
+      "bytes": 53857314,
+      "local_path": "datasets/EXTERNAL_TEMPORAL_DATASETS/POWER_MARKETS/caiso_oasis/derived/benchmark_campaign_202504_202604/interval/atom_02_INTERVAL.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/power_markets/caiso_oasis/benchmark_campaign_202504_202604/interval/atom_02_INTERVAL.parquet"
+    },
+    {
+      "atom_id": "atom_03",
+      "bytes": 54174196,
+      "local_path": "datasets/EXTERNAL_TEMPORAL_DATASETS/POWER_MARKETS/caiso_oasis/derived/benchmark_campaign_202504_202604/interval/atom_03_INTERVAL.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/power_markets/caiso_oasis/benchmark_campaign_202504_202604/interval/atom_03_INTERVAL.parquet"
+    },
+    {
+      "atom_id": "atom_04",
+      "bytes": 51368177,
+      "local_path": "datasets/EXTERNAL_TEMPORAL_DATASETS/POWER_MARKETS/caiso_oasis/derived/benchmark_campaign_202504_202604/interval/atom_04_INTERVAL.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/power_markets/caiso_oasis/benchmark_campaign_202504_202604/interval/atom_04_INTERVAL.parquet"
+    },
+    {
+      "atom_id": "atom_05",
+      "bytes": 53958593,
+      "local_path": "datasets/EXTERNAL_TEMPORAL_DATASETS/POWER_MARKETS/caiso_oasis/derived/benchmark_campaign_202504_202604/interval/atom_05_INTERVAL.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/power_markets/caiso_oasis/benchmark_campaign_202504_202604/interval/atom_05_INTERVAL.parquet"
+    },
+    {
+      "atom_id": "atom_06",
+      "bytes": 57554422,
+      "local_path": "datasets/EXTERNAL_TEMPORAL_DATASETS/POWER_MARKETS/caiso_oasis/derived/benchmark_campaign_202504_202604/interval/atom_06_INTERVAL.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/power_markets/caiso_oasis/benchmark_campaign_202504_202604/interval/atom_06_INTERVAL.parquet"
+    },
+    {
+      "atom_id": "atom_07",
+      "bytes": 53022227,
+      "local_path": "datasets/EXTERNAL_TEMPORAL_DATASETS/POWER_MARKETS/caiso_oasis/derived/benchmark_campaign_202504_202604/interval/atom_07_INTERVAL.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/power_markets/caiso_oasis/benchmark_campaign_202504_202604/interval/atom_07_INTERVAL.parquet"
+    },
+    {
+      "atom_id": "atom_08",
+      "bytes": 51305165,
+      "local_path": "datasets/EXTERNAL_TEMPORAL_DATASETS/POWER_MARKETS/caiso_oasis/derived/benchmark_campaign_202504_202604/interval/atom_08_INTERVAL.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/power_markets/caiso_oasis/benchmark_campaign_202504_202604/interval/atom_08_INTERVAL.parquet"
+    },
+    {
+      "atom_id": "atom_09",
+      "bytes": 50037725,
+      "local_path": "datasets/EXTERNAL_TEMPORAL_DATASETS/POWER_MARKETS/caiso_oasis/derived/benchmark_campaign_202504_202604/interval/atom_09_INTERVAL.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/power_markets/caiso_oasis/benchmark_campaign_202504_202604/interval/atom_09_INTERVAL.parquet"
+    },
+    {
+      "atom_id": "atom_10",
+      "bytes": 51665968,
+      "local_path": "datasets/EXTERNAL_TEMPORAL_DATASETS/POWER_MARKETS/caiso_oasis/derived/benchmark_campaign_202504_202604/interval/atom_10_INTERVAL.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/power_markets/caiso_oasis/benchmark_campaign_202504_202604/interval/atom_10_INTERVAL.parquet"
+    },
+    {
+      "atom_id": "atom_11",
+      "bytes": 56367133,
+      "local_path": "datasets/EXTERNAL_TEMPORAL_DATASETS/POWER_MARKETS/caiso_oasis/derived/benchmark_campaign_202504_202604/interval/atom_11_INTERVAL.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/power_markets/caiso_oasis/benchmark_campaign_202504_202604/interval/atom_11_INTERVAL.parquet"
+    }
+  ],
+  "window": {
+    "end": "2026-04-01T00:00:00Z",
+    "start": "2025-04-01T00:00:00Z"
+  }
+}

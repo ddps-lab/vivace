@@ -1,0 +1,28 @@
+{
+  "col_bytes_mib": {
+    "From": 100.752,
+    "To": 93.52,
+    "atom_end": 0.031,
+    "atom_start": 0.031,
+    "is_anon": 1.032,
+    "is_minor": 6.662,
+    "page_id": 146.731,
+    "pk_bucket": 0.037,
+    "size": 125.167,
+    "title": 514.247
+  },
+  "file_bytes": 1037048936,
+  "file_mib": 989.01,
+  "out_file": "datasets/benchmark/final_sorted_20260607/wiki_enwiki_revision_size/icp/2026-03_2026-06_INTERVAL.parquet",
+  "pk_bucket_column": "pk_bucket",
+  "pk_bucket_count": 1024,
+  "pk_bucket_method": "single_int_pk_mod",
+  "pk_bucket_sort_columns": [
+    "pk_bucket",
+    "page_id",
+    "From",
+    "To"
+  ],
+  "row_groups": 459,
+  "rows": 56340393
+}

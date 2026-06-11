@@ -1,0 +1,95 @@
+schema_version: 1
+suite:
+  id: paper_quick
+  run_policy: paper_quick
+  description: Local-only practical workloads for iteration before any Lambda spend.
+workloads:
+  - id: pq1_aws_cheap_capacity_30d
+    title: Cheap capacity market-depth query
+    family: practical
+    domain: spotlake
+    engine: vivace_olap
+    dataset: aws
+    query_spec: default
+    threshold_profile: fixed_business_v1
+    queries: [q1, q4]
+    claims: [practical_capacity_query, exact_market_depth_timeline]
+    triggers: [paper_quick]
+    window:
+      start: "2024-06-01"
+      end: "2024-07-01"
+    execution:
+      target: coordinator_local
+      backend: interval
+      chunking_strategy: monthly
+      memory_mb: 3072
+      max_workers: 1
+      compare_reference: true
+      data_mode: local
+    guards:
+      require_local_cache: true
+      allow_s3_reference: false
+      max_runtime_s: 120
+      max_invokes: 0
+      max_estimated_cost_usd: 0
+    labels: [practical, local_only]
+
+  - id: pq2_aws_safe_cheap_90d
+    title: Safe cheap capacity boolean workload
+    family: practical
+    domain: spotlake
+    engine: vivace_olap
+    dataset: aws
+    query_spec: default
+    threshold_profile: fixed_business_v1
+    queries: [q3_i, q3_d]
+    claims: [practical_boolean_composition, ap_aligned_fanout_exactness]
+    triggers: [paper_quick]
+    window:
+      start: "2024-06-01"
+      end: "2024-09-01"
+    execution:
+      target: coordinator_local
+      backend: interval
+      chunking_strategy: monthly
+      memory_mb: 3072
+      max_workers: 3
+      compare_reference: true
+      data_mode: local
+    guards:
+      require_local_cache: true
+      allow_s3_reference: false
+      max_runtime_s: 240
+      max_invokes: 0
+      max_estimated_cost_usd: 0
+    labels: [practical, local_only]
+
+  - id: pq3_azure_rebuilt_high_churn_depth_45d
+    title: Azure rebuilt high-churn market-depth quick probe
+    family: practical_pressure
+    domain: spotlake
+    engine: vivace_olap
+    dataset: azure_rebuilt
+    query_spec: default
+    threshold_profile: fixed_business_v1
+    queries: [q1, q3_u, q4]
+    claims: [high_churn_provider_regime, output_pressure_probe]
+    triggers: [paper_quick]
+    window:
+      start: "2025-03-01"
+      end: "2025-04-15"
+    execution:
+      target: coordinator_local
+      backend: interval
+      chunking_strategy: monthly
+      memory_mb: 3072
+      max_workers: 2
+      compare_reference: true
+      data_mode: local
+    guards:
+      require_local_cache: true
+      allow_s3_reference: false
+      max_runtime_s: 300
+      max_invokes: 0
+      max_estimated_cost_usd: 0
+    labels: [practical, pressure, local_only]

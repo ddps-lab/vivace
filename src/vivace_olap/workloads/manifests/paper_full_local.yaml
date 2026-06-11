@@ -1,0 +1,177 @@
+schema_version: 1
+suite:
+  id: paper_full_local
+  run_policy: paper_freeze
+  description: Full paper measurement design, still local-only until the final Lambda pass.
+workloads:
+  - id: pf1_aws_output_pressure_180d_local
+    title: AWS output pressure over long window
+    family: serverless_pressure_design
+    domain: spotlake
+    engine: vivace_olap
+    dataset: aws
+    query_spec: default
+    threshold_profile: fixed_business_v1
+    queries: [q3_u, q4]
+    claims: [output_pressure, merge_tree_pressure, cadence_choice]
+    triggers: [paper_freeze]
+    window:
+      start: "2024-06-01"
+      end: "2024-12-01"
+    execution:
+      target: coordinator_local
+      backend: interval
+      chunking_strategy: monthly
+      memory_mb: 3072
+      max_workers: 6
+      compare_reference: true
+      data_mode: local
+      options:
+        strategy_candidates: [monthly, weekly]
+        memory_candidates_mb: [3072, 5120, 10240]
+    guards:
+      require_local_cache: true
+      allow_s3_reference: false
+      max_runtime_s: 900
+      max_invokes: 0
+      max_estimated_cost_usd: 0
+    labels: [paper_full, local_only, pressure]
+
+  - id: pf2_azure_rebuilt_high_churn_90d_local
+    title: Azure rebuilt high-churn provider regime
+    family: provider_regime
+    domain: spotlake
+    engine: vivace_olap
+    dataset: azure_rebuilt
+    query_spec: default
+    threshold_profile: fixed_business_v1
+    queries: [q1, q3_u, q4]
+    claims: [high_churn_regime, exactness_under_transition_pressure]
+    triggers: [paper_freeze]
+    window:
+      start: "2025-03-01"
+      end: "2025-06-01"
+    execution:
+      target: coordinator_local
+      backend: interval
+      chunking_strategy: monthly
+      memory_mb: 5120
+      max_workers: 3
+      compare_reference: true
+      data_mode: local
+    guards:
+      require_local_cache: true
+      allow_s3_reference: false
+      max_runtime_s: 900
+      max_invokes: 0
+      max_estimated_cost_usd: 0
+    labels: [paper_full, local_only, cross_provider]
+
+  - id: pf3_gcp_low_pressure_365d_local
+    title: GCP low-pressure long-window corroboration
+    family: provider_regime
+    domain: spotlake
+    engine: vivace_olap
+    dataset: gcp
+    query_spec: default
+    threshold_profile: fixed_business_v1
+    queries: [q1, q2, q4]
+    claims: [low_pressure_regime, long_window_feasibility]
+    triggers: [paper_freeze]
+    window:
+      start: "2024-06-01"
+      end: "2025-06-01"
+    execution:
+      target: coordinator_local
+      backend: interval
+      chunking_strategy: monthly
+      memory_mb: 3072
+      max_workers: 12
+      compare_reference: true
+      data_mode: local
+    guards:
+      require_local_cache: true
+      allow_s3_reference: false
+      max_runtime_s: 900
+      max_invokes: 0
+      max_estimated_cost_usd: 0
+    labels: [paper_full, local_only, cross_provider]
+
+  - id: pf4_aws_topk_candidate_90d_local
+    title: Fixed cohort best-candidate timeline
+    family: practical_aligned
+    domain: spotlake
+    engine: vivace_olap
+    dataset: aws
+    query_spec: default
+    threshold_profile: fixed_candidate_cohort_v1
+    queries: [aq_winner, aq_topk]
+    claims: [decision_workload, aligned_extremal_merge]
+    triggers: [paper_freeze]
+    window:
+      start: "2024-06-01"
+      end: "2024-09-01"
+    query_options:
+      aq_topk:
+        value_column: SpotPrice
+        k: 3
+        comparator: lt
+        candidate_keys:
+          - {InstanceType: c1.xlarge, Region: us-west-2, AZ: usw2-az2}
+          - {InstanceType: c3.2xlarge, Region: us-west-2, AZ: usw2-az2}
+          - {InstanceType: c4.2xlarge, Region: us-west-2, AZ: usw2-az2}
+      aq_winner:
+        value_column: SpotPrice
+        comparator: lt
+        candidate_keys:
+          - {InstanceType: c1.xlarge, Region: us-west-2, AZ: usw2-az2}
+          - {InstanceType: c3.2xlarge, Region: us-west-2, AZ: usw2-az2}
+          - {InstanceType: c4.2xlarge, Region: us-west-2, AZ: usw2-az2}
+    execution:
+      target: coordinator_local
+      backend: interval
+      chunking_strategy: monthly
+      memory_mb: 3072
+      max_workers: 3
+      compare_reference: true
+      data_mode: local
+    guards:
+      require_local_cache: true
+      allow_s3_reference: false
+      max_runtime_s: 900
+      max_invokes: 0
+      max_estimated_cost_usd: 0
+    labels: [paper_full, local_only, aligned]
+
+  - id: pf5_planner_regret_matrix_local
+    title: Planner regret local ground-truth matrix
+    family: planner_validation
+    domain: spotlake
+    engine: vivace_olap
+    dataset: aws
+    query_spec: default
+    threshold_profile: fixed_business_v1
+    queries: [q1, q2, q3_i, q3_u, q3_d, q4]
+    claims: [planner_regret, strategy_selection]
+    triggers: [paper_freeze]
+    window:
+      start: "2024-06-01"
+      end: "2024-12-01"
+    execution:
+      target: coordinator_local
+      backend: interval
+      chunking_strategy: monthly
+      memory_mb: 3072
+      max_workers: 6
+      compare_reference: true
+      data_mode: local
+      options:
+        strategy_candidates: [single, monthly, weekly]
+        memory_candidates_mb: [3072, 5120, 10240]
+    guards:
+      require_local_cache: true
+      allow_s3_reference: false
+      max_runtime_s: 1800
+      max_invokes: 0
+      max_estimated_cost_usd: 0
+    labels: [paper_full, local_only, planner]

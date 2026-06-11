@@ -1,0 +1,97 @@
+schema_version: 1
+suite:
+  id: contract_validation
+  run_policy: contract_validation
+  description: Local input-contract checks that decide whether a corpus can support exact PK step-function semantics.
+workloads:
+  - id: cv1_aws_pk_time_unique_local
+    title: AWS PK/time uniqueness contract
+    family: input_contract
+    domain: spotlake
+    engine: vivace_olap
+    dataset: aws
+    queries: [pk_time_unique]
+    claims: [input_contract_valid, exact_interval_precondition]
+    triggers: [contract_validation, olap_core_change]
+    window:
+      start: "2024-06-01"
+      end: "2024-09-01"
+    execution:
+      target: contract_validation
+      data_mode: local
+    guards:
+      require_local_cache: true
+      allow_s3_reference: false
+      max_invokes: 0
+      max_estimated_cost_usd: 0
+    labels: [contract, local_only]
+
+  - id: cv2_gcp_pk_time_unique_local
+    title: GCP PK/time uniqueness contract
+    family: input_contract
+    domain: spotlake
+    engine: vivace_olap
+    dataset: gcp
+    queries: [pk_time_unique]
+    claims: [input_contract_valid, exact_interval_precondition]
+    triggers: [contract_validation, olap_core_change]
+    window:
+      start: "2024-06-01"
+      end: "2024-09-01"
+    execution:
+      target: contract_validation
+      data_mode: local
+    guards:
+      require_local_cache: true
+      allow_s3_reference: false
+      max_invokes: 0
+      max_estimated_cost_usd: 0
+    labels: [contract, local_only]
+
+  - id: cv3_azure_legacy_pk_time_violation_local
+    title: Legacy Azure collapsed-PK violation probe
+    family: input_contract
+    domain: spotlake
+    engine: vivace_olap
+    dataset: azure
+    queries: [pk_time_unique]
+    claims: [input_contract_violation_scope, legacy_corpus_not_oracle_safe]
+    triggers: [contract_validation]
+    window:
+      start: "2024-06-01"
+      end: "2024-09-01"
+    execution:
+      target: contract_validation
+      data_mode: local
+      options:
+        expect_violation: true
+        sample_limit: 5
+    guards:
+      require_local_cache: true
+      allow_s3_reference: false
+      max_invokes: 0
+      max_estimated_cost_usd: 0
+      notes: Legacy Azure cold files collapse InstanceTier out of the PK and are expected to violate PK/time uniqueness.
+    labels: [contract, local_only, known_invalid]
+
+  - id: cv4_azure_rebuilt_pk_time_unique_local
+    title: Azure rebuilt PK/time uniqueness contract
+    family: input_contract
+    domain: spotlake
+    engine: vivace_olap
+    dataset: azure_rebuilt
+    queries: [pk_time_unique]
+    claims: [input_contract_valid, exact_interval_precondition, high_pressure_regime]
+    triggers: [contract_validation, olap_core_change]
+    window:
+      start: "2025-03-01"
+      end: "2025-06-01"
+    execution:
+      target: contract_validation
+      data_mode: local
+    guards:
+      require_local_cache: true
+      allow_s3_reference: false
+      max_invokes: 0
+      max_estimated_cost_usd: 0
+    labels: [contract, local_only, rebuilt]

@@ -1,0 +1,96 @@
+{
+  "athena_aligned_sql_mode": "boundary_state",
+  "aq_compare": {
+    "value_column": "SpotPrice",
+    "comparator": "lt",
+    "left_key": {
+      "InstanceType": "a1.2xlarge",
+      "Region": "ap-south-1",
+      "AZ": "aps1-az3"
+    },
+    "right_key": {
+      "InstanceType": "a1.2xlarge",
+      "Region": "ap-south-1",
+      "AZ": "aps1-az2"
+    }
+  },
+  "aq_count": {
+    "value_column": "SpotPrice",
+    "comparator": "lt",
+    "reference_key": {
+      "InstanceType": "a1.2xlarge",
+      "Region": "ap-northeast-1",
+      "AZ": "apne1-az2"
+    },
+    "candidate_keys": [
+      {
+        "InstanceType": "a1.2xlarge",
+        "Region": "ap-south-1",
+        "AZ": "aps1-az2"
+      },
+      {
+        "InstanceType": "a1.2xlarge",
+        "Region": "ap-northeast-1",
+        "AZ": "apne1-az4"
+      },
+      {
+        "InstanceType": "a1.2xlarge",
+        "Region": "ap-south-1",
+        "AZ": "aps1-az3"
+      }
+    ]
+  },
+  "aq_winner": {
+    "value_column": "SpotPrice",
+    "comparator": "lt",
+    "candidate_keys": [
+      {
+        "InstanceType": "a1.2xlarge",
+        "Region": "ap-northeast-1",
+        "AZ": "apne1-az2"
+      },
+      {
+        "InstanceType": "a1.2xlarge",
+        "Region": "ap-south-1",
+        "AZ": "aps1-az2"
+      },
+      {
+        "InstanceType": "a1.2xlarge",
+        "Region": "ap-northeast-1",
+        "AZ": "apne1-az4"
+      },
+      {
+        "InstanceType": "a1.2xlarge",
+        "Region": "ap-south-1",
+        "AZ": "aps1-az3"
+      }
+    ]
+  },
+  "aq_topk": {
+    "value_column": "SpotPrice",
+    "comparator": "lt",
+    "k": 3,
+    "candidate_keys": [
+      {
+        "InstanceType": "a1.2xlarge",
+        "Region": "ap-northeast-1",
+        "AZ": "apne1-az2"
+      },
+      {
+        "InstanceType": "a1.2xlarge",
+        "Region": "ap-south-1",
+        "AZ": "aps1-az2"
+      },
+      {
+        "InstanceType": "a1.2xlarge",
+        "Region": "ap-northeast-1",
+        "AZ": "apne1-az4"
+      },
+      {
+        "InstanceType": "a1.2xlarge",
+        "Region": "ap-south-1",
+        "AZ": "aps1-az3"
+      }
+    ]
+  }
+}

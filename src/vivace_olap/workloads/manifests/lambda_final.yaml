@@ -1,0 +1,145 @@
+schema_version: 1
+suite:
+  id: lambda_final
+  run_policy: lambda_final
+  description: Disabled-by-default final Lambda measurement pass after local design is frozen.
+workloads:
+  - id: lf1_aws_60d_all_kernels_remote
+    title: Final AWS 60d deployed runtime check
+    family: lambda_final
+    domain: spotlake
+    engine: vivace_olap
+    dataset: aws
+    query_spec: default
+    threshold_profile: fixed_business_v1
+    queries: [q1, q2, q3_i, q3_u, q3_d, q4]
+    claims: [deployed_runtime_matches_local, ap_aligned_fanout_exactness]
+    triggers: [lambda_final]
+    enabled: false
+    window:
+      start: "2024-06-01"
+      end: "2024-08-01"
+    execution:
+      target: remote_coordinator
+      backend: interval
+      chunking_strategy: monthly
+      memory_mb: 3072
+      max_workers: 2
+      compare_reference: true
+      data_mode: s3
+      options:
+        paired_local_workload: ls1_aws_60d_all_kernels_local
+    guards:
+      require_explicit_remote: true
+      allow_s3_reference: false
+      max_runtime_s: 240
+      max_invokes: 20
+      max_lambda_gb_s: 120
+      max_estimated_cost_usd: 0.10
+      notes: Run only after the local smoke suite passes.
+    labels: [lambda, final_only]
+
+  - id: lf2_paper_selected_winners_remote
+    title: Final selected-winner Lambda cost envelope
+    family: lambda_final_cost
+    domain: spotlake
+    engine: vivace_olap
+    dataset: aws
+    query_spec: default
+    threshold_profile: fixed_business_v1
+    queries: [q3_u, q4]
+    claims: [cost_envelope, final_serverless_demonstration]
+    triggers: [lambda_final]
+    enabled: false
+    window:
+      start: "2024-06-01"
+      end: "2024-12-01"
+    execution:
+      target: remote_coordinator
+      backend: interval
+      chunking_strategy: monthly
+      memory_mb: 3072
+      max_workers: 6
+      compare_reference: true
+      data_mode: s3
+      options:
+        source_local_workload: pf1_aws_output_pressure_180d_local
+        run_selected_strategy_only: true
+    guards:
+      require_explicit_remote: true
+      allow_s3_reference: false
+      max_runtime_s: 900
+      max_invokes: 80
+      max_lambda_gb_s: 600
+      max_estimated_cost_usd: 0.50
+      notes: Do not run while iterating on workload design.
+    labels: [lambda, final_only, cost]
+
+  - id: lf3_aws_30d_dicp_remote
+    title: AWS 30d duration-encoded ICP Lambda check
+    family: lambda_final_dicp
+    domain: spotlake
+    engine: vivace_olap
+    dataset: aws
+    query_spec: default
+    threshold_profile: fixed_business_v1
+    queries: [q1, q2, q3_i, q3_u, q3_d, q4, aq_compare, aq_count, aq_winner, aq_topk]
+    claims: [dicp_endpoint_storage_mitigation, deployed_runtime_matches_local]
+    triggers: [lambda_final]
+    enabled: false
+    window:
+      start: "2025-03-01"
+      end: "2025-04-01"
+    query_options:
+      aq_compare:
+        value_column: SpotPrice
+        comparator: lt
+        left_key: {InstanceType: a1.2xlarge, Region: ap-south-1, AZ: aps1-az3}
+        right_key: {InstanceType: a1.2xlarge, Region: ap-south-1, AZ: aps1-az2}
+      aq_count:
+        value_column: SpotPrice
+        comparator: lt
+        reference_key: {InstanceType: a1.2xlarge, Region: ap-northeast-1, AZ: apne1-az2}
+        candidate_keys:
+          - {InstanceType: a1.2xlarge, Region: ap-south-1, AZ: aps1-az2}
+          - {InstanceType: a1.2xlarge, Region: ap-northeast-1, AZ: apne1-az4}
+          - {InstanceType: a1.2xlarge, Region: ap-south-1, AZ: aps1-az3}
+      aq_winner:
+        value_column: SpotPrice
+        comparator: lt
+        candidate_keys:
+          - {InstanceType: a1.2xlarge, Region: ap-northeast-1, AZ: apne1-az2}
+          - {InstanceType: a1.2xlarge, Region: ap-south-1, AZ: aps1-az2}
+          - {InstanceType: a1.2xlarge, Region: ap-northeast-1, AZ: apne1-az4}
+          - {InstanceType: a1.2xlarge, Region: ap-south-1, AZ: aps1-az3}
+      aq_topk:
+        value_column: SpotPrice
+        comparator: lt
+        k: 3
+        candidate_keys:
+          - {InstanceType: a1.2xlarge, Region: ap-northeast-1, AZ: apne1-az2}
+          - {InstanceType: a1.2xlarge, Region: ap-south-1, AZ: aps1-az2}
+          - {InstanceType: a1.2xlarge, Region: ap-northeast-1, AZ: apne1-az4}
+          - {InstanceType: a1.2xlarge, Region: ap-south-1, AZ: aps1-az3}
+    execution:
+      target: remote_coordinator
+      backend: interval
+      chunking_strategy: monthly
+      memory_mb: 3072
+      max_workers: 1
+      compare_reference: true
+      data_mode: s3
+      options:
+        cold_tier_form: interval_duration
+        artifact_stamp: "dicp_aws_202503"
+        case_concurrency: 9
+        notes: Requires 2025-03_INTERVAL_DURATION_US.parquet in the selected cold tier root.
+    guards:
+      require_explicit_remote: true
+      allow_s3_reference: false
+      max_runtime_s: 360
+      max_invokes: 30
+      max_lambda_gb_s: 180
+      max_estimated_cost_usd: 0.15
+      notes: Requires the dICP (interval-duration) files staged beside the ICP files in the cold-tier root.
+    labels: [lambda, final_only, dicp, interval_duration]

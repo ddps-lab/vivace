@@ -1,0 +1,65 @@
+schema_version: 1
+suite:
+  id: local_smoke
+  run_policy: local_smoke
+  description: Local-resource smoke workloads using the production coordinator path without Lambda.
+workloads:
+  - id: ls1_aws_60d_all_kernels_local
+    title: AWS 60d all-kernel coordinator-local smoke
+    family: local_smoke
+    domain: spotlake
+    engine: vivace_olap
+    dataset: aws
+    query_spec: default
+    threshold_profile: fixed_business_v1
+    queries: [q1, q2, q3_i, q3_u, q3_d, q4]
+    claims: [deployed_runtime_shape_locally_reproducible, ap_aligned_fanout_exactness]
+    triggers: [local_smoke, olap_core_change]
+    window:
+      start: "2024-06-01"
+      end: "2024-08-01"
+    execution:
+      target: coordinator_local
+      backend: interval
+      chunking_strategy: monthly
+      memory_mb: 3072
+      max_workers: 2
+      compare_reference: true
+      data_mode: local
+    guards:
+      require_local_cache: true
+      allow_s3_reference: false
+      max_runtime_s: 180
+      max_invokes: 0
+      max_estimated_cost_usd: 0
+    labels: [local_cache, coordinator_path]
+
+  - id: ls2_gcp_90d_low_pressure_local
+    title: GCP 90d low-pressure cross-provider smoke
+    family: local_smoke
+    domain: spotlake
+    engine: vivace_olap
+    dataset: gcp
+    query_spec: default
+    threshold_profile: fixed_business_v1
+    queries: [q1, q2, q4]
+    claims: [cross_provider_semantics, low_pressure_regime]
+    triggers: [local_smoke]
+    window:
+      start: "2024-06-01"
+      end: "2024-09-01"
+    execution:
+      target: coordinator_local
+      backend: interval
+      chunking_strategy: monthly
+      memory_mb: 3072
+      max_workers: 3
+      compare_reference: true
+      data_mode: local
+    guards:
+      require_local_cache: true
+      allow_s3_reference: false
+      max_runtime_s: 180
+      max_invokes: 0
+      max_estimated_cost_usd: 0
+    labels: [local_cache, cross_provider]

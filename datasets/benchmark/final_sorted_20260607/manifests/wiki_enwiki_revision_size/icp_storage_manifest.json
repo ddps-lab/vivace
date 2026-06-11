@@ -1,0 +1,54 @@
+{
+  "A_byte": 1037048936.0,
+  "A_row": 56340393.0,
+  "A_source": "rows_and_bytes_divided_by_atom_count",
+  "atom_count": 1,
+  "bytes": 1037048936,
+  "content_hash_sha256": "8aab7f7e6eecd1080c096c7e69694c9e2b7e6397cd3c9925a53a19a37d180ac5",
+  "dataset_id": "wiki_enwiki_revision_size",
+  "form": "icp",
+  "layout_manifest": "datasets/benchmark/final_sorted_20260607/wiki_enwiki_revision_size/icp/vivace_cold_layout.json",
+  "layout_manifest_sha256": "6d195a8fea497bbbab185d33b180899623ec80bdd12e954e1e7e861d48d3dba5",
+  "layout_summary": "datasets/benchmark/final_sorted_20260607/wiki_enwiki_revision_size/icp/bucket_layout_summary.json",
+  "layout_summary_sha256": "66e7211c60e77bb5cfe84207e0f165ad263350b684b91709b9cd15aa97dc8614",
+  "physical_sort": {
+    "order_columns": [
+      "pk_bucket",
+      "page_id",
+      "From",
+      "To"
+    ],
+    "order_kind": "bucket_refined_pk_temporal",
+    "scope": "within each physical parquet file",
+    "source_roots_preserved": true
+  },
+  "root": "datasets/benchmark/final_sorted_20260607/wiki_enwiki_revision_size/icp",
+  "rows": 56340393,
+  "s3_root": "s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260607/wiki_enwiki_revision_size/icp",
+  "schema_version": 1,
+  "shard_count": 1,
+  "shards": [
+    {
+      "atom_id": "2026-03_2026-06",
+      "bytes": 1037048936,
+      "column_compressed_bytes": {
+        "From": 105646179,
+        "To": 98062660,
+        "atom_end": 32589,
+        "atom_start": 32589,
+        "is_anon": 1081950,
+        "is_minor": 6985254,
+        "page_id": 153859107,
+        "pk_bucket": 38798,
+        "size": 131247493,
+        "title": 539227306
+      },
+      "local_path": "datasets/benchmark/final_sorted_20260607/wiki_enwiki_revision_size/icp/2026-03_2026-06_INTERVAL.parquet",
+      "relative_path": "2026-03_2026-06_INTERVAL.parquet",
+      "row_groups": 459,
+      "rows": 56340393,
+      "s3_uri": "s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260607/wiki_enwiki_revision_size/icp/2026-03_2026-06_INTERVAL.parquet",
+      "sha256": "cd3ca42f84a0c87e29dd76c8c88f1e84bb12376173877a2008701392567a9e10"
+    }
+  ]
+}

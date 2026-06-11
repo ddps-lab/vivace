@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!--
+  ClickHouse server overrides for the always-on OLAP baseline.
+  This same config is applied both in the local Docker validation (container
+  limited to 4 vCPU / 32 GiB to mimic r7i.xlarge) and on the EC2 r7i.xlarge
+  instance, so the local simulation and the cloud run share one configuration.
+-->
+<clickhouse>
+    <listen_host>0.0.0.0</listen_host>
+
+    <!-- /staging is the canonical parquet staging path in both environments:
+         the local Docker validation bind-mounts the local parquet cache read-only at
+         /staging, and on EC2 stage_data.sh downloads the parquet into /staging.
+         file() reads relative to user_files_path, so loads are identical. -->
+    <user_files_path>/staging/</user_files_path>
+
+    <!-- Memory: trust the cgroup / host RAM limit (32 GiB on r7i.xlarge and on
+         the mem_limit=32g container) and let ClickHouse use up to 90% of it.
+         This matches ClickHouse's official memory-optimized sizing guidance of
+         ~8 GiB RAM per core for analytical / ad-hoc query workloads. -->
+    <max_server_memory_usage_to_ram_ratio>0.9</max_server_memory_usage_to_ram_ratio>
+
+    <logger>
+        <level>warning</level>
+    </logger>
+
+    <!-- The always-on baseline is measured warm: the query result cache and
+         filesystem cache are left at defaults; we drive a warm-up query before
+         the measured repeats instead of relying on a result cache. -->
+</clickhouse>

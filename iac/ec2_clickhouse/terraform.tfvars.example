@@ -1,0 +1,12 @@
+# Copy to terraform.tfvars and set operator_cidr before applying.
+# Find your public IP:  curl -s https://checkip.amazonaws.com
+operator_cidr = "203.0.113.10/32"
+
+# Optional overrides (defaults shown):
+# aws_region     = "us-west-2"
+# aws_profile    = "your-profile"
+# instance_type  = "r7i.xlarge"
+# root_volume_gb = 100
+key_name       = "your-keypair"
+# subnet_id      = ""          # empty => first default-VPC subnet
+# data_bucket    = "your-data-bucket"

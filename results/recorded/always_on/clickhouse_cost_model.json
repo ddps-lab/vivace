@@ -1,0 +1,11 @@
+{
+  "instance_type": "r7i.xlarge",
+  "region": "us-west-2",
+  "ec2_hourly_usd": 0.2646,
+  "ebs_monthly_usd": 8.0,
+  "hours_per_month": 730,
+  "queries_per_month": 500000,
+  "_formula": "cost_per_query_usd = (hours_per_month * ec2_hourly_usd + ebs_monthly_usd) / queries_per_month",
+  "_note": "Always-on cost is a fixed monthly infra figure amortised over the monthly query count n. cost/query scales as 1/n, so it spans orders of magnitude: at low n the always-on cluster is far more expensive per query than per-query-billed Athena/VIVACE; at high n it is cheaper. queries_per_month is therefore a stated assumption, not a measurement. Default 500000 places ClickHouse near Athena's per-query cost so it is visible on the shared linear axis; the honest presentation is the cost/query-vs-n break-even curve (see breakeven_clickhouse.py). gp3 100 GiB ebs_monthly ~= 100*0.08 = 8 USD; r7i.xlarge on-demand us-west-2 ~= 0.2646 USD/hr.",
+  "ec2_hourly_source": "AWS EC2 on-demand pricing, r7i.xlarge, us-west-2 (verify at apply time)."
+}

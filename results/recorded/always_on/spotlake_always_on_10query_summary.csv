@@ -1,0 +1,17 @@
+system,runtime,input_form,months,latency_s,query_count,repeats_total,source
+ClickHouse ICP,clickhouse_always_on_ec2_warm,interval,1,0.7113870544999941,10,per-query medians from 3-5 repeats,results/recorded/always_on/clickhouse_ec2_5x.csv
+ClickHouse ICP,clickhouse_always_on_ec2_warm,interval,3,1.9841861708999886,10,per-query medians from 3-5 repeats,results/recorded/always_on/clickhouse_ec2_5x.csv
+ClickHouse ICP,clickhouse_always_on_ec2_warm,interval,6,3.935951802600016,10,per-query medians from 3-5 repeats,results/recorded/always_on/clickhouse_ec2_5x.csv
+ClickHouse ICP,clickhouse_always_on_ec2_warm,interval,12,7.535102195800027,10,per-query medians from 3-5 repeats,results/recorded/always_on/clickhouse_ec2_5x.csv
+ClickHouse SCD2,clickhouse_always_on_ec2_warm,scd2_source,1,1.9883106663999797,10,per-query medians from 3-5 repeats,results/recorded/always_on/clickhouse_ec2_5x.csv
+ClickHouse SCD2,clickhouse_always_on_ec2_warm,scd2_source,3,2.9972839047000432,10,per-query medians from 3-5 repeats,results/recorded/always_on/clickhouse_ec2_5x.csv
+ClickHouse SCD2,clickhouse_always_on_ec2_warm,scd2_source,6,4.598309427799973,10,per-query medians from 3-5 repeats,results/recorded/always_on/clickhouse_ec2_5x.csv
+ClickHouse SCD2,clickhouse_always_on_ec2_warm,scd2_source,12,7.4095407150999675,10,per-query medians from 3-5 repeats,results/recorded/always_on/clickhouse_ec2_5x.csv
+MobilityDB value-native ICP,mobilitydb_value_native_ec2_warm,interval,1,3.7390999999999996,10,per-query medians from 3-5 repeats,MobilityDB value-native EC2 matrix (iac/ec2_mobilitydb)
+MobilityDB value-native ICP,mobilitydb_value_native_ec2_warm,interval,3,4.59055,10,per-query medians from 3-5 repeats,MobilityDB value-native EC2 matrix (iac/ec2_mobilitydb)
+MobilityDB value-native ICP,mobilitydb_value_native_ec2_warm,interval,6,5.73228,10,per-query medians from 3-5 repeats,MobilityDB value-native EC2 matrix (iac/ec2_mobilitydb)
+MobilityDB value-native ICP,mobilitydb_value_native_ec2_warm,interval,12,7.860639999999999,10,per-query medians from 3-5 repeats,MobilityDB value-native EC2 matrix (iac/ec2_mobilitydb)
+MobilityDB value-native SCD2,mobilitydb_value_native_ec2_warm,scd2,1,8.04891,10,per-query medians from 3-5 repeats,MobilityDB value-native EC2 matrix (iac/ec2_mobilitydb)
+MobilityDB value-native SCD2,mobilitydb_value_native_ec2_warm,scd2,3,8.700239999999999,10,per-query medians from 3-5 repeats,MobilityDB value-native EC2 matrix (iac/ec2_mobilitydb)
+MobilityDB value-native SCD2,mobilitydb_value_native_ec2_warm,scd2,6,9.534180000000001,10,per-query medians from 3-5 repeats,MobilityDB value-native EC2 matrix (iac/ec2_mobilitydb)
+MobilityDB value-native SCD2,mobilitydb_value_native_ec2_warm,scd2,12,11.11186,10,per-query medians from 3-5 repeats,MobilityDB value-native EC2 matrix (iac/ec2_mobilitydb)

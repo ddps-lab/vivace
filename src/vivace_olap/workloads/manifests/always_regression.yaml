@@ -1,0 +1,173 @@
+schema_version: 1
+suite:
+  id: always_regression
+  run_policy: always
+  description: Small synthetic workloads that should be cheap enough for every OLAP change.
+workloads:
+  - id: r1_carry_in_boundary
+    title: Carry-in boundary predicate window
+    family: contract
+    domain: spotlake
+    engine: vivace_olap
+    dataset: synthetic:carry_in_boundary
+    queries: [q1]
+    claims: [carry_in_exactness, half_open_interval_semantics]
+    triggers: [always]
+    execution:
+      target: synthetic_unit
+      backend: interval
+      compare_reference: true
+      data_mode: local
+    guards:
+      require_local_cache: false
+      max_runtime_s: 5
+      max_invokes: 0
+      max_estimated_cost_usd: 0
+    labels: [cheap, semantic]
+
+  - id: r2_price_exposure_twa
+    title: Duration-weighted regional price exposure
+    family: kernel
+    domain: spotlake
+    engine: vivace_olap
+    dataset: synthetic:duration_weighted
+    queries: [q2]
+    claims: [duration_weighting_exactness, grouped_temporal_aggregation]
+    triggers: [always]
+    execution:
+      target: synthetic_unit
+      backend: interval
+      compare_reference: true
+      data_mode: local
+    guards:
+      max_runtime_s: 5
+      max_invokes: 0
+      max_estimated_cost_usd: 0
+    labels: [cheap, aggregation]
+
+  - id: r3_safe_cheap_boolean
+    title: Cheap and reliable capacity windows
+    family: practical_kernel
+    domain: spotlake
+    engine: vivace_olap
+    dataset: synthetic:safe_cheap
+    queries: [q3_i, q3_d]
+    claims: [same_base_boolean_composition, difference_semantics]
+    triggers: [always]
+    execution:
+      target: synthetic_unit
+      backend: interval
+      compare_reference: true
+      data_mode: local
+    guards:
+      max_runtime_s: 5
+      max_invokes: 0
+      max_estimated_cost_usd: 0
+    labels: [cheap, boolean]
+
+  - id: r4_fallback_capacity_union
+    title: Primary or fallback capacity windows
+    family: practical_kernel
+    domain: spotlake
+    engine: vivace_olap
+    dataset: synthetic:fallback_union
+    queries: [q3_u]
+    claims: [union_semantics, interval_coalescing]
+    triggers: [always]
+    execution:
+      target: synthetic_unit
+      backend: interval
+      compare_reference: true
+      data_mode: local
+    guards:
+      max_runtime_s: 5
+      max_invokes: 0
+      max_estimated_cost_usd: 0
+    labels: [cheap, boolean]
+
+  - id: r5_market_depth_threshold
+    title: Market depth threshold crossing
+    family: practical_kernel
+    domain: spotlake
+    engine: vivace_olap
+    dataset: synthetic:market_depth
+    queries: [q4]
+    claims: [count_step_timeline, threshold_crossing_semantics]
+    triggers: [always]
+    execution:
+      target: synthetic_unit
+      backend: interval
+      compare_reference: true
+      data_mode: local
+    guards:
+      max_runtime_s: 5
+      max_invokes: 0
+      max_estimated_cost_usd: 0
+    labels: [cheap, count_timeline]
+
+  - id: r6_month_boundary_merge
+    title: Synthetic AP boundary merge law
+    family: coordinator_contract
+    domain: spotlake
+    engine: vivace_olap
+    dataset: synthetic:month_boundary
+    queries: [q1, q4]
+    claims: [ap_aligned_merge_law, boundary_coalescing]
+    triggers: [always]
+    window:
+      start: "2024-06-01"
+      end: "2024-08-01"
+    execution:
+      target: synthetic_unit
+      backend: interval
+      chunking_strategy: monthly
+      max_workers: 2
+      compare_reference: true
+      data_mode: local
+    guards:
+      max_runtime_s: 10
+      max_invokes: 0
+      max_estimated_cost_usd: 0
+    labels: [cheap, local_coordinator]
+
+  - id: r7_cohort_winner_small
+    title: Small fixed-cohort winner timeline
+    family: aligned_kernel
+    domain: spotlake
+    engine: vivace_olap
+    dataset: synthetic:cohort_winner
+    queries: [aq_winner, aq_topk]
+    claims: [aligned_timeline_semantics, extremal_merge_law]
+    triggers: [always]
+    execution:
+      target: synthetic_unit
+      backend: interval
+      compare_reference: true
+      data_mode: local
+      options:
+        candidate_count: 4
+    guards:
+      max_runtime_s: 10
+      max_invokes: 0
+      max_estimated_cost_usd: 0
+    labels: [cheap, aligned]
+
+  - id: r8_ceased_reentry
+    title: Ceased and re-entered entity timeline
+    family: contract
+    domain: spotlake
+    engine: vivace_olap
+    dataset: synthetic:ceased_reentry
+    queries: [q1, q4]
+    claims: [ceased_state_semantics, reentry_semantics]
+    triggers: [always]
+    execution:
+      target: synthetic_unit
+      backend: interval
+      compare_reference: true
+      data_mode: local
+    guards:
+      max_runtime_s: 10
+      max_invokes: 0
+      max_estimated_cost_usd: 0
+    labels: [cheap, edge_case]

@@ -1,0 +1,88 @@
+{
+  "A_byte": 379774132.0,
+  "A_row": 18780131.0,
+  "A_source": "rows_and_bytes_divided_by_atom_count",
+  "atom_count": 3,
+  "bytes": 1139322396,
+  "content_hash_sha256": "c27357f786ac8291ee1d7dadda1ee0cf9c6c9716a19eb87bb4e73b9c002bfccf",
+  "dataset_id": "wiki_enwiki_revision_size",
+  "form": "scd2",
+  "layout_manifest": null,
+  "layout_manifest_sha256": null,
+  "physical_sort": {
+    "order_columns": [
+      "page_id",
+      "From",
+      "To"
+    ],
+    "order_kind": "pk_temporal",
+    "pk_bucket_column_present": false,
+    "scope": "within each physical parquet file",
+    "source_roots_preserved": true
+  },
+  "root": "datasets/benchmark/final_sorted_20260608/wiki_enwiki_revision_size/scd2_plain",
+  "rows": 56340393,
+  "s3_root": "s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260608/wiki_enwiki_revision_size/scd2_plain",
+  "schema_version": 1,
+  "shard_count": 3,
+  "shards": [
+    {
+      "atom_id": "2026-03",
+      "bytes": 947044042,
+      "column_compressed_bytes": {
+        "From": 267914046,
+        "To": 63067507,
+        "is_anon": 984855,
+        "is_minor": 5437437,
+        "page_id": 83864530,
+        "size": 93645779,
+        "title": 412937262
+      },
+      "local_path": "datasets/benchmark/final_sorted_20260608/wiki_enwiki_revision_size/scd2_plain/source_month=2026-03/data_0.parquet",
+      "relative_path": "source_month=2026-03/data_0.parquet",
+      "row_groups": 372,
+      "rows": 45681681,
+      "s3_uri": "s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260608/wiki_enwiki_revision_size/scd2_plain/source_month=2026-03/data_0.parquet",
+      "sha256": "f64d585ae10aebc8460ee0066a5c5fbd0d88aaf87768e0a233e3ba34380f8e16"
+    },
+    {
+      "atom_id": "2026-04",
+      "bytes": 100866696,
+      "column_compressed_bytes": {
+        "From": 27791856,
+        "To": 20296547,
+        "is_anon": 3025,
+        "is_minor": 607108,
+        "page_id": 8885889,
+        "size": 14074225,
+        "title": 29110052
+      },
+      "local_path": "datasets/benchmark/final_sorted_20260608/wiki_enwiki_revision_size/scd2_plain/source_month=2026-04/data_0.parquet",
+      "relative_path": "source_month=2026-04/data_0.parquet",
+      "row_groups": 45,
+      "rows": 5451346,
+      "s3_uri": "s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260608/wiki_enwiki_revision_size/scd2_plain/source_month=2026-04/data_0.parquet",
+      "sha256": "d981cfa45be6430592d15a4235bdded2da4182b2ca559f35ceb0de196e6da78a"
+    },
+    {
+      "atom_id": "2026-05",
+      "bytes": 91411658,
+      "column_compressed_bytes": {
+        "From": 26404891,
+        "To": 17767071,
+        "is_anon": 2881,
+        "is_minor": 566117,
+        "page_id": 7637699,
+        "size": 13389217,
+        "title": 25547539
+      },
+      "local_path": "datasets/benchmark/final_sorted_20260608/wiki_enwiki_revision_size/scd2_plain/source_month=2026-05/data_0.parquet",
+      "relative_path": "source_month=2026-05/data_0.parquet",
+      "row_groups": 43,
+      "rows": 5207366,
+      "s3_uri": "s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260608/wiki_enwiki_revision_size/scd2_plain/source_month=2026-05/data_0.parquet",
+      "sha256": "464dd41651e07da13ea96555f5f6251d012dd485a48060e542486d754ca91ddc"
+    }
+  ],
+  "variant": "plain_pk_temporal_no_pk_bucket"
+}

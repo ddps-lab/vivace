@@ -1,0 +1,114 @@
+{
+  "build": {
+    "entrypoint": "datasets/benchmark/caiso/build.py",
+    "last_materialization": {
+      "max_to": "2026-04-01T00:00:00+00:00",
+      "min_from": "2025-04-01T07:00:00+00:00",
+      "nodes": 17491,
+      "required_value_columns": [
+        "LMP",
+        "MCC"
+      ],
+      "wide_rows": 148262718
+    },
+    "last_materialization_summary": "datasets/EXTERNAL_TEMPORAL_DATASETS/POWER_MARKETS/caiso_oasis/derived/benchmark_campaign_202504_202604/materialization_summary.json",
+    "last_materialization_summary_sha256": "d07453874beb770b3bd0ae462b6469b29bd0b491c200bc842906839b2851008e",
+    "mode": "wrapper",
+    "reuses": [
+      "experiments/external_temporal_datasets/power_markets/caiso_oasis/materialize_caiso_lmp_forms.py"
+    ]
+  },
+  "bundle_status": "complete",
+  "completion_gates": {
+    "build_py": true,
+    "content_hashes": true,
+    "deterministic_rebuild": "checked_existing_2026-06-06",
+    "local_exactness_all_equivalent": true,
+    "manifest_json": true,
+    "source_md": true
+  },
+  "dataset_id": "caiso_dam_lmp",
+  "forms": {
+    "icp": {
+      "A_byte": 53899009.416666664,
+      "A_row": 12355226.5,
+      "A_source": "rows_and_bytes_divided_by_atom_count",
+      "atom_count": 12,
+      "bytes": 646788113,
+      "content_hash_sha256": "57ae85c4728d910fd6d1010559db0c96c7b1db1b25311dec7ee07c0f60b4caa3",
+      "files": 12,
+      "layout_manifest": "datasets/EXTERNAL_TEMPORAL_DATASETS/POWER_MARKETS/caiso_oasis/derived/benchmark_campaign_202504_202604/interval/vivace_cold_layout.json",
+      "layout_manifest_sha256": "99062c096576b744c48457a8eb5786a84f2fdb05d883149f7f0f34a8d1b03cf0",
+      "required_value_columns": [
+        "LMP",
+        "MCC"
+      ],
+      "root": "datasets/EXTERNAL_TEMPORAL_DATASETS/POWER_MARKETS/caiso_oasis/derived/benchmark_campaign_202504_202604/interval",
+      "rows": 148262718,
+      "s3_root": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/power_markets/caiso_oasis/benchmark_campaign_202504_202604/interval",
+      "shard_count": 12,
+      "shard_count_source": "physical parquet file count under root",
+      "status": "materialized_local",
+      "storage_manifest": "datasets/benchmark/caiso/layouts/icp_storage_manifest.json",
+      "storage_manifest_sha256": "b073bc15b08106a2ef948f47377e3618f9c58515fc330e0671105b56140b10df"
+    },
+    "scd2": {
+      "A_byte": 52540875.5,
+      "A_row": 12355226.5,
+      "A_source": "rows_and_bytes_divided_by_atom_count",
+      "atom_count": 12,
+      "bytes": 630490506,
+      "content_hash_sha256": "ceabbc8464aff2b734dcc0b3aadc371bf8f04c1da4366ae99694f1cf6db91dae",
+      "files": 12,
+      "layout_manifest": "datasets/benchmark/caiso/layouts/scd2_storage_manifest.json",
+      "layout_manifest_sha256": "e7c211c18f92668932d97a0fbb5110ff0b48e0e2d637dde19e7656a16b13989b",
+      "required_value_columns": [
+        "LMP",
+        "MCC"
+      ],
+      "root": "datasets/EXTERNAL_TEMPORAL_DATASETS/POWER_MARKETS/caiso_oasis/derived/benchmark_campaign_202504_202604/scd2",
+      "rows": 148262718,
+      "s3_root": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/power_markets/caiso_oasis/benchmark_campaign_202504_202604/scd2",
+      "shard_count": 12,
+      "shard_count_source": "physical parquet file count under root",
+      "status": "materialized_local",
+      "storage_manifest": "datasets/benchmark/caiso/layouts/scd2_storage_manifest.json",
+      "storage_manifest_sha256": "e7c211c18f92668932d97a0fbb5110ff0b48e0e2d637dde19e7656a16b13989b"
+    }
+  },
+  "p1_status": "complete",
+  "query_options": {
+    "path": "experiments/external_temporal_datasets/power_markets/caiso_oasis/caiso_lmp_query_options_10q_panel256.json",
+    "status": "ready"
+  },
+  "remote_upload": {
+    "forms": {
+      "icp": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/power_markets/caiso_oasis/benchmark_campaign_202504_202604/interval",
+      "scd2": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/power_markets/caiso_oasis/benchmark_campaign_202504_202604/scd2"
+    },
+    "s3_root": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/power_markets/caiso_oasis/benchmark_campaign_202504_202604",
+    "status": "uploaded",
+    "verified_at_utc": "2026-06-06T17:03:06Z"
+  },
+  "schema_version": 1,
+  "source": {
+    "license": "public market data",
+    "local_references": [
+      "datasets/EXTERNAL_TEMPORAL_DATASETS/POWER_MARKETS/caiso_oasis/downloads/prc_lmp_dam_all/",
+      "experiments/external_temporal_datasets/power_markets/caiso_oasis/"
+    ],
+    "public_urls": [
+      "https://oasis.caiso.com/"
+    ]
+  },
+  "title": "CAISO day-ahead LMP history",
+  "verification": {
+    "method": "scripts/run_local_correctness.sh reproduces the ten-query SCD2-vs-ICP single-process oracle for this bundle",
+    "oracle": "SCD2 single-process compute_query_results",
+    "status": "local_scd2_vs_icp_all_equivalent"
+  },
+  "window": {
+    "end": "2026-04-01T00:00:00Z",
+    "start": "2025-04-01T00:00:00Z"
+  }
+}

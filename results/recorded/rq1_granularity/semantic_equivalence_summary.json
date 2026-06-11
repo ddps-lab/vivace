@@ -1,0 +1,315 @@
+{
+  "all_equivalent": true,
+  "baseline_factor": "x1",
+  "comparison": "factor canonical result compared exactly against x1 canonical result",
+  "queries": {
+    "aq_compare": {
+      "canonicalizer": "global [From,To) adjacent-interval coalescing",
+      "factors": {
+        "/2": {
+          "canonical_rows": 179,
+          "equivalent_to_x1": true,
+          "raw_rows": 179
+        },
+        "/4": {
+          "canonical_rows": 179,
+          "equivalent_to_x1": true,
+          "raw_rows": 179
+        },
+        "x1": {
+          "canonical_rows": 179,
+          "equivalent_to_x1": true,
+          "raw_rows": 179
+        },
+        "x2": {
+          "canonical_rows": 179,
+          "equivalent_to_x1": true,
+          "raw_rows": 179
+        },
+        "x4": {
+          "canonical_rows": 179,
+          "equivalent_to_x1": true,
+          "raw_rows": 179
+        }
+      }
+    },
+    "aq_count": {
+      "baseline_canonical_rows": 78,
+      "baseline_raw_rows": 78,
+      "canonicalizer": "global/rank step-timeline canonicalization",
+      "factors": {
+        "/2": {
+          "canonical_rows": 78,
+          "equivalent_to_x1": true,
+          "raw_rows": 78
+        },
+        "/4": {
+          "canonical_rows": 78,
+          "equivalent_to_x1": true,
+          "raw_rows": 78
+        },
+        "x1": {
+          "canonical_rows": 78,
+          "equivalent_to_x1": true,
+          "raw_rows": 78
+        },
+        "x2": {
+          "canonical_rows": 78,
+          "equivalent_to_x1": true,
+          "raw_rows": 78
+        },
+        "x4": {
+          "canonical_rows": 78,
+          "equivalent_to_x1": true,
+          "raw_rows": 78
+        }
+      }
+    },
+    "aq_topk": {
+      "baseline_canonical_rows": 1307,
+      "baseline_raw_rows": 1307,
+      "canonicalizer": "global/rank step-timeline canonicalization",
+      "factors": {
+        "/2": {
+          "canonical_rows": 1307,
+          "equivalent_to_x1": true,
+          "raw_rows": 1307
+        },
+        "/4": {
+          "canonical_rows": 1307,
+          "equivalent_to_x1": true,
+          "raw_rows": 1307
+        },
+        "x1": {
+          "canonical_rows": 1307,
+          "equivalent_to_x1": true,
+          "raw_rows": 1307
+        },
+        "x2": {
+          "canonical_rows": 1307,
+          "equivalent_to_x1": true,
+          "raw_rows": 1307
+        },
+        "x4": {
+          "canonical_rows": 1307,
+          "equivalent_to_x1": true,
+          "raw_rows": 1307
+        }
+      }
+    },
+    "aq_winner": {
+      "baseline_canonical_rows": 650,
+      "baseline_raw_rows": 650,
+      "canonicalizer": "global/rank step-timeline canonicalization",
+      "factors": {
+        "/2": {
+          "canonical_rows": 650,
+          "equivalent_to_x1": true,
+          "raw_rows": 650
+        },
+        "/4": {
+          "canonical_rows": 650,
+          "equivalent_to_x1": true,
+          "raw_rows": 650
+        },
+        "x1": {
+          "canonical_rows": 650,
+          "equivalent_to_x1": true,
+          "raw_rows": 650
+        },
+        "x2": {
+          "canonical_rows": 650,
+          "equivalent_to_x1": true,
+          "raw_rows": 650
+        },
+        "x4": {
+          "canonical_rows": 650,
+          "equivalent_to_x1": true,
+          "raw_rows": 650
+        }
+      }
+    },
+    "q1": {
+      "canonicalizer": "coalesce_interval_results(pk=[InstanceType,Region,AZ])",
+      "factors": {
+        "/2": {
+          "canonical_rows": 144054,
+          "equivalent_to_x1": true,
+          "raw_rows": 12163613
+        },
+        "/4": {
+          "canonical_rows": 144054,
+          "equivalent_to_x1": true,
+          "raw_rows": 12258148
+        },
+        "x1": {
+          "canonical_rows": 144054,
+          "equivalent_to_x1": true,
+          "raw_rows": 12116181
+        },
+        "x2": {
+          "canonical_rows": 144054,
+          "equivalent_to_x1": true,
+          "raw_rows": 12116181
+        },
+        "x4": {
+          "canonical_rows": 144054,
+          "equivalent_to_x1": true,
+          "raw_rows": 12116181
+        }
+      }
+    },
+    "q2": {
+      "canonicalizer": "q2 semantic aggregate compare: groups, total_duration_s, twa_SpotPrice, min/max SpotPrice",
+      "factors": {
+        "/2": {
+          "canonical_rows": 17,
+          "equivalent_to_x1": true,
+          "raw_rows": 17
+        },
+        "/4": {
+          "canonical_rows": 17,
+          "equivalent_to_x1": true,
+          "raw_rows": 17
+        },
+        "x1": {
+          "canonical_rows": 17,
+          "equivalent_to_x1": true,
+          "raw_rows": 17
+        },
+        "x2": {
+          "canonical_rows": 17,
+          "equivalent_to_x1": true,
+          "raw_rows": 17
+        },
+        "x4": {
+          "canonical_rows": 17,
+          "equivalent_to_x1": true,
+          "raw_rows": 17
+        }
+      }
+    },
+    "q3_d": {
+      "canonicalizer": "coalesce_interval_results(pk=[InstanceType,Region,AZ])",
+      "factors": {
+        "/2": {
+          "canonical_rows": 67685,
+          "equivalent_to_x1": true,
+          "raw_rows": 240686
+        },
+        "/4": {
+          "canonical_rows": 67685,
+          "equivalent_to_x1": true,
+          "raw_rows": 240604
+        },
+        "x1": {
+          "canonical_rows": 67685,
+          "equivalent_to_x1": true,
+          "raw_rows": 240731
+        },
+        "x2": {
+          "canonical_rows": 67685,
+          "equivalent_to_x1": true,
+          "raw_rows": 241512
+        },
+        "x4": {
+          "canonical_rows": 67685,
+          "equivalent_to_x1": true,
+          "raw_rows": 241880
+        }
+      }
+    },
+    "q3_i": {
+      "canonicalizer": "coalesce_interval_results(pk=[InstanceType,Region,AZ])",
+      "factors": {
+        "/2": {
+          "canonical_rows": 199485,
+          "equivalent_to_x1": true,
+          "raw_rows": 11919822
+        },
+        "/4": {
+          "canonical_rows": 199485,
+          "equivalent_to_x1": true,
+          "raw_rows": 12010979
+        },
+        "x1": {
+          "canonical_rows": 199485,
+          "equivalent_to_x1": true,
+          "raw_rows": 11874065
+        },
+        "x2": {
+          "canonical_rows": 199485,
+          "equivalent_to_x1": true,
+          "raw_rows": 11874065
+        },
+        "x4": {
+          "canonical_rows": 199485,
+          "equivalent_to_x1": true,
+          "raw_rows": 11874065
+        }
+      }
+    },
+    "q3_u": {
+      "canonicalizer": "coalesce_interval_results(pk=[InstanceType,Region,AZ])",
+      "factors": {
+        "/2": {
+          "canonical_rows": 3301608,
+          "equivalent_to_x1": true,
+          "raw_rows": 3301608
+        },
+        "/4": {
+          "canonical_rows": 3301608,
+          "equivalent_to_x1": true,
+          "raw_rows": 3301608
+        },
+        "x1": {
+          "canonical_rows": 3301608,
+          "equivalent_to_x1": true,
+          "raw_rows": 3301608
+        },
+        "x2": {
+          "canonical_rows": 3301608,
+          "equivalent_to_x1": true,
+          "raw_rows": 3301608
+        },
+        "x4": {
+          "canonical_rows": 3301608,
+          "equivalent_to_x1": true,
+          "raw_rows": 3301608
+        }
+      }
+    },
+    "q4": {
+      "canonicalizer": "canonicalize_q4_threshold_intervals(group=Region)",
+      "factors": {
+        "/2": {
+          "canonical_rows": 76275,
+          "equivalent_to_x1": true,
+          "raw_rows": 76275
+        },
+        "/4": {
+          "canonical_rows": 76275,
+          "equivalent_to_x1": true,
+          "raw_rows": 76275
+        },
+        "x1": {
+          "canonical_rows": 76275,
+          "equivalent_to_x1": true,
+          "raw_rows": 76275
+        },
+        "x2": {
+          "canonical_rows": 76275,
+          "equivalent_to_x1": true,
+          "raw_rows": 76275
+        },
+        "x4": {
+          "canonical_rows": 76275,
+          "equivalent_to_x1": true,
+          "raw_rows": 76275
+        }
+      }
+    }
+  },
+  "query_count": 10,
+  "source": "remote async_dag final parquet outputs on S3"
+}

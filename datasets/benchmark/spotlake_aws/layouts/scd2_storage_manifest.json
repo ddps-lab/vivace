@@ -1,0 +1,97 @@
+{
+  "A_byte": 53322566.75,
+  "A_row": 9452065.833333334,
+  "A_source": "rows_and_bytes_divided_by_atom_count",
+  "athena_s3_root": "s3://vivace-spotlake-data/experiments/benchmark_campaign/spotlake_aws/scd2_hive_202503_202603",
+  "atom_count": 12,
+  "bytes": 639870801,
+  "content_hash_sha256": "0980098f577e25c86393407b50e9741f48f0a0a7839376ef865e94c8c8fe187c",
+  "dataset_id": "spotlake_aws",
+  "form": "scd2",
+  "logical_layout_manifest": null,
+  "logical_layout_manifest_sha256": null,
+  "root": "experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_always_on/staging_local/scd2",
+  "rows": 113424790,
+  "s3_root": "s3://vivace-spotlake-data/experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_natural_scd2_source_202503_202603/",
+  "schema_version": 1,
+  "shard_count": 12,
+  "shard_count_source": "physical parquet file count under root",
+  "shards": [
+    {
+      "atom_id": "2025-03",
+      "bytes": 49663137,
+      "local_path": "experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_always_on/staging_local/scd2/2025-03.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_natural_scd2_source_202503_202603/2025-03.parquet"
+    },
+    {
+      "atom_id": "2025-04",
+      "bytes": 48673086,
+      "local_path": "experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_always_on/staging_local/scd2/2025-04.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_natural_scd2_source_202503_202603/2025-04.parquet"
+    },
+    {
+      "atom_id": "2025-05",
+      "bytes": 51695842,
+      "local_path": "experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_always_on/staging_local/scd2/2025-05.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_natural_scd2_source_202503_202603/2025-05.parquet"
+    },
+    {
+      "atom_id": "2025-06",
+      "bytes": 51309361,
+      "local_path": "experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_always_on/staging_local/scd2/2025-06.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_natural_scd2_source_202503_202603/2025-06.parquet"
+    },
+    {
+      "atom_id": "2025-07",
+      "bytes": 52924814,
+      "local_path": "experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_always_on/staging_local/scd2/2025-07.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_natural_scd2_source_202503_202603/2025-07.parquet"
+    },
+    {
+      "atom_id": "2025-08",
+      "bytes": 53573654,
+      "local_path": "experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_always_on/staging_local/scd2/2025-08.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_natural_scd2_source_202503_202603/2025-08.parquet"
+    },
+    {
+      "atom_id": "2025-09",
+      "bytes": 52878598,
+      "local_path": "experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_always_on/staging_local/scd2/2025-09.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_natural_scd2_source_202503_202603/2025-09.parquet"
+    },
+    {
+      "atom_id": "2025-10",
+      "bytes": 56288666,
+      "local_path": "experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_always_on/staging_local/scd2/2025-10.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_natural_scd2_source_202503_202603/2025-10.parquet"
+    },
+    {
+      "atom_id": "2025-11",
+      "bytes": 53524629,
+      "local_path": "experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_always_on/staging_local/scd2/2025-11.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_natural_scd2_source_202503_202603/2025-11.parquet"
+    },
+    {
+      "atom_id": "2025-12",
+      "bytes": 55121085,
+      "local_path": "experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_always_on/staging_local/scd2/2025-12.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_natural_scd2_source_202503_202603/2025-12.parquet"
+    },
+    {
+      "atom_id": "2026-01",
+      "bytes": 56484971,
+      "local_path": "experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_always_on/staging_local/scd2/2026-01.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_natural_scd2_source_202503_202603/2026-01.parquet"
+    },
+    {
+      "atom_id": "2026-02",
+      "bytes": 57732958,
+      "local_path": "experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_always_on/staging_local/scd2/2026-02.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/eval_figures/02_athena_vivace_async_window_average/clickhouse_natural_scd2_source_202503_202603/2026-02.parquet"
+    }
+  ],
+  "window": {
+    "end": "2026-03-01T00:00:00Z",
+    "start": "2025-03-01T00:00:00Z"
+  }
+}

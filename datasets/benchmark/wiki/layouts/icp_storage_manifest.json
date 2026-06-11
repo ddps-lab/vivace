@@ -1,0 +1,43 @@
+{
+  "A_byte": 704236199.3333334,
+  "A_row": 46082759.333333336,
+  "A_source": "rows_and_bytes_divided_by_atom_count",
+  "athena_s3_root": null,
+  "atom_count": 3,
+  "bytes": 2112708598,
+  "content_hash_sha256": "68e5959dc1e0cfd6734c09995a615ef3ee53928c6b52e708c4e4684f8eca7c20",
+  "dataset_id": "wiki_enwiki_revision_size",
+  "form": "icp",
+  "logical_layout_manifest": "datasets/EXTERNAL_TEMPORAL_DATASETS/MEDIAWIKI_HISTORY/derived/revision_size/forms_enwiki_202603_202605_month/interval/vivace_cold_layout.json",
+  "logical_layout_manifest_sha256": "d75c6ce24176701bda4eac16a519895b07849cf510c1b141dd73fe46a52f4bec",
+  "root": "datasets/EXTERNAL_TEMPORAL_DATASETS/MEDIAWIKI_HISTORY/derived/revision_size/forms_enwiki_202603_202605_month/interval",
+  "rows": 138248278,
+  "s3_root": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/mediawiki_history/revision_size/forms_enwiki_202603_202605_month/interval",
+  "schema_version": 1,
+  "shard_count": 3,
+  "shard_count_source": "physical parquet file count under root",
+  "shards": [
+    {
+      "atom_id": "2026-03",
+      "bytes": 698806518,
+      "local_path": "datasets/EXTERNAL_TEMPORAL_DATASETS/MEDIAWIKI_HISTORY/derived/revision_size/forms_enwiki_202603_202605_month/interval/2026-03_INTERVAL.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/mediawiki_history/revision_size/forms_enwiki_202603_202605_month/interval/2026-03_INTERVAL.parquet"
+    },
+    {
+      "atom_id": "2026-04",
+      "bytes": 706627047,
+      "local_path": "datasets/EXTERNAL_TEMPORAL_DATASETS/MEDIAWIKI_HISTORY/derived/revision_size/forms_enwiki_202603_202605_month/interval/2026-04_INTERVAL.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/mediawiki_history/revision_size/forms_enwiki_202603_202605_month/interval/2026-04_INTERVAL.parquet"
+    },
+    {
+      "atom_id": "2026-05",
+      "bytes": 707275033,
+      "local_path": "datasets/EXTERNAL_TEMPORAL_DATASETS/MEDIAWIKI_HISTORY/derived/revision_size/forms_enwiki_202603_202605_month/interval/2026-05_INTERVAL.parquet",
+      "s3_uri": "s3://vivace-spotlake-data/experiments/external_temporal_datasets/mediawiki_history/revision_size/forms_enwiki_202603_202605_month/interval/2026-05_INTERVAL.parquet"
+    }
+  ],
+  "window": {
+    "end": "2026-06-01T00:00:00Z",
+    "start": "2026-03-01T00:00:00Z"
+  }
+}

@@ -1,0 +1,61 @@
+schema_version: 1
+suite:
+  id: external_baselines
+  run_policy: manual
+  description: Planned external temporal-engine baselines sharing the same workload vocabulary.
+workloads:
+  - id: eb1_mobilitydb_temporal_weighted_average
+    title: MobilityDB duration-weighted temporal aggregate baseline
+    family: external_temporal_baseline
+    domain: mobility
+    engine: mobilitydb
+    dataset: mobilitydb:berlinmod
+    queries: [temporal_weighted_average]
+    claims: [external_temporal_db_baseline, duration_weighted_aggregate_comparison]
+    triggers: [manual]
+    enabled: false
+    window:
+      start: "2010-01-01"
+      end: "2010-01-02"
+    execution:
+      engine: mobilitydb
+      target: external_baseline
+      entrypoint: mobilitydb.sql:temporal_weighted_average
+      compare_reference: false
+      options:
+        adapter: planned
+        equivalent_vivace_family: q2
+    guards:
+      require_explicit_external: true
+      max_runtime_s: 1800
+      max_estimated_cost_usd: 0
+      notes: Placeholder for MobilityDB adapter; excluded from default runs.
+    labels: [mobilitydb, planned, external]
+
+  - id: eb2_mobilitydb_temporal_join_count
+    title: MobilityDB temporal join and count timeline baseline
+    family: external_temporal_baseline
+    domain: mobility
+    engine: mobilitydb
+    dataset: mobilitydb:berlinmod
+    queries: [temporal_join, temporal_count_timeline]
+    claims: [external_temporal_db_baseline, temporal_join_comparison]
+    triggers: [manual]
+    enabled: false
+    window:
+      start: "2010-01-01"
+      end: "2010-01-02"
+    execution:
+      engine: mobilitydb
+      target: external_baseline
+      entrypoint: mobilitydb.sql:temporal_join_count
+      compare_reference: false
+      options:
+        adapter: planned
+        equivalent_vivace_family: q4
+    guards:
+      require_explicit_external: true
+      max_runtime_s: 1800
+      max_estimated_cost_usd: 0
+      notes: Placeholder for MobilityDB adapter; excluded from default runs.
+    labels: [mobilitydb, planned, external]

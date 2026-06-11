@@ -1,0 +1,293 @@
+{
+  "A_byte": 56410030.333333336,
+  "A_row": 12355226.5,
+  "A_source": "rows_and_bytes_divided_by_atom_count",
+  "atom_count": 12,
+  "bytes": 676920364,
+  "content_hash_sha256": "fa4d0c42f18d5b1ac4380d34bb444bfd4b4820ef36c35156739ee23ef5c1b1a8",
+  "dataset_id": "caiso_dam_lmp",
+  "form": "scd2",
+  "layout_manifest": null,
+  "layout_manifest_sha256": null,
+  "physical_sort": {
+    "order_columns": [
+      "NODE",
+      "From",
+      "To"
+    ],
+    "order_kind": "pk_temporal",
+    "scope": "within each physical parquet file",
+    "source_roots_preserved": true
+  },
+  "root": "datasets/benchmark/final_sorted_20260607/caiso_dam_lmp/scd2",
+  "rows": 148262718,
+  "s3_root": "s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260607/caiso_dam_lmp/scd2",
+  "schema_version": 1,
+  "shard_count": 12,
+  "shards": [
+    {
+      "atom_id": "2025-04",
+      "bytes": 60149377,
+      "column_compressed_bytes": {
+        "From": 880344,
+        "LMP": 24392227,
+        "MARKET": 6860,
+        "MCC": 7949979,
+        "MCE": 1097534,
+        "MCL": 22691759,
+        "MGHG": 3528,
+        "NODE": 129460,
+        "To": 880319,
+        "source_month": 7252
+      },
+      "local_path": "datasets/benchmark/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2025-04/data_0.parquet",
+      "relative_path": "source_month=2025-04/data_0.parquet",
+      "row_groups": 98,
+      "rows": 11943717,
+      "s3_uri": "s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2025-04/data_0.parquet",
+      "sha256": "2377a3eaf8a5bcb1c853994589bbd95f626391bf4e8168c433126b82d8080524"
+    },
+    {
+      "atom_id": "2025-05",
+      "bytes": 60376201,
+      "column_compressed_bytes": {
+        "From": 524628,
+        "LMP": 24776488,
+        "MARKET": 7140,
+        "MCC": 7859325,
+        "MCE": 779722,
+        "MCL": 23674225,
+        "MGHG": 3672,
+        "NODE": 130276,
+        "To": 524622,
+        "source_month": 7548
+      },
+      "local_path": "datasets/benchmark/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2025-05/data_0.parquet",
+      "relative_path": "source_month=2025-05/data_0.parquet",
+      "row_groups": 102,
+      "rows": 12489054,
+      "s3_uri": "s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2025-05/data_0.parquet",
+      "sha256": "1b8dda2aff6c00eb0255f1b8a8d3bfbb2a57468153e502d9a8afc459c05b7591"
+    },
+    {
+      "atom_id": "2025-06",
+      "bytes": 55112825,
+      "column_compressed_bytes": {
+        "From": 494680,
+        "LMP": 22090450,
+        "MARKET": 6930,
+        "MCC": 6879439,
+        "MCE": 728625,
+        "MCL": 22296739,
+        "MGHG": 3564,
+        "NODE": 129790,
+        "To": 495010,
+        "source_month": 7326
+      },
+      "local_path": "datasets/benchmark/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2025-06/data_0.parquet",
+      "relative_path": "source_month=2025-06/data_0.parquet",
+      "row_groups": 99,
+      "rows": 12114250,
+      "s3_uri": "s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2025-06/data_0.parquet",
+      "sha256": "fc2c0c6aad6499b5f5b09614734371ccf63e590084618b8cfba741196a2df12f"
+    },
+    {
+      "atom_id": "2025-07",
+      "bytes": 57695454,
+      "column_compressed_bytes": {
+        "From": 518016,
+        "LMP": 22211276,
+        "MARKET": 7210,
+        "MCC": 7972017,
+        "MCE": 752527,
+        "MCL": 23397115,
+        "MGHG": 3708,
+        "NODE": 131083,
+        "To": 518108,
+        "source_month": 7622
+      },
+      "local_path": "datasets/benchmark/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2025-07/data_0.parquet",
+      "relative_path": "source_month=2025-07/data_0.parquet",
+      "row_groups": 103,
+      "rows": 12550890,
+      "s3_uri": "s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2025-07/data_0.parquet",
+      "sha256": "501873c44a97b84262a4bc761fd6d5b59eae3afaef51f889d3d75eb885e3c054"
+    },
+    {
+      "atom_id": "2025-08",
+      "bytes": 54356226,
+      "column_compressed_bytes": {
+        "From": 607357,
+        "LMP": 20354274,
+        "MARKET": 7210,
+        "MCC": 8511090,
+        "MCE": 845334,
+        "MCL": 20992674,
+        "MGHG": 3708,
+        "NODE": 131931,
+        "To": 607373,
+        "source_month": 7622
+      },
+      "local_path": "datasets/benchmark/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2025-08/data_0.parquet",
+      "relative_path": "source_month=2025-08/data_0.parquet",
+      "row_groups": 103,
+      "rows": 12572997,
+      "s3_uri": "s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2025-08/data_0.parquet",
+      "sha256": "da2ef1ec61ce0bf1573208869a90f2b23d9b5703daec3144232798de86014f9d"
+    },
+    {
+      "atom_id": "2025-09",
+      "bytes": 55870781,
+      "column_compressed_bytes": {
+        "From": 448180,
+        "LMP": 21474000,
+        "MARKET": 7000,
+        "MCC": 7905902,
+        "MCE": 671118,
+        "MCL": 22817664,
+        "MGHG": 3600,
+        "NODE": 130231,
+        "To": 448185,
+        "source_month": 7400
+      },
+      "local_path": "datasets/benchmark/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2025-09/data_0.parquet",
+      "relative_path": "source_month=2025-09/data_0.parquet",
+      "row_groups": 100,
+      "rows": 12178906,
+      "s3_uri": "s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2025-09/data_0.parquet",
+      "sha256": "9d7be5cba420bf01d595104ab640cff1939d2b329d9c525e37f75318f6f5343a"
+    },
+    {
+      "atom_id": "2025-10",
+      "bytes": 60944286,
+      "column_compressed_bytes": {
+        "From": 637215,
+        "LMP": 23614596,
+        "MARKET": 7210,
+        "MCC": 8046820,
+        "MCE": 886611,
+        "MCL": 24872251,
+        "MGHG": 3708,
+        "NODE": 132702,
+        "To": 637234,
+        "source_month": 7622
+      },
+      "local_path": "datasets/benchmark/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2025-10/data_0.parquet",
+      "relative_path": "source_month=2025-10/data_0.parquet",
+      "row_groups": 103,
+      "rows": 12623507,
+      "s3_uri": "s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2025-10/data_0.parquet",
+      "sha256": "d075b96d0c280e879f70c97da4472229a67092eddf0cbc85e43edad968c427dc"
+    },
+    {
+      "atom_id": "2025-11",
+      "bytes": 54805016,
+      "column_compressed_bytes": {
+        "From": 447029,
+        "LMP": 21549059,
+        "MARKET": 7000,
+        "MCC": 6239443,
+        "MCE": 671473,
+        "MCL": 23521835,
+        "MGHG": 3600,
+        "NODE": 130773,
+        "To": 446768,
+        "source_month": 7400
+      },
+      "local_path": "datasets/benchmark/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2025-11/data_0.parquet",
+      "relative_path": "source_month=2025-11/data_0.parquet",
+      "row_groups": 100,
+      "rows": 12207857,
+      "s3_uri": "s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2025-11/data_0.parquet",
+      "sha256": "a294ffd04021ee61e862701d33bad8f71fc139490dd914a5e81aa634ba36c776"
+    },
+    {
+      "atom_id": "2025-12",
+      "bytes": 55065538,
+      "column_compressed_bytes": {
+        "From": 496740,
+        "LMP": 22101808,
+        "MARKET": 7210,
+        "MCC": 5479432,
+        "MCE": 721895,
+        "MCL": 23888773,
+        "MGHG": 9502,
+        "NODE": 132789,
+        "To": 496755,
+        "source_month": 7622
+      },
+      "local_path": "datasets/benchmark/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2025-12/data_0.parquet",
+      "relative_path": "source_month=2025-12/data_0.parquet",
+      "row_groups": 103,
+      "rows": 12642824,
+      "s3_uri": "s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2025-12/data_0.parquet",
+      "sha256": "c23b783044229c36283c641a9df8573b925ec8bcc94fbd937c9c10b34d00a69f"
+    },
+    {
+      "atom_id": "2026-01",
+      "bytes": 53998478,
+      "column_compressed_bytes": {
+        "From": 498807,
+        "LMP": 21853713,
+        "MARKET": 7280,
+        "MCC": 5466311,
+        "MCE": 725122,
+        "MCL": 23048584,
+        "MGHG": 7384,
+        "NODE": 132759,
+        "To": 499089,
+        "source_month": 7696
+      },
+      "local_path": "datasets/benchmark/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2026-01/data_0.parquet",
+      "relative_path": "source_month=2026-01/data_0.parquet",
+      "row_groups": 104,
+      "rows": 12672136,
+      "s3_uri": "s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2026-01/data_0.parquet",
+      "sha256": "3e041e257d78782de43acd13655cdceb0cb794cba41aace990ccfa784a1f2291"
+    },
+    {
+      "atom_id": "2026-02",
+      "bytes": 49112555,
+      "column_compressed_bytes": {
+        "From": 373944,
+        "LMP": 20390279,
+        "MARKET": 6580,
+        "MCC": 5350101,
+        "MCE": 566552,
+        "MCL": 20438163,
+        "MGHG": 6674,
+        "NODE": 131490,
+        "To": 373950,
+        "source_month": 6956
+      },
+      "local_path": "datasets/benchmark/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2026-02/data_0.parquet",
+      "relative_path": "source_month=2026-02/data_0.parquet",
+      "row_groups": 94,
+      "rows": 11497760,
+      "s3_uri": "s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2026-02/data_0.parquet",
+      "sha256": "10b25573379df8f68349be0a3dae6f3ae0dbf1835f11ec356c239156c7c4122f"
+    },
+    {
+      "atom_id": "2026-03",
+      "bytes": 59433627,
+      "column_compressed_bytes": {
+        "From": 508436,
+        "LMP": 24110731,
+        "MARKET": 7280,
+        "MCC": 8758092,
+        "MCE": 762773,
+        "MCL": 22367466,
+        "MGHG": 7384,
+        "NODE": 133579,
+        "To": 508516,
+        "source_month": 7696
+      },
+      "local_path": "datasets/benchmark/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2026-03/data_0.parquet",
+      "relative_path": "source_month=2026-03/data_0.parquet",
+      "row_groups": 104,
+      "rows": 12768820,
+      "s3_uri": "s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260607/caiso_dam_lmp/scd2/source_month=2026-03/data_0.parquet",
+      "sha256": "5164847d8d2e946c70b0210f553abb2790eba757c4a34563a229ce3936c4eb21"
+    }
+  ]
+}

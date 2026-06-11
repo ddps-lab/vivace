@@ -1,0 +1,5233 @@
+{
+  "planner_allow_missing_input_pressure_manifest": true,
+  "async_interval_manifest_finalization": false,
+  "q1": {
+    "column": "LMP",
+    "threshold": 57.20827,
+    "op": "ge"
+  },
+  "q2": {
+    "value_column": "LMP",
+    "group_columns": [
+      "NODE"
+    ]
+  },
+  "q3_i": {
+    "left": {
+      "column": "LMP",
+      "threshold": 57.20827,
+      "op": "ge"
+    },
+    "right": {
+      "column": "MCC",
+      "threshold": 3.22985,
+      "op": "ge"
+    }
+  },
+  "q3_u": {
+    "left": {
+      "column": "LMP",
+      "threshold": 57.20827,
+      "op": "ge"
+    },
+    "right": {
+      "column": "MCC",
+      "threshold": 3.22985,
+      "op": "ge"
+    }
+  },
+  "q3_d": {
+    "left": {
+      "column": "LMP",
+      "threshold": 57.20827,
+      "op": "ge"
+    },
+    "right": {
+      "column": "MCC",
+      "threshold": 3.22985,
+      "op": "ge"
+    }
+  },
+  "q4": {
+    "group_column": "MARKET",
+    "value_column": "LMP",
+    "value_threshold": 57.20827,
+    "value_op": "ge",
+    "count_threshold": 2000
+  },
+  "aq_compare": {
+    "value_column": "LMP",
+    "comparator": "lt",
+    "left_key": {
+      "NODE": "ARVIN_6_N001"
+    },
+    "right_key": {
+      "NODE": "NP15SLAK_5_N001"
+    }
+  },
+  "aq_count": {
+    "value_column": "LMP",
+    "comparator": "lt",
+    "reference_key": {
+      "NODE": "NP15SLAK_5_N001"
+    },
+    "candidate_keys": [
+      {
+        "NODE": "ARVIN_6_N001"
+      },
+      {
+        "NODE": "GRMWYSM_6_N001"
+      },
+      {
+        "NODE": "KRNSNST_7_N001"
+      },
+      {
+        "NODE": "WEEDPTCH_6_N001"
+      },
+      {
+        "NODE": "WELLFILD_6_N001"
+      },
+      {
+        "NODE": "WELLFILD_6_N002"
+      },
+      {
+        "NODE": "KRNCNYN_6_N001"
+      },
+      {
+        "NODE": "RIOBRVQF_6_N001"
+      },
+      {
+        "NODE": "CONTROL_7_N022"
+      },
+      {
+        "NODE": "CONTROL_7_N024"
+      },
+      {
+        "NODE": "SHERWIN_1_N004"
+      },
+      {
+        "NODE": "CONTROL_7_N023"
+      },
+      {
+        "NODE": "CONTROLX_1_N003"
+      },
+      {
+        "NODE": "LUNDY_7_N003"
+      },
+      {
+        "NODE": "CONTROL_7_B1"
+      },
+      {
+        "NODE": "POD_BISHOP_1_ALAMO-APND"
+      },
+      {
+        "NODE": "CONTROL_7_N001"
+      },
+      {
+        "NODE": "CONTROL_7_N021"
+      },
+      {
+        "NODE": "BSPHYD26_7_N001"
+      },
+      {
+        "NODE": "CONTROLX_1_N001"
+      },
+      {
+        "NODE": "CONTROL_1_N034"
+      },
+      {
+        "NODE": "BSPHYD34_1_N001"
+      },
+      {
+        "NODE": "CONTROL_1_B1"
+      },
+      {
+        "NODE": "POD_BISHOP_1_UNITS-APND"
+      },
+      {
+        "NODE": "POD_CONTRL_1_POOLE-APND"
+      },
+      {
+        "NODE": "POD_CONTRL_1_QF-APND"
+      },
+      {
+        "NODE": "CONTROLX_1_N002"
+      },
+      {
+        "NODE": "LEEVINE_1_N001"
+      },
+      {
+        "NODE": "CSADIAB_7_N001"
+      },
+      {
+        "NODE": "CONTROLX_1_N005"
+      },
+      {
+        "NODE": "CONTROLX_1_N008"
+      },
+      {
+        "NODE": "CONTROLX_1_N009"
+      },
+      {
+        "NODE": "CONTROLX_1_N010"
+      },
+      {
+        "NODE": "CSADIAB_7_N003"
+      },
+      {
+        "NODE": "CONTROLX_1_N004"
+      },
+      {
+        "NODE": "CONTROL_7_N025"
+      },
+      {
+        "NODE": "TAP710_1_N004"
+      },
+      {
+        "NODE": "CHEVPLIN_6_N001"
+      },
+      {
+        "NODE": "KETTLEMN_6_N001"
+      },
+      {
+        "NODE": "AVENAL_6_GN001"
+      },
+      {
+        "NODE": "AVENAL_6_GN002"
+      },
+      {
+        "NODE": "AVENAL_6_GN003"
+      },
+      {
+        "NODE": "AVENGEN_7_B1"
+      },
+      {
+        "NODE": "AVENGEN_7_N001"
+      },
+      {
+        "NODE": "AVENGEN_7_N002"
+      },
+      {
+        "NODE": "S621AC_7_N001"
+      },
+      {
+        "NODE": "S621AC_7_N002"
+      },
+      {
+        "NODE": "POD_ARVINN_6_ORION1-APND"
+      },
+      {
+        "NODE": "POD_ARVINN_6_ORION2-APND"
+      },
+      {
+        "NODE": "SC21ATP_6_B1"
+      },
+      {
+        "NODE": "EISEN_6_N001"
+      },
+      {
+        "NODE": "ELCAJNGT_7_N004"
+      },
+      {
+        "NODE": "ELCAJNGT_7_N009"
+      },
+      {
+        "NODE": "ELCAJNGT_7_N010"
+      },
+      {
+        "NODE": "ELCAJNGT_7_N011"
+      },
+      {
+        "NODE": "ELCAJNGT_7_N001"
+      },
+      {
+        "NODE": "ELCAJON_6_B1"
+      },
+      {
+        "NODE": "POD_ELCAJN_6_UNITA1-APND"
+      },
+      {
+        "NODE": "ELCAJON_6_GN001"
+      },
+      {
+        "NODE": "ELCAJON_6_GN002"
+      },
+      {
+        "NODE": "ELCAJON_6_N027"
+      },
+      {
+        "NODE": "CPELCAJN_7_B1"
+      },
+      {
+        "NODE": "ELCAJNEG_7_GN001"
+      },
+      {
+        "NODE": "VENTSO_7_N2"
+      },
+      {
+        "NODE": "SNBRNRD_6_N001"
+      },
+      {
+        "NODE": "JAMACHA_6_N001"
+      },
+      {
+        "NODE": "JAMACHA_6_N006"
+      },
+      {
+        "NODE": "JAMACHA_6_N015"
+      },
+      {
+        "NODE": "GILLRAN_1_LN001"
+      },
+      {
+        "NODE": "GRANITE_6_N007"
+      },
+      {
+        "NODE": "GRANITE_6_N008"
+      },
+      {
+        "NODE": "HPLNDJT_6_N001"
+      },
+      {
+        "NODE": "CLERLKE_6_N001"
+      },
+      {
+        "NODE": "CLERLKE_6_N012"
+      },
+      {
+        "NODE": "UPPRLKE_6_N001"
+      },
+      {
+        "NODE": "GARFIELD_6_N001"
+      },
+      {
+        "NODE": "GRANITE_6_N001A"
+      },
+      {
+        "NODE": "WRGHTPP_6_N001"
+      },
+      {
+        "NODE": "WRGHTPP_6_N002"
+      },
+      {
+        "NODE": "NEWHALL_1_N001"
+      },
+      {
+        "NODE": "NEWHALL_1_N002"
+      },
+      {
+        "NODE": "TOMATAK_6_N001"
+      },
+      {
+        "NODE": "KEARNY_6_N036"
+      },
+      {
+        "NODE": "KEARNY_6_B1"
+      },
+      {
+        "NODE": "DAIRYLND_1_N001"
+      },
+      {
+        "NODE": "DAIRYLND_1_N013"
+      },
+      {
+        "NODE": "DAIRYLND_1_N011"
+      },
+      {
+        "NODE": "DARYLDGN_7_N002"
+      },
+      {
+        "NODE": "DARYLDGN_7_N003"
+      },
+      {
+        "NODE": "HARTLEY_6_N004"
+      },
+      {
+        "NODE": "HARTLEY_6_N001"
+      },
+      {
+        "NODE": "ARBURUA_6_N001"
+      },
+      {
+        "NODE": "ADERAG1_7_N001"
+      },
+      {
+        "NODE": "PMTFMPP_1_N001"
+      },
+      {
+        "NODE": "ADRATAP_1_B1"
+      },
+      {
+        "NODE": "POD_ADERA_1_SOLAR1-APND"
+      },
+      {
+        "NODE": "BIOMSJCT_6_B1"
+      },
+      {
+        "NODE": "BIOMSJCT_6_GN001"
+      },
+      {
+        "NODE": "Q607GEN_7_N002"
+      },
+      {
+        "NODE": "MENDOTA_1_B1"
+      },
+      {
+        "NODE": "POD_MNDOTA_1_SOLAR1-APND"
+      },
+      {
+        "NODE": "PCHCOPP_6_B1"
+      },
+      {
+        "NODE": "PCHCOPP_6_N001"
+      },
+      {
+        "NODE": "SOLBGEN_7_N001"
+      },
+      {
+        "NODE": "SOLBGEN_7_N002"
+      },
+      {
+        "NODE": "LTBERA06_7_N003"
+      },
+      {
+        "NODE": "INTLTUR_6_B1"
+      },
+      {
+        "NODE": "INTLTUR_6_N002"
+      },
+      {
+        "NODE": "LTBERA03_7_N001"
+      },
+      {
+        "NODE": "LTBERA05_7_N002"
+      },
+      {
+        "NODE": "LTBERA04_7_N001"
+      },
+      {
+        "NODE": "ONEILPMP_7_LN001"
+      },
+      {
+        "NODE": "ONEILPMP_7_N001"
+      },
+      {
+        "NODE": "ONEILPMP_7_N002"
+      },
+      {
+        "NODE": "ONEILPMP_7_N003"
+      },
+      {
+        "NODE": "ONEILPMP_7_N004"
+      },
+      {
+        "NODE": "ONEILPMP_7_N005"
+      },
+      {
+        "NODE": "ONEILPMP_7_N006"
+      },
+      {
+        "NODE": "ONLLPP_6_UNITS-APND"
+      },
+      {
+        "NODE": "CHEVPIPE_6_N001"
+      },
+      {
+        "NODE": "SNTANLA_6_N001"
+      },
+      {
+        "NODE": "SNTANLA_6_N004"
+      },
+      {
+        "NODE": "SHARON_1_N001"
+      },
+      {
+        "NODE": "ORTIGAGN_7_N001"
+      },
+      {
+        "NODE": "ORTIGAGN_7_N002"
+      },
+      {
+        "NODE": "ORTIGAGN_7_N004"
+      },
+      {
+        "NODE": "CANAL_6_N001"
+      },
+      {
+        "NODE": "PNTARNA_6_N001"
+      },
+      {
+        "NODE": "Q548_7_N001"
+      },
+      {
+        "NODE": "ORTIGAGN_7_N003"
+      },
+      {
+        "NODE": "ELK_6_N001"
+      },
+      {
+        "NODE": "BOSWELL_6_N001"
+      },
+      {
+        "NODE": "STOREY1_2_N003"
+      },
+      {
+        "NODE": "STOREY1_2_N006"
+      },
+      {
+        "NODE": "STOREY1_2_N007"
+      },
+      {
+        "NODE": "STOREY1_2_N008"
+      },
+      {
+        "NODE": "STOREY2_2_N001"
+      },
+      {
+        "NODE": "CHWCHLLA_1_B1"
+      },
+      {
+        "NODE": "CHWCHLLA_1_N001"
+      },
+      {
+        "NODE": "ANGIOLA_6_N001"
+      },
+      {
+        "NODE": "CHWCHLLA_1_N002"
+      },
+      {
+        "NODE": "CHWCHL_7_N001"
+      },
+      {
+        "NODE": "CHWCHL_7_N002"
+      },
+      {
+        "NODE": "KONOCTI6_6_N001"
+      },
+      {
+        "NODE": "KONOCTI6_6_N0027"
+      },
+      {
+        "NODE": "PHILO_6_N001"
+      },
+      {
+        "NODE": "LIVNGSTN_6_N001"
+      },
+      {
+        "NODE": "GRANITE_6_N001"
+      },
+      {
+        "NODE": "LEBEC_6_N001"
+      },
+      {
+        "NODE": "BIGRIVR_6_N001"
+      },
+      {
+        "NODE": "MIDDLTWN_6_N002"
+      },
+      {
+        "NODE": "MIDDLTWN_6_N101"
+      },
+      {
+        "NODE": "SNTARTA_6_N001"
+      },
+      {
+        "NODE": "SUNHRVST_7_N001"
+      },
+      {
+        "NODE": "GRANITE_6_N009"
+      },
+      {
+        "NODE": "GRNITE_7_N002"
+      },
+      {
+        "NODE": "BORDEN_2_N007"
+      },
+      {
+        "NODE": "BORDEN_2_N008"
+      },
+      {
+        "NODE": "MURRAYGN_7_N027"
+      },
+      {
+        "NODE": "MURRAY_6_N004"
+      },
+      {
+        "NODE": "MURRAY_6_N005"
+      },
+      {
+        "NODE": "GRDNEAST_1_N101"
+      },
+      {
+        "NODE": "GRDNEAST_1_N102"
+      },
+      {
+        "NODE": "MURRAYGN_7_N021"
+      },
+      {
+        "NODE": "MURRAYGN_7_N022"
+      },
+      {
+        "NODE": "MURRAYGN_7_N023"
+      },
+      {
+        "NODE": "MURRAYGN_7_N024"
+      },
+      {
+        "NODE": "MURRAYGN_7_N025"
+      },
+      {
+        "NODE": "MURRAYGN_7_N026"
+      },
+      {
+        "NODE": "MURRAYGN_7_N018"
+      },
+      {
+        "NODE": "MURRAY_6_N001"
+      },
+      {
+        "NODE": "MURRAY_6_N015"
+      },
+      {
+        "NODE": "BRUNSWCK_1_N101"
+      },
+      {
+        "NODE": "CASTAC_6_N001"
+      },
+      {
+        "NODE": "WRGTSRGN_7_N001"
+      },
+      {
+        "NODE": "FTBRGD1_7_N003"
+      },
+      {
+        "NODE": "GYSRVLLE_6_N001"
+      },
+      {
+        "NODE": "GYSRVLLE_6_N003"
+      },
+      {
+        "NODE": "GYSRVLLE_6_N005"
+      },
+      {
+        "NODE": "POD_GYSRVL_7_WSPRNG-APND"
+      },
+      {
+        "NODE": "PACIPIP_6_N001"
+      },
+      {
+        "NODE": "STOREY1_2_N001"
+      },
+      {
+        "NODE": "CANAL_6_N006"
+      },
+      {
+        "NODE": "Q829GEN_7_N001"
+      },
+      {
+        "NODE": "PNCHVS_2_SOLAR-APND"
+      },
+      {
+        "NODE": "Q829GEN_7_N002"
+      },
+      {
+        "NODE": "POD_PNCHVS_2_SOLAR-APND"
+      },
+      {
+        "NODE": "LASAGUIL_2_B1"
+      },
+      {
+        "NODE": "FRWTG1_7_N001"
+      },
+      {
+        "NODE": "CORCRAN2_7_N001"
+      },
+      {
+        "NODE": "ROSE_6_N001"
+      },
+      {
+        "NODE": "POD_WAUKNA_1_SOLAR2-APND"
+      },
+      {
+        "NODE": "WAUKENA_1_B1"
+      },
+      {
+        "NODE": "ELPECO_6_N004"
+      },
+      {
+        "NODE": "ELPECO_6_N005"
+      },
+      {
+        "NODE": "FIREBAGH_6_N001"
+      },
+      {
+        "NODE": "MERCEDFL_7_N001"
+      },
+      {
+        "NODE": "MERCEDFL_7_N002"
+      },
+      {
+        "NODE": "FTBRGD2_7_N003"
+      },
+      {
+        "NODE": "CORCCITY_7_N002"
+      },
+      {
+        "NODE": "CORCORAN_1_N005"
+      },
+      {
+        "NODE": "GARCIA_6_N001"
+      },
+      {
+        "NODE": "CORCORAN_1_N001"
+      },
+      {
+        "NODE": "CORCORAN_7_N001"
+      },
+      {
+        "NODE": "CERTTEED_1_N001"
+      },
+      {
+        "NODE": "CERTTEED_1_N002"
+      },
+      {
+        "NODE": "WAUKENA_7_N003"
+      },
+      {
+        "NODE": "GRAPEVNE_6_GN001"
+      },
+      {
+        "NODE": "GRAPEVNE_6_N001"
+      },
+      {
+        "NODE": "TECUYA_6_N001"
+      },
+      {
+        "NODE": "TEJON_6_N014"
+      },
+      {
+        "NODE": "TEJON_6_N001"
+      },
+      {
+        "NODE": "BONITA_6_N001"
+      },
+      {
+        "NODE": "ELNIDO_1_N004"
+      },
+      {
+        "NODE": "MERCED_1_N002"
+      },
+      {
+        "NODE": "MERCED_7_N002"
+      },
+      {
+        "NODE": "MERCED_7_N003"
+      },
+      {
+        "NODE": "OAKHURST_1_N001"
+      },
+      {
+        "NODE": "OAKHURST_1_N002"
+      },
+      {
+        "NODE": "CORSGOLD_1_N001"
+      },
+      {
+        "NODE": "CORSGOLD_1_N003"
+      },
+      {
+        "NODE": "HAMMONDS_1_N001"
+      },
+      {
+        "NODE": "DOSPALS_6_N001"
+      },
+      {
+        "NODE": "DOSPALS_7_N002"
+      },
+      {
+        "NODE": "PLSNTVLY_6_N001"
+      },
+      {
+        "NODE": "MCSWAIN_6_N001"
+      },
+      {
+        "NODE": "OROLMGN_7_N004"
+      },
+      {
+        "NODE": "OROLMGN_7_N005"
+      },
+      {
+        "NODE": "OROLOMA_1_N005"
+      },
+      {
+        "NODE": "UKIAH_1_N001"
+      },
+      {
+        "NODE": "UKIAH_1_N005"
+      },
+      {
+        "NODE": "WESTLAND_6_N001"
+      },
+      {
+        "NODE": "OROLOMA_6_N001"
+      },
+      {
+        "NODE": "CITYUKH_1_B1"
+      },
+      {
+        "NODE": "CITYUKH_1_N001"
+      },
+      {
+        "NODE": "MADERA_6_N014"
+      },
+      {
+        "NODE": "GLASS_6_N001"
+      },
+      {
+        "NODE": "GLASS_6_N008"
+      },
+      {
+        "NODE": "CASSIDY_6_N004"
+      },
+      {
+        "NODE": "WILLITS_6_N001"
+      },
+      {
+        "NODE": "CLOVRDLE_1_N001"
+      },
+      {
+        "NODE": "CLOVRDLE_7_N001"
+      },
+      {
+        "NODE": "MNDCTP_6_N001"
+      },
+      {
+        "NODE": "BOLTHSE_1_N009"
+      },
+      {
+        "NODE": "CHWCGN_1_B1"
+      },
+      {
+        "NODE": "CHWCHLA2_7_N001"
+      },
+      {
+        "NODE": "POD_CHWCHL_1_UNIT-APND"
+      },
+      {
+        "NODE": "CHOWCOGN_7_N001"
+      },
+      {
+        "NODE": "WESIX_6_N001"
+      },
+      {
+        "NODE": "DFS_1_N001"
+      },
+      {
+        "NODE": "CALPELLA_1_N001"
+      },
+      {
+        "NODE": "REDBUD_1_N001"
+      },
+      {
+        "NODE": "REDBUD_1_N004"
+      },
+      {
+        "NODE": "S632_7_N001"
+      },
+      {
+        "NODE": "S632_6_B1"
+      }
+    ]
+  },
+  "aq_winner": {
+    "value_column": "LMP",
+    "comparator": "lt",
+    "candidate_keys": [
+      {
+        "NODE": "NP15SLAK_5_N001"
+      },
+      {
+        "NODE": "ARVIN_6_N001"
+      },
+      {
+        "NODE": "GRMWYSM_6_N001"
+      },
+      {
+        "NODE": "KRNSNST_7_N001"
+      },
+      {
+        "NODE": "WEEDPTCH_6_N001"
+      },
+      {
+        "NODE": "WELLFILD_6_N001"
+      },
+      {
+        "NODE": "WELLFILD_6_N002"
+      },
+      {
+        "NODE": "KRNCNYN_6_N001"
+      },
+      {
+        "NODE": "RIOBRVQF_6_N001"
+      },
+      {
+        "NODE": "CONTROL_7_N022"
+      },
+      {
+        "NODE": "CONTROL_7_N024"
+      },
+      {
+        "NODE": "SHERWIN_1_N004"
+      },
+      {
+        "NODE": "CONTROL_7_N023"
+      },
+      {
+        "NODE": "CONTROLX_1_N003"
+      },
+      {
+        "NODE": "LUNDY_7_N003"
+      },
+      {
+        "NODE": "CONTROL_7_B1"
+      },
+      {
+        "NODE": "POD_BISHOP_1_ALAMO-APND"
+      },
+      {
+        "NODE": "CONTROL_7_N001"
+      },
+      {
+        "NODE": "CONTROL_7_N021"
+      },
+      {
+        "NODE": "BSPHYD26_7_N001"
+      },
+      {
+        "NODE": "CONTROLX_1_N001"
+      },
+      {
+        "NODE": "CONTROL_1_N034"
+      },
+      {
+        "NODE": "BSPHYD34_1_N001"
+      },
+      {
+        "NODE": "CONTROL_1_B1"
+      },
+      {
+        "NODE": "POD_BISHOP_1_UNITS-APND"
+      },
+      {
+        "NODE": "POD_CONTRL_1_POOLE-APND"
+      },
+      {
+        "NODE": "POD_CONTRL_1_QF-APND"
+      },
+      {
+        "NODE": "CONTROLX_1_N002"
+      },
+      {
+        "NODE": "LEEVINE_1_N001"
+      },
+      {
+        "NODE": "CSADIAB_7_N001"
+      },
+      {
+        "NODE": "CONTROLX_1_N005"
+      },
+      {
+        "NODE": "CONTROLX_1_N008"
+      },
+      {
+        "NODE": "CONTROLX_1_N009"
+      },
+      {
+        "NODE": "CONTROLX_1_N010"
+      },
+      {
+        "NODE": "CSADIAB_7_N003"
+      },
+      {
+        "NODE": "CONTROLX_1_N004"
+      },
+      {
+        "NODE": "CONTROL_7_N025"
+      },
+      {
+        "NODE": "TAP710_1_N004"
+      },
+      {
+        "NODE": "CHEVPLIN_6_N001"
+      },
+      {
+        "NODE": "KETTLEMN_6_N001"
+      },
+      {
+        "NODE": "AVENAL_6_GN001"
+      },
+      {
+        "NODE": "AVENAL_6_GN002"
+      },
+      {
+        "NODE": "AVENAL_6_GN003"
+      },
+      {
+        "NODE": "AVENGEN_7_B1"
+      },
+      {
+        "NODE": "AVENGEN_7_N001"
+      },
+      {
+        "NODE": "AVENGEN_7_N002"
+      },
+      {
+        "NODE": "S621AC_7_N001"
+      },
+      {
+        "NODE": "S621AC_7_N002"
+      },
+      {
+        "NODE": "POD_ARVINN_6_ORION1-APND"
+      },
+      {
+        "NODE": "POD_ARVINN_6_ORION2-APND"
+      },
+      {
+        "NODE": "SC21ATP_6_B1"
+      },
+      {
+        "NODE": "EISEN_6_N001"
+      },
+      {
+        "NODE": "ELCAJNGT_7_N004"
+      },
+      {
+        "NODE": "ELCAJNGT_7_N009"
+      },
+      {
+        "NODE": "ELCAJNGT_7_N010"
+      },
+      {
+        "NODE": "ELCAJNGT_7_N011"
+      },
+      {
+        "NODE": "ELCAJNGT_7_N001"
+      },
+      {
+        "NODE": "ELCAJON_6_B1"
+      },
+      {
+        "NODE": "POD_ELCAJN_6_UNITA1-APND"
+      },
+      {
+        "NODE": "ELCAJON_6_GN001"
+      },
+      {
+        "NODE": "ELCAJON_6_GN002"
+      },
+      {
+        "NODE": "ELCAJON_6_N027"
+      },
+      {
+        "NODE": "CPELCAJN_7_B1"
+      },
+      {
+        "NODE": "ELCAJNEG_7_GN001"
+      },
+      {
+        "NODE": "VENTSO_7_N2"
+      },
+      {
+        "NODE": "SNBRNRD_6_N001"
+      },
+      {
+        "NODE": "JAMACHA_6_N001"
+      },
+      {
+        "NODE": "JAMACHA_6_N006"
+      },
+      {
+        "NODE": "JAMACHA_6_N015"
+      },
+      {
+        "NODE": "GILLRAN_1_LN001"
+      },
+      {
+        "NODE": "GRANITE_6_N007"
+      },
+      {
+        "NODE": "GRANITE_6_N008"
+      },
+      {
+        "NODE": "HPLNDJT_6_N001"
+      },
+      {
+        "NODE": "CLERLKE_6_N001"
+      },
+      {
+        "NODE": "CLERLKE_6_N012"
+      },
+      {
+        "NODE": "UPPRLKE_6_N001"
+      },
+      {
+        "NODE": "GARFIELD_6_N001"
+      },
+      {
+        "NODE": "GRANITE_6_N001A"
+      },
+      {
+        "NODE": "WRGHTPP_6_N001"
+      },
+      {
+        "NODE": "WRGHTPP_6_N002"
+      },
+      {
+        "NODE": "NEWHALL_1_N001"
+      },
+      {
+        "NODE": "NEWHALL_1_N002"
+      },
+      {
+        "NODE": "TOMATAK_6_N001"
+      },
+      {
+        "NODE": "KEARNY_6_N036"
+      },
+      {
+        "NODE": "KEARNY_6_B1"
+      },
+      {
+        "NODE": "DAIRYLND_1_N001"
+      },
+      {
+        "NODE": "DAIRYLND_1_N013"
+      },
+      {
+        "NODE": "DAIRYLND_1_N011"
+      },
+      {
+        "NODE": "DARYLDGN_7_N002"
+      },
+      {
+        "NODE": "DARYLDGN_7_N003"
+      },
+      {
+        "NODE": "HARTLEY_6_N004"
+      },
+      {
+        "NODE": "HARTLEY_6_N001"
+      },
+      {
+        "NODE": "ARBURUA_6_N001"
+      },
+      {
+        "NODE": "ADERAG1_7_N001"
+      },
+      {
+        "NODE": "PMTFMPP_1_N001"
+      },
+      {
+        "NODE": "ADRATAP_1_B1"
+      },
+      {
+        "NODE": "POD_ADERA_1_SOLAR1-APND"
+      },
+      {
+        "NODE": "BIOMSJCT_6_B1"
+      },
+      {
+        "NODE": "BIOMSJCT_6_GN001"
+      },
+      {
+        "NODE": "Q607GEN_7_N002"
+      },
+      {
+        "NODE": "MENDOTA_1_B1"
+      },
+      {
+        "NODE": "POD_MNDOTA_1_SOLAR1-APND"
+      },
+      {
+        "NODE": "PCHCOPP_6_B1"
+      },
+      {
+        "NODE": "PCHCOPP_6_N001"
+      },
+      {
+        "NODE": "SOLBGEN_7_N001"
+      },
+      {
+        "NODE": "SOLBGEN_7_N002"
+      },
+      {
+        "NODE": "LTBERA06_7_N003"
+      },
+      {
+        "NODE": "INTLTUR_6_B1"
+      },
+      {
+        "NODE": "INTLTUR_6_N002"
+      },
+      {
+        "NODE": "LTBERA03_7_N001"
+      },
+      {
+        "NODE": "LTBERA05_7_N002"
+      },
+      {
+        "NODE": "LTBERA04_7_N001"
+      },
+      {
+        "NODE": "ONEILPMP_7_LN001"
+      },
+      {
+        "NODE": "ONEILPMP_7_N001"
+      },
+      {
+        "NODE": "ONEILPMP_7_N002"
+      },
+      {
+        "NODE": "ONEILPMP_7_N003"
+      },
+      {
+        "NODE": "ONEILPMP_7_N004"
+      },
+      {
+        "NODE": "ONEILPMP_7_N005"
+      },
+      {
+        "NODE": "ONEILPMP_7_N006"
+      },
+      {
+        "NODE": "ONLLPP_6_UNITS-APND"
+      },
+      {
+        "NODE": "CHEVPIPE_6_N001"
+      },
+      {
+        "NODE": "SNTANLA_6_N001"
+      },
+      {
+        "NODE": "SNTANLA_6_N004"
+      },
+      {
+        "NODE": "SHARON_1_N001"
+      },
+      {
+        "NODE": "ORTIGAGN_7_N001"
+      },
+      {
+        "NODE": "ORTIGAGN_7_N002"
+      },
+      {
+        "NODE": "ORTIGAGN_7_N004"
+      },
+      {
+        "NODE": "CANAL_6_N001"
+      },
+      {
+        "NODE": "PNTARNA_6_N001"
+      },
+      {
+        "NODE": "Q548_7_N001"
+      },
+      {
+        "NODE": "ORTIGAGN_7_N003"
+      },
+      {
+        "NODE": "ELK_6_N001"
+      },
+      {
+        "NODE": "BOSWELL_6_N001"
+      },
+      {
+        "NODE": "STOREY1_2_N003"
+      },
+      {
+        "NODE": "STOREY1_2_N006"
+      },
+      {
+        "NODE": "STOREY1_2_N007"
+      },
+      {
+        "NODE": "STOREY1_2_N008"
+      },
+      {
+        "NODE": "STOREY2_2_N001"
+      },
+      {
+        "NODE": "CHWCHLLA_1_B1"
+      },
+      {
+        "NODE": "CHWCHLLA_1_N001"
+      },
+      {
+        "NODE": "ANGIOLA_6_N001"
+      },
+      {
+        "NODE": "CHWCHLLA_1_N002"
+      },
+      {
+        "NODE": "CHWCHL_7_N001"
+      },
+      {
+        "NODE": "CHWCHL_7_N002"
+      },
+      {
+        "NODE": "KONOCTI6_6_N001"
+      },
+      {
+        "NODE": "KONOCTI6_6_N0027"
+      },
+      {
+        "NODE": "PHILO_6_N001"
+      },
+      {
+        "NODE": "LIVNGSTN_6_N001"
+      },
+      {
+        "NODE": "GRANITE_6_N001"
+      },
+      {
+        "NODE": "LEBEC_6_N001"
+      },
+      {
+        "NODE": "BIGRIVR_6_N001"
+      },
+      {
+        "NODE": "MIDDLTWN_6_N002"
+      },
+      {
+        "NODE": "MIDDLTWN_6_N101"
+      },
+      {
+        "NODE": "SNTARTA_6_N001"
+      },
+      {
+        "NODE": "SUNHRVST_7_N001"
+      },
+      {
+        "NODE": "GRANITE_6_N009"
+      },
+      {
+        "NODE": "GRNITE_7_N002"
+      },
+      {
+        "NODE": "BORDEN_2_N007"
+      },
+      {
+        "NODE": "BORDEN_2_N008"
+      },
+      {
+        "NODE": "MURRAYGN_7_N027"
+      },
+      {
+        "NODE": "MURRAY_6_N004"
+      },
+      {
+        "NODE": "MURRAY_6_N005"
+      },
+      {
+        "NODE": "GRDNEAST_1_N101"
+      },
+      {
+        "NODE": "GRDNEAST_1_N102"
+      },
+      {
+        "NODE": "MURRAYGN_7_N021"
+      },
+      {
+        "NODE": "MURRAYGN_7_N022"
+      },
+      {
+        "NODE": "MURRAYGN_7_N023"
+      },
+      {
+        "NODE": "MURRAYGN_7_N024"
+      },
+      {
+        "NODE": "MURRAYGN_7_N025"
+      },
+      {
+        "NODE": "MURRAYGN_7_N026"
+      },
+      {
+        "NODE": "MURRAYGN_7_N018"
+      },
+      {
+        "NODE": "MURRAY_6_N001"
+      },
+      {
+        "NODE": "MURRAY_6_N015"
+      },
+      {
+        "NODE": "BRUNSWCK_1_N101"
+      },
+      {
+        "NODE": "CASTAC_6_N001"
+      },
+      {
+        "NODE": "WRGTSRGN_7_N001"
+      },
+      {
+        "NODE": "FTBRGD1_7_N003"
+      },
+      {
+        "NODE": "GYSRVLLE_6_N001"
+      },
+      {
+        "NODE": "GYSRVLLE_6_N003"
+      },
+      {
+        "NODE": "GYSRVLLE_6_N005"
+      },
+      {
+        "NODE": "POD_GYSRVL_7_WSPRNG-APND"
+      },
+      {
+        "NODE": "PACIPIP_6_N001"
+      },
+      {
+        "NODE": "STOREY1_2_N001"
+      },
+      {
+        "NODE": "CANAL_6_N006"
+      },
+      {
+        "NODE": "Q829GEN_7_N001"
+      },
+      {
+        "NODE": "PNCHVS_2_SOLAR-APND"
+      },
+      {
+        "NODE": "Q829GEN_7_N002"
+      },
+      {
+        "NODE": "POD_PNCHVS_2_SOLAR-APND"
+      },
+      {
+        "NODE": "LASAGUIL_2_B1"
+      },
+      {
+        "NODE": "FRWTG1_7_N001"
+      },
+      {
+        "NODE": "CORCRAN2_7_N001"
+      },
+      {
+        "NODE": "ROSE_6_N001"
+      },
+      {
+        "NODE": "POD_WAUKNA_1_SOLAR2-APND"
+      },
+      {
+        "NODE": "WAUKENA_1_B1"
+      },
+      {
+        "NODE": "ELPECO_6_N004"
+      },
+      {
+        "NODE": "ELPECO_6_N005"
+      },
+      {
+        "NODE": "FIREBAGH_6_N001"
+      },
+      {
+        "NODE": "MERCEDFL_7_N001"
+      },
+      {
+        "NODE": "MERCEDFL_7_N002"
+      },
+      {
+        "NODE": "FTBRGD2_7_N003"
+      },
+      {
+        "NODE": "CORCCITY_7_N002"
+      },
+      {
+        "NODE": "CORCORAN_1_N005"
+      },
+      {
+        "NODE": "GARCIA_6_N001"
+      },
+      {
+        "NODE": "CORCORAN_1_N001"
+      },
+      {
+        "NODE": "CORCORAN_7_N001"
+      },
+      {
+        "NODE": "CERTTEED_1_N001"
+      },
+      {
+        "NODE": "CERTTEED_1_N002"
+      },
+      {
+        "NODE": "WAUKENA_7_N003"
+      },
+      {
+        "NODE": "GRAPEVNE_6_GN001"
+      },
+      {
+        "NODE": "GRAPEVNE_6_N001"
+      },
+      {
+        "NODE": "TECUYA_6_N001"
+      },
+      {
+        "NODE": "TEJON_6_N014"
+      },
+      {
+        "NODE": "TEJON_6_N001"
+      },
+      {
+        "NODE": "BONITA_6_N001"
+      },
+      {
+        "NODE": "ELNIDO_1_N004"
+      },
+      {
+        "NODE": "MERCED_1_N002"
+      },
+      {
+        "NODE": "MERCED_7_N002"
+      },
+      {
+        "NODE": "MERCED_7_N003"
+      },
+      {
+        "NODE": "OAKHURST_1_N001"
+      },
+      {
+        "NODE": "OAKHURST_1_N002"
+      },
+      {
+        "NODE": "CORSGOLD_1_N001"
+      },
+      {
+        "NODE": "CORSGOLD_1_N003"
+      },
+      {
+        "NODE": "HAMMONDS_1_N001"
+      },
+      {
+        "NODE": "DOSPALS_6_N001"
+      },
+      {
+        "NODE": "DOSPALS_7_N002"
+      },
+      {
+        "NODE": "PLSNTVLY_6_N001"
+      },
+      {
+        "NODE": "MCSWAIN_6_N001"
+      },
+      {
+        "NODE": "OROLMGN_7_N004"
+      },
+      {
+        "NODE": "OROLMGN_7_N005"
+      },
+      {
+        "NODE": "OROLOMA_1_N005"
+      },
+      {
+        "NODE": "UKIAH_1_N001"
+      },
+      {
+        "NODE": "UKIAH_1_N005"
+      },
+      {
+        "NODE": "WESTLAND_6_N001"
+      },
+      {
+        "NODE": "OROLOMA_6_N001"
+      },
+      {
+        "NODE": "CITYUKH_1_B1"
+      },
+      {
+        "NODE": "CITYUKH_1_N001"
+      },
+      {
+        "NODE": "MADERA_6_N014"
+      },
+      {
+        "NODE": "GLASS_6_N001"
+      },
+      {
+        "NODE": "GLASS_6_N008"
+      },
+      {
+        "NODE": "CASSIDY_6_N004"
+      },
+      {
+        "NODE": "WILLITS_6_N001"
+      },
+      {
+        "NODE": "CLOVRDLE_1_N001"
+      },
+      {
+        "NODE": "CLOVRDLE_7_N001"
+      },
+      {
+        "NODE": "MNDCTP_6_N001"
+      },
+      {
+        "NODE": "BOLTHSE_1_N009"
+      },
+      {
+        "NODE": "CHWCGN_1_B1"
+      },
+      {
+        "NODE": "CHWCHLA2_7_N001"
+      },
+      {
+        "NODE": "POD_CHWCHL_1_UNIT-APND"
+      },
+      {
+        "NODE": "CHOWCOGN_7_N001"
+      },
+      {
+        "NODE": "WESIX_6_N001"
+      },
+      {
+        "NODE": "DFS_1_N001"
+      },
+      {
+        "NODE": "CALPELLA_1_N001"
+      },
+      {
+        "NODE": "REDBUD_1_N001"
+      },
+      {
+        "NODE": "REDBUD_1_N004"
+      },
+      {
+        "NODE": "S632_7_N001"
+      },
+      {
+        "NODE": "S632_6_B1"
+      }
+    ]
+  },
+  "aq_topk": {
+    "value_column": "LMP",
+    "comparator": "lt",
+    "k": 3,
+    "candidate_keys": [
+      {
+        "NODE": "NP15SLAK_5_N001"
+      },
+      {
+        "NODE": "ARVIN_6_N001"
+      },
+      {
+        "NODE": "GRMWYSM_6_N001"
+      },
+      {
+        "NODE": "KRNSNST_7_N001"
+      },
+      {
+        "NODE": "WEEDPTCH_6_N001"
+      },
+      {
+        "NODE": "WELLFILD_6_N001"
+      },
+      {
+        "NODE": "WELLFILD_6_N002"
+      },
+      {
+        "NODE": "KRNCNYN_6_N001"
+      },
+      {
+        "NODE": "RIOBRVQF_6_N001"
+      },
+      {
+        "NODE": "CONTROL_7_N022"
+      },
+      {
+        "NODE": "CONTROL_7_N024"
+      },
+      {
+        "NODE": "SHERWIN_1_N004"
+      },
+      {
+        "NODE": "CONTROL_7_N023"
+      },
+      {
+        "NODE": "CONTROLX_1_N003"
+      },
+      {
+        "NODE": "LUNDY_7_N003"
+      },
+      {
+        "NODE": "CONTROL_7_B1"
+      },
+      {
+        "NODE": "POD_BISHOP_1_ALAMO-APND"
+      },
+      {
+        "NODE": "CONTROL_7_N001"
+      },
+      {
+        "NODE": "CONTROL_7_N021"
+      },
+      {
+        "NODE": "BSPHYD26_7_N001"
+      },
+      {
+        "NODE": "CONTROLX_1_N001"
+      },
+      {
+        "NODE": "CONTROL_1_N034"
+      },
+      {
+        "NODE": "BSPHYD34_1_N001"
+      },
+      {
+        "NODE": "CONTROL_1_B1"
+      },
+      {
+        "NODE": "POD_BISHOP_1_UNITS-APND"
+      },
+      {
+        "NODE": "POD_CONTRL_1_POOLE-APND"
+      },
+      {
+        "NODE": "POD_CONTRL_1_QF-APND"
+      },
+      {
+        "NODE": "CONTROLX_1_N002"
+      },
+      {
+        "NODE": "LEEVINE_1_N001"
+      },
+      {
+        "NODE": "CSADIAB_7_N001"
+      },
+      {
+        "NODE": "CONTROLX_1_N005"
+      },
+      {
+        "NODE": "CONTROLX_1_N008"
+      },
+      {
+        "NODE": "CONTROLX_1_N009"
+      },
+      {
+        "NODE": "CONTROLX_1_N010"
+      },
+      {
+        "NODE": "CSADIAB_7_N003"
+      },
+      {
+        "NODE": "CONTROLX_1_N004"
+      },
+      {
+        "NODE": "CONTROL_7_N025"
+      },
+      {
+        "NODE": "TAP710_1_N004"
+      },
+      {
+        "NODE": "CHEVPLIN_6_N001"
+      },
+      {
+        "NODE": "KETTLEMN_6_N001"
+      },
+      {
+        "NODE": "AVENAL_6_GN001"
+      },
+      {
+        "NODE": "AVENAL_6_GN002"
+      },
+      {
+        "NODE": "AVENAL_6_GN003"
+      },
+      {
+        "NODE": "AVENGEN_7_B1"
+      },
+      {
+        "NODE": "AVENGEN_7_N001"
+      },
+      {
+        "NODE": "AVENGEN_7_N002"
+      },
+      {
+        "NODE": "S621AC_7_N001"
+      },
+      {
+        "NODE": "S621AC_7_N002"
+      },
+      {
+        "NODE": "POD_ARVINN_6_ORION1-APND"
+      },
+      {
+        "NODE": "POD_ARVINN_6_ORION2-APND"
+      },
+      {
+        "NODE": "SC21ATP_6_B1"
+      },
+      {
+        "NODE": "EISEN_6_N001"
+      },
+      {
+        "NODE": "ELCAJNGT_7_N004"
+      },
+      {
+        "NODE": "ELCAJNGT_7_N009"
+      },
+      {
+        "NODE": "ELCAJNGT_7_N010"
+      },
+      {
+        "NODE": "ELCAJNGT_7_N011"
+      },
+      {
+        "NODE": "ELCAJNGT_7_N001"
+      },
+      {
+        "NODE": "ELCAJON_6_B1"
+      },
+      {
+        "NODE": "POD_ELCAJN_6_UNITA1-APND"
+      },
+      {
+        "NODE": "ELCAJON_6_GN001"
+      },
+      {
+        "NODE": "ELCAJON_6_GN002"
+      },
+      {
+        "NODE": "ELCAJON_6_N027"
+      },
+      {
+        "NODE": "CPELCAJN_7_B1"
+      },
+      {
+        "NODE": "ELCAJNEG_7_GN001"
+      },
+      {
+        "NODE": "VENTSO_7_N2"
+      },
+      {
+        "NODE": "SNBRNRD_6_N001"
+      },
+      {
+        "NODE": "JAMACHA_6_N001"
+      },
+      {
+        "NODE": "JAMACHA_6_N006"
+      },
+      {
+        "NODE": "JAMACHA_6_N015"
+      },
+      {
+        "NODE": "GILLRAN_1_LN001"
+      },
+      {
+        "NODE": "GRANITE_6_N007"
+      },
+      {
+        "NODE": "GRANITE_6_N008"
+      },
+      {
+        "NODE": "HPLNDJT_6_N001"
+      },
+      {
+        "NODE": "CLERLKE_6_N001"
+      },
+      {
+        "NODE": "CLERLKE_6_N012"
+      },
+      {
+        "NODE": "UPPRLKE_6_N001"
+      },
+      {
+        "NODE": "GARFIELD_6_N001"
+      },
+      {
+        "NODE": "GRANITE_6_N001A"
+      },
+      {
+        "NODE": "WRGHTPP_6_N001"
+      },
+      {
+        "NODE": "WRGHTPP_6_N002"
+      },
+      {
+        "NODE": "NEWHALL_1_N001"
+      },
+      {
+        "NODE": "NEWHALL_1_N002"
+      },
+      {
+        "NODE": "TOMATAK_6_N001"
+      },
+      {
+        "NODE": "KEARNY_6_N036"
+      },
+      {
+        "NODE": "KEARNY_6_B1"
+      },
+      {
+        "NODE": "DAIRYLND_1_N001"
+      },
+      {
+        "NODE": "DAIRYLND_1_N013"
+      },
+      {
+        "NODE": "DAIRYLND_1_N011"
+      },
+      {
+        "NODE": "DARYLDGN_7_N002"
+      },
+      {
+        "NODE": "DARYLDGN_7_N003"
+      },
+      {
+        "NODE": "HARTLEY_6_N004"
+      },
+      {
+        "NODE": "HARTLEY_6_N001"
+      },
+      {
+        "NODE": "ARBURUA_6_N001"
+      },
+      {
+        "NODE": "ADERAG1_7_N001"
+      },
+      {
+        "NODE": "PMTFMPP_1_N001"
+      },
+      {
+        "NODE": "ADRATAP_1_B1"
+      },
+      {
+        "NODE": "POD_ADERA_1_SOLAR1-APND"
+      },
+      {
+        "NODE": "BIOMSJCT_6_B1"
+      },
+      {
+        "NODE": "BIOMSJCT_6_GN001"
+      },
+      {
+        "NODE": "Q607GEN_7_N002"
+      },
+      {
+        "NODE": "MENDOTA_1_B1"
+      },
+      {
+        "NODE": "POD_MNDOTA_1_SOLAR1-APND"
+      },
+      {
+        "NODE": "PCHCOPP_6_B1"
+      },
+      {
+        "NODE": "PCHCOPP_6_N001"
+      },
+      {
+        "NODE": "SOLBGEN_7_N001"
+      },
+      {
+        "NODE": "SOLBGEN_7_N002"
+      },
+      {
+        "NODE": "LTBERA06_7_N003"
+      },
+      {
+        "NODE": "INTLTUR_6_B1"
+      },
+      {
+        "NODE": "INTLTUR_6_N002"
+      },
+      {
+        "NODE": "LTBERA03_7_N001"
+      },
+      {
+        "NODE": "LTBERA05_7_N002"
+      },
+      {
+        "NODE": "LTBERA04_7_N001"
+      },
+      {
+        "NODE": "ONEILPMP_7_LN001"
+      },
+      {
+        "NODE": "ONEILPMP_7_N001"
+      },
+      {
+        "NODE": "ONEILPMP_7_N002"
+      },
+      {
+        "NODE": "ONEILPMP_7_N003"
+      },
+      {
+        "NODE": "ONEILPMP_7_N004"
+      },
+      {
+        "NODE": "ONEILPMP_7_N005"
+      },
+      {
+        "NODE": "ONEILPMP_7_N006"
+      },
+      {
+        "NODE": "ONLLPP_6_UNITS-APND"
+      },
+      {
+        "NODE": "CHEVPIPE_6_N001"
+      },
+      {
+        "NODE": "SNTANLA_6_N001"
+      },
+      {
+        "NODE": "SNTANLA_6_N004"
+      },
+      {
+        "NODE": "SHARON_1_N001"
+      },
+      {
+        "NODE": "ORTIGAGN_7_N001"
+      },
+      {
+        "NODE": "ORTIGAGN_7_N002"
+      },
+      {
+        "NODE": "ORTIGAGN_7_N004"
+      },
+      {
+        "NODE": "CANAL_6_N001"
+      },
+      {
+        "NODE": "PNTARNA_6_N001"
+      },
+      {
+        "NODE": "Q548_7_N001"
+      },
+      {
+        "NODE": "ORTIGAGN_7_N003"
+      },
+      {
+        "NODE": "ELK_6_N001"
+      },
+      {
+        "NODE": "BOSWELL_6_N001"
+      },
+      {
+        "NODE": "STOREY1_2_N003"
+      },
+      {
+        "NODE": "STOREY1_2_N006"
+      },
+      {
+        "NODE": "STOREY1_2_N007"
+      },
+      {
+        "NODE": "STOREY1_2_N008"
+      },
+      {
+        "NODE": "STOREY2_2_N001"
+      },
+      {
+        "NODE": "CHWCHLLA_1_B1"
+      },
+      {
+        "NODE": "CHWCHLLA_1_N001"
+      },
+      {
+        "NODE": "ANGIOLA_6_N001"
+      },
+      {
+        "NODE": "CHWCHLLA_1_N002"
+      },
+      {
+        "NODE": "CHWCHL_7_N001"
+      },
+      {
+        "NODE": "CHWCHL_7_N002"
+      },
+      {
+        "NODE": "KONOCTI6_6_N001"
+      },
+      {
+        "NODE": "KONOCTI6_6_N0027"
+      },
+      {
+        "NODE": "PHILO_6_N001"
+      },
+      {
+        "NODE": "LIVNGSTN_6_N001"
+      },
+      {
+        "NODE": "GRANITE_6_N001"
+      },
+      {
+        "NODE": "LEBEC_6_N001"
+      },
+      {
+        "NODE": "BIGRIVR_6_N001"
+      },
+      {
+        "NODE": "MIDDLTWN_6_N002"
+      },
+      {
+        "NODE": "MIDDLTWN_6_N101"
+      },
+      {
+        "NODE": "SNTARTA_6_N001"
+      },
+      {
+        "NODE": "SUNHRVST_7_N001"
+      },
+      {
+        "NODE": "GRANITE_6_N009"
+      },
+      {
+        "NODE": "GRNITE_7_N002"
+      },
+      {
+        "NODE": "BORDEN_2_N007"
+      },
+      {
+        "NODE": "BORDEN_2_N008"
+      },
+      {
+        "NODE": "MURRAYGN_7_N027"
+      },
+      {
+        "NODE": "MURRAY_6_N004"
+      },
+      {
+        "NODE": "MURRAY_6_N005"
+      },
+      {
+        "NODE": "GRDNEAST_1_N101"
+      },
+      {
+        "NODE": "GRDNEAST_1_N102"
+      },
+      {
+        "NODE": "MURRAYGN_7_N021"
+      },
+      {
+        "NODE": "MURRAYGN_7_N022"
+      },
+      {
+        "NODE": "MURRAYGN_7_N023"
+      },
+      {
+        "NODE": "MURRAYGN_7_N024"
+      },
+      {
+        "NODE": "MURRAYGN_7_N025"
+      },
+      {
+        "NODE": "MURRAYGN_7_N026"
+      },
+      {
+        "NODE": "MURRAYGN_7_N018"
+      },
+      {
+        "NODE": "MURRAY_6_N001"
+      },
+      {
+        "NODE": "MURRAY_6_N015"
+      },
+      {
+        "NODE": "BRUNSWCK_1_N101"
+      },
+      {
+        "NODE": "CASTAC_6_N001"
+      },
+      {
+        "NODE": "WRGTSRGN_7_N001"
+      },
+      {
+        "NODE": "FTBRGD1_7_N003"
+      },
+      {
+        "NODE": "GYSRVLLE_6_N001"
+      },
+      {
+        "NODE": "GYSRVLLE_6_N003"
+      },
+      {
+        "NODE": "GYSRVLLE_6_N005"
+      },
+      {
+        "NODE": "POD_GYSRVL_7_WSPRNG-APND"
+      },
+      {
+        "NODE": "PACIPIP_6_N001"
+      },
+      {
+        "NODE": "STOREY1_2_N001"
+      },
+      {
+        "NODE": "CANAL_6_N006"
+      },
+      {
+        "NODE": "Q829GEN_7_N001"
+      },
+      {
+        "NODE": "PNCHVS_2_SOLAR-APND"
+      },
+      {
+        "NODE": "Q829GEN_7_N002"
+      },
+      {
+        "NODE": "POD_PNCHVS_2_SOLAR-APND"
+      },
+      {
+        "NODE": "LASAGUIL_2_B1"
+      },
+      {
+        "NODE": "FRWTG1_7_N001"
+      },
+      {
+        "NODE": "CORCRAN2_7_N001"
+      },
+      {
+        "NODE": "ROSE_6_N001"
+      },
+      {
+        "NODE": "POD_WAUKNA_1_SOLAR2-APND"
+      },
+      {
+        "NODE": "WAUKENA_1_B1"
+      },
+      {
+        "NODE": "ELPECO_6_N004"
+      },
+      {
+        "NODE": "ELPECO_6_N005"
+      },
+      {
+        "NODE": "FIREBAGH_6_N001"
+      },
+      {
+        "NODE": "MERCEDFL_7_N001"
+      },
+      {
+        "NODE": "MERCEDFL_7_N002"
+      },
+      {
+        "NODE": "FTBRGD2_7_N003"
+      },
+      {
+        "NODE": "CORCCITY_7_N002"
+      },
+      {
+        "NODE": "CORCORAN_1_N005"
+      },
+      {
+        "NODE": "GARCIA_6_N001"
+      },
+      {
+        "NODE": "CORCORAN_1_N001"
+      },
+      {
+        "NODE": "CORCORAN_7_N001"
+      },
+      {
+        "NODE": "CERTTEED_1_N001"
+      },
+      {
+        "NODE": "CERTTEED_1_N002"
+      },
+      {
+        "NODE": "WAUKENA_7_N003"
+      },
+      {
+        "NODE": "GRAPEVNE_6_GN001"
+      },
+      {
+        "NODE": "GRAPEVNE_6_N001"
+      },
+      {
+        "NODE": "TECUYA_6_N001"
+      },
+      {
+        "NODE": "TEJON_6_N014"
+      },
+      {
+        "NODE": "TEJON_6_N001"
+      },
+      {
+        "NODE": "BONITA_6_N001"
+      },
+      {
+        "NODE": "ELNIDO_1_N004"
+      },
+      {
+        "NODE": "MERCED_1_N002"
+      },
+      {
+        "NODE": "MERCED_7_N002"
+      },
+      {
+        "NODE": "MERCED_7_N003"
+      },
+      {
+        "NODE": "OAKHURST_1_N001"
+      },
+      {
+        "NODE": "OAKHURST_1_N002"
+      },
+      {
+        "NODE": "CORSGOLD_1_N001"
+      },
+      {
+        "NODE": "CORSGOLD_1_N003"
+      },
+      {
+        "NODE": "HAMMONDS_1_N001"
+      },
+      {
+        "NODE": "DOSPALS_6_N001"
+      },
+      {
+        "NODE": "DOSPALS_7_N002"
+      },
+      {
+        "NODE": "PLSNTVLY_6_N001"
+      },
+      {
+        "NODE": "MCSWAIN_6_N001"
+      },
+      {
+        "NODE": "OROLMGN_7_N004"
+      },
+      {
+        "NODE": "OROLMGN_7_N005"
+      },
+      {
+        "NODE": "OROLOMA_1_N005"
+      },
+      {
+        "NODE": "UKIAH_1_N001"
+      },
+      {
+        "NODE": "UKIAH_1_N005"
+      },
+      {
+        "NODE": "WESTLAND_6_N001"
+      },
+      {
+        "NODE": "OROLOMA_6_N001"
+      },
+      {
+        "NODE": "CITYUKH_1_B1"
+      },
+      {
+        "NODE": "CITYUKH_1_N001"
+      },
+      {
+        "NODE": "MADERA_6_N014"
+      },
+      {
+        "NODE": "GLASS_6_N001"
+      },
+      {
+        "NODE": "GLASS_6_N008"
+      },
+      {
+        "NODE": "CASSIDY_6_N004"
+      },
+      {
+        "NODE": "WILLITS_6_N001"
+      },
+      {
+        "NODE": "CLOVRDLE_1_N001"
+      },
+      {
+        "NODE": "CLOVRDLE_7_N001"
+      },
+      {
+        "NODE": "MNDCTP_6_N001"
+      },
+      {
+        "NODE": "BOLTHSE_1_N009"
+      },
+      {
+        "NODE": "CHWCGN_1_B1"
+      },
+      {
+        "NODE": "CHWCHLA2_7_N001"
+      },
+      {
+        "NODE": "POD_CHWCHL_1_UNIT-APND"
+      },
+      {
+        "NODE": "CHOWCOGN_7_N001"
+      },
+      {
+        "NODE": "WESIX_6_N001"
+      },
+      {
+        "NODE": "DFS_1_N001"
+      },
+      {
+        "NODE": "CALPELLA_1_N001"
+      },
+      {
+        "NODE": "REDBUD_1_N001"
+      },
+      {
+        "NODE": "REDBUD_1_N004"
+      },
+      {
+        "NODE": "S632_7_N001"
+      },
+      {
+        "NODE": "S632_6_B1"
+      }
+    ]
+  },
+  "_metadata": {
+    "source": "CAISO OASIS PRC_LMP DAM grp_type=ALL",
+    "scd2_root": "datasets/EXTERNAL_TEMPORAL_DATASETS/POWER_MARKETS/caiso_oasis/derived/benchmark_campaign_202504_202604/scd2",
+    "start": "2025-04-01T00:00:00Z",
+    "end": "2026-04-01T00:00:00Z",
+    "stats": {
+      "lmp_p95": 57.20827,
+      "mcc_p95": 3.22985,
+      "rows": 148262718,
+      "nodes": 17491,
+      "interval_starts": 8753
+    },
+    "full_coverage_node_count": 16481,
+    "cohort_policy": "volatility_panel",
+    "cohort": {
+      "policy": "volatility_panel",
+      "panel_size": 256,
+      "reference": "NP15SLAK_5_N001",
+      "count_candidates": [
+        "ARVIN_6_N001",
+        "GRMWYSM_6_N001",
+        "KRNSNST_7_N001",
+        "WEEDPTCH_6_N001",
+        "WELLFILD_6_N001",
+        "WELLFILD_6_N002",
+        "KRNCNYN_6_N001",
+        "RIOBRVQF_6_N001",
+        "CONTROL_7_N022",
+        "CONTROL_7_N024",
+        "SHERWIN_1_N004",
+        "CONTROL_7_N023",
+        "CONTROLX_1_N003",
+        "LUNDY_7_N003",
+        "CONTROL_7_B1",
+        "POD_BISHOP_1_ALAMO-APND",
+        "CONTROL_7_N001",
+        "CONTROL_7_N021",
+        "BSPHYD26_7_N001",
+        "CONTROLX_1_N001",
+        "CONTROL_1_N034",
+        "BSPHYD34_1_N001",
+        "CONTROL_1_B1",
+        "POD_BISHOP_1_UNITS-APND",
+        "POD_CONTRL_1_POOLE-APND",
+        "POD_CONTRL_1_QF-APND",
+        "CONTROLX_1_N002",
+        "LEEVINE_1_N001",
+        "CSADIAB_7_N001",
+        "CONTROLX_1_N005",
+        "CONTROLX_1_N008",
+        "CONTROLX_1_N009",
+        "CONTROLX_1_N010",
+        "CSADIAB_7_N003",
+        "CONTROLX_1_N004",
+        "CONTROL_7_N025",
+        "TAP710_1_N004",
+        "CHEVPLIN_6_N001",
+        "KETTLEMN_6_N001",
+        "AVENAL_6_GN001",
+        "AVENAL_6_GN002",
+        "AVENAL_6_GN003",
+        "AVENGEN_7_B1",
+        "AVENGEN_7_N001",
+        "AVENGEN_7_N002",
+        "S621AC_7_N001",
+        "S621AC_7_N002",
+        "POD_ARVINN_6_ORION1-APND",
+        "POD_ARVINN_6_ORION2-APND",
+        "SC21ATP_6_B1",
+        "EISEN_6_N001",
+        "ELCAJNGT_7_N004",
+        "ELCAJNGT_7_N009",
+        "ELCAJNGT_7_N010",
+        "ELCAJNGT_7_N011",
+        "ELCAJNGT_7_N001",
+        "ELCAJON_6_B1",
+        "POD_ELCAJN_6_UNITA1-APND",
+        "ELCAJON_6_GN001",
+        "ELCAJON_6_GN002",
+        "ELCAJON_6_N027",
+        "CPELCAJN_7_B1",
+        "ELCAJNEG_7_GN001",
+        "VENTSO_7_N2",
+        "SNBRNRD_6_N001",
+        "JAMACHA_6_N001",
+        "JAMACHA_6_N006",
+        "JAMACHA_6_N015",
+        "GILLRAN_1_LN001",
+        "GRANITE_6_N007",
+        "GRANITE_6_N008",
+        "HPLNDJT_6_N001",
+        "CLERLKE_6_N001",
+        "CLERLKE_6_N012",
+        "UPPRLKE_6_N001",
+        "GARFIELD_6_N001",
+        "GRANITE_6_N001A",
+        "WRGHTPP_6_N001",
+        "WRGHTPP_6_N002",
+        "NEWHALL_1_N001",
+        "NEWHALL_1_N002",
+        "TOMATAK_6_N001",
+        "KEARNY_6_N036",
+        "KEARNY_6_B1",
+        "DAIRYLND_1_N001",
+        "DAIRYLND_1_N013",
+        "DAIRYLND_1_N011",
+        "DARYLDGN_7_N002",
+        "DARYLDGN_7_N003",
+        "HARTLEY_6_N004",
+        "HARTLEY_6_N001",
+        "ARBURUA_6_N001",
+        "ADERAG1_7_N001",
+        "PMTFMPP_1_N001",
+        "ADRATAP_1_B1",
+        "POD_ADERA_1_SOLAR1-APND",
+        "BIOMSJCT_6_B1",
+        "BIOMSJCT_6_GN001",
+        "Q607GEN_7_N002",
+        "MENDOTA_1_B1",
+        "POD_MNDOTA_1_SOLAR1-APND",
+        "PCHCOPP_6_B1",
+        "PCHCOPP_6_N001",
+        "SOLBGEN_7_N001",
+        "SOLBGEN_7_N002",
+        "LTBERA06_7_N003",
+        "INTLTUR_6_B1",
+        "INTLTUR_6_N002",
+        "LTBERA03_7_N001",
+        "LTBERA05_7_N002",
+        "LTBERA04_7_N001",
+        "ONEILPMP_7_LN001",
+        "ONEILPMP_7_N001",
+        "ONEILPMP_7_N002",
+        "ONEILPMP_7_N003",
+        "ONEILPMP_7_N004",
+        "ONEILPMP_7_N005",
+        "ONEILPMP_7_N006",
+        "ONLLPP_6_UNITS-APND",
+        "CHEVPIPE_6_N001",
+        "SNTANLA_6_N001",
+        "SNTANLA_6_N004",
+        "SHARON_1_N001",
+        "ORTIGAGN_7_N001",
+        "ORTIGAGN_7_N002",
+        "ORTIGAGN_7_N004",
+        "CANAL_6_N001",
+        "PNTARNA_6_N001",
+        "Q548_7_N001",
+        "ORTIGAGN_7_N003",
+        "ELK_6_N001",
+        "BOSWELL_6_N001",
+        "STOREY1_2_N003",
+        "STOREY1_2_N006",
+        "STOREY1_2_N007",
+        "STOREY1_2_N008",
+        "STOREY2_2_N001",
+        "CHWCHLLA_1_B1",
+        "CHWCHLLA_1_N001",
+        "ANGIOLA_6_N001",
+        "CHWCHLLA_1_N002",
+        "CHWCHL_7_N001",
+        "CHWCHL_7_N002",
+        "KONOCTI6_6_N001",
+        "KONOCTI6_6_N0027",
+        "PHILO_6_N001",
+        "LIVNGSTN_6_N001",
+        "GRANITE_6_N001",
+        "LEBEC_6_N001",
+        "BIGRIVR_6_N001",
+        "MIDDLTWN_6_N002",
+        "MIDDLTWN_6_N101",
+        "SNTARTA_6_N001",
+        "SUNHRVST_7_N001",
+        "GRANITE_6_N009",
+        "GRNITE_7_N002",
+        "BORDEN_2_N007",
+        "BORDEN_2_N008",
+        "MURRAYGN_7_N027",
+        "MURRAY_6_N004",
+        "MURRAY_6_N005",
+        "GRDNEAST_1_N101",
+        "GRDNEAST_1_N102",
+        "MURRAYGN_7_N021",
+        "MURRAYGN_7_N022",
+        "MURRAYGN_7_N023",
+        "MURRAYGN_7_N024",
+        "MURRAYGN_7_N025",
+        "MURRAYGN_7_N026",
+        "MURRAYGN_7_N018",
+        "MURRAY_6_N001",
+        "MURRAY_6_N015",
+        "BRUNSWCK_1_N101",
+        "CASTAC_6_N001",
+        "WRGTSRGN_7_N001",
+        "FTBRGD1_7_N003",
+        "GYSRVLLE_6_N001",
+        "GYSRVLLE_6_N003",
+        "GYSRVLLE_6_N005",
+        "POD_GYSRVL_7_WSPRNG-APND",
+        "PACIPIP_6_N001",
+        "STOREY1_2_N001",
+        "CANAL_6_N006",
+        "Q829GEN_7_N001",
+        "PNCHVS_2_SOLAR-APND",
+        "Q829GEN_7_N002",
+        "POD_PNCHVS_2_SOLAR-APND",
+        "LASAGUIL_2_B1",
+        "FRWTG1_7_N001",
+        "CORCRAN2_7_N001",
+        "ROSE_6_N001",
+        "POD_WAUKNA_1_SOLAR2-APND",
+        "WAUKENA_1_B1",
+        "ELPECO_6_N004",
+        "ELPECO_6_N005",
+        "FIREBAGH_6_N001",
+        "MERCEDFL_7_N001",
+        "MERCEDFL_7_N002",
+        "FTBRGD2_7_N003",
+        "CORCCITY_7_N002",
+        "CORCORAN_1_N005",
+        "GARCIA_6_N001",
+        "CORCORAN_1_N001",
+        "CORCORAN_7_N001",
+        "CERTTEED_1_N001",
+        "CERTTEED_1_N002",
+        "WAUKENA_7_N003",
+        "GRAPEVNE_6_GN001",
+        "GRAPEVNE_6_N001",
+        "TECUYA_6_N001",
+        "TEJON_6_N014",
+        "TEJON_6_N001",
+        "BONITA_6_N001",
+        "ELNIDO_1_N004",
+        "MERCED_1_N002",
+        "MERCED_7_N002",
+        "MERCED_7_N003",
+        "OAKHURST_1_N001",
+        "OAKHURST_1_N002",
+        "CORSGOLD_1_N001",
+        "CORSGOLD_1_N003",
+        "HAMMONDS_1_N001",
+        "DOSPALS_6_N001",
+        "DOSPALS_7_N002",
+        "PLSNTVLY_6_N001",
+        "MCSWAIN_6_N001",
+        "OROLMGN_7_N004",
+        "OROLMGN_7_N005",
+        "OROLOMA_1_N005",
+        "UKIAH_1_N001",
+        "UKIAH_1_N005",
+        "WESTLAND_6_N001",
+        "OROLOMA_6_N001",
+        "CITYUKH_1_B1",
+        "CITYUKH_1_N001",
+        "MADERA_6_N014",
+        "GLASS_6_N001",
+        "GLASS_6_N008",
+        "CASSIDY_6_N004",
+        "WILLITS_6_N001",
+        "CLOVRDLE_1_N001",
+        "CLOVRDLE_7_N001",
+        "MNDCTP_6_N001",
+        "BOLTHSE_1_N009",
+        "CHWCGN_1_B1",
+        "CHWCHLA2_7_N001",
+        "POD_CHWCHL_1_UNIT-APND",
+        "CHOWCOGN_7_N001",
+        "WESIX_6_N001",
+        "DFS_1_N001",
+        "CALPELLA_1_N001",
+        "REDBUD_1_N001",
+        "REDBUD_1_N004",
+        "S632_7_N001",
+        "S632_6_B1"
+      ],
+      "winner_candidates": [
+        "NP15SLAK_5_N001",
+        "ARVIN_6_N001",
+        "GRMWYSM_6_N001",
+        "KRNSNST_7_N001",
+        "WEEDPTCH_6_N001",
+        "WELLFILD_6_N001",
+        "WELLFILD_6_N002",
+        "KRNCNYN_6_N001",
+        "RIOBRVQF_6_N001",
+        "CONTROL_7_N022",
+        "CONTROL_7_N024",
+        "SHERWIN_1_N004",
+        "CONTROL_7_N023",
+        "CONTROLX_1_N003",
+        "LUNDY_7_N003",
+        "CONTROL_7_B1",
+        "POD_BISHOP_1_ALAMO-APND",
+        "CONTROL_7_N001",
+        "CONTROL_7_N021",
+        "BSPHYD26_7_N001",
+        "CONTROLX_1_N001",
+        "CONTROL_1_N034",
+        "BSPHYD34_1_N001",
+        "CONTROL_1_B1",
+        "POD_BISHOP_1_UNITS-APND",
+        "POD_CONTRL_1_POOLE-APND",
+        "POD_CONTRL_1_QF-APND",
+        "CONTROLX_1_N002",
+        "LEEVINE_1_N001",
+        "CSADIAB_7_N001",
+        "CONTROLX_1_N005",
+        "CONTROLX_1_N008",
+        "CONTROLX_1_N009",
+        "CONTROLX_1_N010",
+        "CSADIAB_7_N003",
+        "CONTROLX_1_N004",
+        "CONTROL_7_N025",
+        "TAP710_1_N004",
+        "CHEVPLIN_6_N001",
+        "KETTLEMN_6_N001",
+        "AVENAL_6_GN001",
+        "AVENAL_6_GN002",
+        "AVENAL_6_GN003",
+        "AVENGEN_7_B1",
+        "AVENGEN_7_N001",
+        "AVENGEN_7_N002",
+        "S621AC_7_N001",
+        "S621AC_7_N002",
+        "POD_ARVINN_6_ORION1-APND",
+        "POD_ARVINN_6_ORION2-APND",
+        "SC21ATP_6_B1",
+        "EISEN_6_N001",
+        "ELCAJNGT_7_N004",
+        "ELCAJNGT_7_N009",
+        "ELCAJNGT_7_N010",
+        "ELCAJNGT_7_N011",
+        "ELCAJNGT_7_N001",
+        "ELCAJON_6_B1",
+        "POD_ELCAJN_6_UNITA1-APND",
+        "ELCAJON_6_GN001",
+        "ELCAJON_6_GN002",
+        "ELCAJON_6_N027",
+        "CPELCAJN_7_B1",
+        "ELCAJNEG_7_GN001",
+        "VENTSO_7_N2",
+        "SNBRNRD_6_N001",
+        "JAMACHA_6_N001",
+        "JAMACHA_6_N006",
+        "JAMACHA_6_N015",
+        "GILLRAN_1_LN001",
+        "GRANITE_6_N007",
+        "GRANITE_6_N008",
+        "HPLNDJT_6_N001",
+        "CLERLKE_6_N001",
+        "CLERLKE_6_N012",
+        "UPPRLKE_6_N001",
+        "GARFIELD_6_N001",
+        "GRANITE_6_N001A",
+        "WRGHTPP_6_N001",
+        "WRGHTPP_6_N002",
+        "NEWHALL_1_N001",
+        "NEWHALL_1_N002",
+        "TOMATAK_6_N001",
+        "KEARNY_6_N036",
+        "KEARNY_6_B1",
+        "DAIRYLND_1_N001",
+        "DAIRYLND_1_N013",
+        "DAIRYLND_1_N011",
+        "DARYLDGN_7_N002",
+        "DARYLDGN_7_N003",
+        "HARTLEY_6_N004",
+        "HARTLEY_6_N001",
+        "ARBURUA_6_N001",
+        "ADERAG1_7_N001",
+        "PMTFMPP_1_N001",
+        "ADRATAP_1_B1",
+        "POD_ADERA_1_SOLAR1-APND",
+        "BIOMSJCT_6_B1",
+        "BIOMSJCT_6_GN001",
+        "Q607GEN_7_N002",
+        "MENDOTA_1_B1",
+        "POD_MNDOTA_1_SOLAR1-APND",
+        "PCHCOPP_6_B1",
+        "PCHCOPP_6_N001",
+        "SOLBGEN_7_N001",
+        "SOLBGEN_7_N002",
+        "LTBERA06_7_N003",
+        "INTLTUR_6_B1",
+        "INTLTUR_6_N002",
+        "LTBERA03_7_N001",
+        "LTBERA05_7_N002",
+        "LTBERA04_7_N001",
+        "ONEILPMP_7_LN001",
+        "ONEILPMP_7_N001",
+        "ONEILPMP_7_N002",
+        "ONEILPMP_7_N003",
+        "ONEILPMP_7_N004",
+        "ONEILPMP_7_N005",
+        "ONEILPMP_7_N006",
+        "ONLLPP_6_UNITS-APND",
+        "CHEVPIPE_6_N001",
+        "SNTANLA_6_N001",
+        "SNTANLA_6_N004",
+        "SHARON_1_N001",
+        "ORTIGAGN_7_N001",
+        "ORTIGAGN_7_N002",
+        "ORTIGAGN_7_N004",
+        "CANAL_6_N001",
+        "PNTARNA_6_N001",
+        "Q548_7_N001",
+        "ORTIGAGN_7_N003",
+        "ELK_6_N001",
+        "BOSWELL_6_N001",
+        "STOREY1_2_N003",
+        "STOREY1_2_N006",
+        "STOREY1_2_N007",
+        "STOREY1_2_N008",
+        "STOREY2_2_N001",
+        "CHWCHLLA_1_B1",
+        "CHWCHLLA_1_N001",
+        "ANGIOLA_6_N001",
+        "CHWCHLLA_1_N002",
+        "CHWCHL_7_N001",
+        "CHWCHL_7_N002",
+        "KONOCTI6_6_N001",
+        "KONOCTI6_6_N0027",
+        "PHILO_6_N001",
+        "LIVNGSTN_6_N001",
+        "GRANITE_6_N001",
+        "LEBEC_6_N001",
+        "BIGRIVR_6_N001",
+        "MIDDLTWN_6_N002",
+        "MIDDLTWN_6_N101",
+        "SNTARTA_6_N001",
+        "SUNHRVST_7_N001",
+        "GRANITE_6_N009",
+        "GRNITE_7_N002",
+        "BORDEN_2_N007",
+        "BORDEN_2_N008",
+        "MURRAYGN_7_N027",
+        "MURRAY_6_N004",
+        "MURRAY_6_N005",
+        "GRDNEAST_1_N101",
+        "GRDNEAST_1_N102",
+        "MURRAYGN_7_N021",
+        "MURRAYGN_7_N022",
+        "MURRAYGN_7_N023",
+        "MURRAYGN_7_N024",
+        "MURRAYGN_7_N025",
+        "MURRAYGN_7_N026",
+        "MURRAYGN_7_N018",
+        "MURRAY_6_N001",
+        "MURRAY_6_N015",
+        "BRUNSWCK_1_N101",
+        "CASTAC_6_N001",
+        "WRGTSRGN_7_N001",
+        "FTBRGD1_7_N003",
+        "GYSRVLLE_6_N001",
+        "GYSRVLLE_6_N003",
+        "GYSRVLLE_6_N005",
+        "POD_GYSRVL_7_WSPRNG-APND",
+        "PACIPIP_6_N001",
+        "STOREY1_2_N001",
+        "CANAL_6_N006",
+        "Q829GEN_7_N001",
+        "PNCHVS_2_SOLAR-APND",
+        "Q829GEN_7_N002",
+        "POD_PNCHVS_2_SOLAR-APND",
+        "LASAGUIL_2_B1",
+        "FRWTG1_7_N001",
+        "CORCRAN2_7_N001",
+        "ROSE_6_N001",
+        "POD_WAUKNA_1_SOLAR2-APND",
+        "WAUKENA_1_B1",
+        "ELPECO_6_N004",
+        "ELPECO_6_N005",
+        "FIREBAGH_6_N001",
+        "MERCEDFL_7_N001",
+        "MERCEDFL_7_N002",
+        "FTBRGD2_7_N003",
+        "CORCCITY_7_N002",
+        "CORCORAN_1_N005",
+        "GARCIA_6_N001",
+        "CORCORAN_1_N001",
+        "CORCORAN_7_N001",
+        "CERTTEED_1_N001",
+        "CERTTEED_1_N002",
+        "WAUKENA_7_N003",
+        "GRAPEVNE_6_GN001",
+        "GRAPEVNE_6_N001",
+        "TECUYA_6_N001",
+        "TEJON_6_N014",
+        "TEJON_6_N001",
+        "BONITA_6_N001",
+        "ELNIDO_1_N004",
+        "MERCED_1_N002",
+        "MERCED_7_N002",
+        "MERCED_7_N003",
+        "OAKHURST_1_N001",
+        "OAKHURST_1_N002",
+        "CORSGOLD_1_N001",
+        "CORSGOLD_1_N003",
+        "HAMMONDS_1_N001",
+        "DOSPALS_6_N001",
+        "DOSPALS_7_N002",
+        "PLSNTVLY_6_N001",
+        "MCSWAIN_6_N001",
+        "OROLMGN_7_N004",
+        "OROLMGN_7_N005",
+        "OROLOMA_1_N005",
+        "UKIAH_1_N001",
+        "UKIAH_1_N005",
+        "WESTLAND_6_N001",
+        "OROLOMA_6_N001",
+        "CITYUKH_1_B1",
+        "CITYUKH_1_N001",
+        "MADERA_6_N014",
+        "GLASS_6_N001",
+        "GLASS_6_N008",
+        "CASSIDY_6_N004",
+        "WILLITS_6_N001",
+        "CLOVRDLE_1_N001",
+        "CLOVRDLE_7_N001",
+        "MNDCTP_6_N001",
+        "BOLTHSE_1_N009",
+        "CHWCGN_1_B1",
+        "CHWCHLA2_7_N001",
+        "POD_CHWCHL_1_UNIT-APND",
+        "CHOWCOGN_7_N001",
+        "WESIX_6_N001",
+        "DFS_1_N001",
+        "CALPELLA_1_N001",
+        "REDBUD_1_N001",
+        "REDBUD_1_N004",
+        "S632_7_N001",
+        "S632_6_B1"
+      ],
+      "coverage_rows": [
+        {
+          "NODE": "ADERAG1_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 22.02590698389124,
+          "std_lmp": 33.47034860629185,
+          "min_lmp": -150.72601,
+          "max_lmp": 170.27773
+        },
+        {
+          "NODE": "ADRATAP_1_B1",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 22.2016043242317,
+          "std_lmp": 33.37509943629084,
+          "min_lmp": -150.646,
+          "max_lmp": 170.04706
+        },
+        {
+          "NODE": "ANGIOLA_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 30.259615346738247,
+          "std_lmp": 30.541112492016172,
+          "min_lmp": -141.82,
+          "max_lmp": 400.01
+        },
+        {
+          "NODE": "ARBURUA_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 37.66786637038731,
+          "std_lmp": 33.55325436398232,
+          "min_lmp": -345.20508,
+          "max_lmp": 274.61
+        },
+        {
+          "NODE": "ARVIN_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 88.83102254769794,
+          "std_lmp": 168.03524913274077,
+          "min_lmp": -64.31,
+          "max_lmp": 1718.906
+        },
+        {
+          "NODE": "AVENAL_6_GN001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 12.14890975322747,
+          "std_lmp": 55.847026121810416,
+          "min_lmp": -150.00018,
+          "max_lmp": 108.14456
+        },
+        {
+          "NODE": "AVENAL_6_GN002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 12.14890975322747,
+          "std_lmp": 55.847026121810416,
+          "min_lmp": -150.00018,
+          "max_lmp": 108.14456
+        },
+        {
+          "NODE": "AVENAL_6_GN003",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 12.14890975322747,
+          "std_lmp": 55.847026121810416,
+          "min_lmp": -150.00018,
+          "max_lmp": 108.14456
+        },
+        {
+          "NODE": "AVENGEN_7_B1",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 12.168072406032227,
+          "std_lmp": 55.836037029396394,
+          "min_lmp": -150.00018,
+          "max_lmp": 108.16789
+        },
+        {
+          "NODE": "AVENGEN_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 12.168072406032227,
+          "std_lmp": 55.836037029396394,
+          "min_lmp": -150.00018,
+          "max_lmp": 108.16789
+        },
+        {
+          "NODE": "AVENGEN_7_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 12.168072406032227,
+          "std_lmp": 55.836037029396394,
+          "min_lmp": -150.00018,
+          "max_lmp": 108.16789
+        },
+        {
+          "NODE": "BIGRIVR_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 30.423694799497312,
+          "std_lmp": 29.727238776638117,
+          "min_lmp": -118.96084,
+          "max_lmp": 239.58
+        },
+        {
+          "NODE": "BIOMSJCT_6_B1",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 20.834640042271214,
+          "std_lmp": 33.24097524681517,
+          "min_lmp": -150.0,
+          "max_lmp": 140.0
+        },
+        {
+          "NODE": "BIOMSJCT_6_GN001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 20.834640042271214,
+          "std_lmp": 33.24097524681517,
+          "min_lmp": -150.0,
+          "max_lmp": 140.0
+        },
+        {
+          "NODE": "BOLTHSE_1_N009",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 32.872120651205286,
+          "std_lmp": 26.210540590001266,
+          "min_lmp": -150.0,
+          "max_lmp": 900.0
+        },
+        {
+          "NODE": "BONITA_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 35.84757481549182,
+          "std_lmp": 27.607153397606407,
+          "min_lmp": -51.63899,
+          "max_lmp": 333.0
+        },
+        {
+          "NODE": "BORDEN_2_N007",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 35.43325988346851,
+          "std_lmp": 29.30379207887144,
+          "min_lmp": -51.60898,
+          "max_lmp": 326.9
+        },
+        {
+          "NODE": "BORDEN_2_N008",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 35.43325988346851,
+          "std_lmp": 29.30379207887144,
+          "min_lmp": -51.60898,
+          "max_lmp": 326.9
+        },
+        {
+          "NODE": "BOSWELL_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 30.231057573403397,
+          "std_lmp": 30.564397973335804,
+          "min_lmp": -141.82,
+          "max_lmp": 400.01
+        },
+        {
+          "NODE": "BRUNSWCK_1_N101",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 41.58123353250315,
+          "std_lmp": 29.119889503304226,
+          "min_lmp": -27.13761,
+          "max_lmp": 800.0
+        },
+        {
+          "NODE": "BSPHYD26_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -28.867106866217302,
+          "std_lmp": 81.94390546901182,
+          "min_lmp": -2258.0276,
+          "max_lmp": 86.36183
+        },
+        {
+          "NODE": "BSPHYD34_1_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -30.973718872386605,
+          "std_lmp": 81.69549264962356,
+          "min_lmp": -2258.073,
+          "max_lmp": 83.49998
+        },
+        {
+          "NODE": "CALPELLA_1_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 27.95233030732321,
+          "std_lmp": 26.111249136099097,
+          "min_lmp": -98.66913,
+          "max_lmp": 157.03343
+        },
+        {
+          "NODE": "CANAL_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 37.9667688963784,
+          "std_lmp": 31.403139962523657,
+          "min_lmp": -335.986,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "CANAL_6_N006",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 33.567075014280825,
+          "std_lmp": 28.601997016248987,
+          "min_lmp": -335.986,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "CASSIDY_6_N004",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 34.81043384553867,
+          "std_lmp": 26.498323479948326,
+          "min_lmp": -150.0,
+          "max_lmp": 262.61
+        },
+        {
+          "NODE": "CASTAC_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 24.399675401576598,
+          "std_lmp": 29.075594108751165,
+          "min_lmp": -185.65868,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "CERTTEED_1_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 36.173090550668334,
+          "std_lmp": 28.18885620186043,
+          "min_lmp": -98.76,
+          "max_lmp": 389.88
+        },
+        {
+          "NODE": "CERTTEED_1_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 36.173090550668334,
+          "std_lmp": 28.18885620186043,
+          "min_lmp": -98.76,
+          "max_lmp": 389.88
+        },
+        {
+          "NODE": "CHEVPIPE_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 32.7278682246087,
+          "std_lmp": 32.330994744655456,
+          "min_lmp": -424.62198,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "CHEVPLIN_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 11.74850514909173,
+          "std_lmp": 57.86112420797369,
+          "min_lmp": -150.08965,
+          "max_lmp": 641.99
+        },
+        {
+          "NODE": "CHOWCOGN_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 35.48011296584029,
+          "std_lmp": 26.19637908562021,
+          "min_lmp": -59.88269,
+          "max_lmp": 346.51
+        },
+        {
+          "NODE": "CHWCGN_1_B1",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 35.46488916828516,
+          "std_lmp": 26.201800228568484,
+          "min_lmp": -59.88126,
+          "max_lmp": 346.76102
+        },
+        {
+          "NODE": "CHWCHLA2_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 35.46488916828516,
+          "std_lmp": 26.201800228568484,
+          "min_lmp": -59.88126,
+          "max_lmp": 346.76102
+        },
+        {
+          "NODE": "CHWCHLLA_1_B1",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 36.66687328116074,
+          "std_lmp": 30.544398052813666,
+          "min_lmp": -59.85982,
+          "max_lmp": 517.59
+        },
+        {
+          "NODE": "CHWCHLLA_1_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 36.66687328116074,
+          "std_lmp": 30.544398052813666,
+          "min_lmp": -59.85982,
+          "max_lmp": 517.59
+        },
+        {
+          "NODE": "CHWCHLLA_1_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 36.19907974066036,
+          "std_lmp": 30.497302725505566,
+          "min_lmp": -59.85982,
+          "max_lmp": 536.63
+        },
+        {
+          "NODE": "CHWCHL_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 36.19907974066036,
+          "std_lmp": 30.497302725505566,
+          "min_lmp": -59.85982,
+          "max_lmp": 536.63
+        },
+        {
+          "NODE": "CHWCHL_7_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 36.19907974066036,
+          "std_lmp": 30.497302725505566,
+          "min_lmp": -59.85982,
+          "max_lmp": 536.63
+        },
+        {
+          "NODE": "CITYUKH_1_B1",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 27.639005376442373,
+          "std_lmp": 26.67258352806061,
+          "min_lmp": -103.42982,
+          "max_lmp": 159.80714
+        },
+        {
+          "NODE": "CITYUKH_1_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 27.639005376442373,
+          "std_lmp": 26.67258352806061,
+          "min_lmp": -103.42982,
+          "max_lmp": 159.80714
+        },
+        {
+          "NODE": "CLERLKE_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 29.494429942876714,
+          "std_lmp": 35.618638152943575,
+          "min_lmp": -131.05817,
+          "max_lmp": 399.57
+        },
+        {
+          "NODE": "CLERLKE_6_N012",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 29.494429942876714,
+          "std_lmp": 35.618638152943575,
+          "min_lmp": -131.05817,
+          "max_lmp": 399.57
+        },
+        {
+          "NODE": "CLOVRDLE_1_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 26.583953476522336,
+          "std_lmp": 26.359320706752033,
+          "min_lmp": -150.0,
+          "max_lmp": 200.01
+        },
+        {
+          "NODE": "CLOVRDLE_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 26.58395347652233,
+          "std_lmp": 26.359320706752033,
+          "min_lmp": -150.0,
+          "max_lmp": 200.01
+        },
+        {
+          "NODE": "CONTROLX_1_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -30.045352158117222,
+          "std_lmp": 81.84056031335777,
+          "min_lmp": -2258.0579,
+          "max_lmp": 84.375
+        },
+        {
+          "NODE": "CONTROLX_1_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -30.423677816748533,
+          "std_lmp": 81.68755621514423,
+          "min_lmp": -2258.0579,
+          "max_lmp": 84.375
+        },
+        {
+          "NODE": "CONTROLX_1_N003",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -32.90005668456527,
+          "std_lmp": 82.03180848479903,
+          "min_lmp": -2260.41,
+          "max_lmp": 399.57
+        },
+        {
+          "NODE": "CONTROLX_1_N004",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -32.83075198903233,
+          "std_lmp": 81.50291473779777,
+          "min_lmp": -2260.41,
+          "max_lmp": 138.69608
+        },
+        {
+          "NODE": "CONTROLX_1_N005",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -32.5090887010168,
+          "std_lmp": 81.65004082417387,
+          "min_lmp": -2260.4602,
+          "max_lmp": 138.69608
+        },
+        {
+          "NODE": "CONTROLX_1_N008",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -32.31716976579459,
+          "std_lmp": 81.64714958464197,
+          "min_lmp": -2260.682,
+          "max_lmp": 78.51821
+        },
+        {
+          "NODE": "CONTROLX_1_N009",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -32.31716976579459,
+          "std_lmp": 81.64714958464197,
+          "min_lmp": -2260.682,
+          "max_lmp": 78.51821
+        },
+        {
+          "NODE": "CONTROLX_1_N010",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -32.31716976579459,
+          "std_lmp": 81.64714958464197,
+          "min_lmp": -2260.682,
+          "max_lmp": 78.51821
+        },
+        {
+          "NODE": "CONTROL_1_B1",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -30.79275557066148,
+          "std_lmp": 81.69307897973869,
+          "min_lmp": -2258.0579,
+          "max_lmp": 84.39833
+        },
+        {
+          "NODE": "CONTROL_1_N034",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -30.766708037244364,
+          "std_lmp": 81.70868486034442,
+          "min_lmp": -2258.0579,
+          "max_lmp": 84.39833
+        },
+        {
+          "NODE": "CONTROL_7_B1",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -28.811908743288015,
+          "std_lmp": 81.94984582026326,
+          "min_lmp": -2258.0225,
+          "max_lmp": 86.43183
+        },
+        {
+          "NODE": "CONTROL_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -28.64280767165543,
+          "std_lmp": 81.94635224681916,
+          "min_lmp": -2258.0225,
+          "max_lmp": 86.43183
+        },
+        {
+          "NODE": "CONTROL_7_N021",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -28.64280767165543,
+          "std_lmp": 81.94635224681916,
+          "min_lmp": -2258.0225,
+          "max_lmp": 86.43183
+        },
+        {
+          "NODE": "CONTROL_7_N022",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -29.011786066491492,
+          "std_lmp": 82.84724664902681,
+          "min_lmp": -2257.8613,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "CONTROL_7_N023",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -26.171708132069007,
+          "std_lmp": 82.25774726445505,
+          "min_lmp": -2257.4685,
+          "max_lmp": 88.72656
+        },
+        {
+          "NODE": "CONTROL_7_N024",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -24.50869184051182,
+          "std_lmp": 82.48486638153179,
+          "min_lmp": -2257.4333,
+          "max_lmp": 90.07933
+        },
+        {
+          "NODE": "CONTROL_7_N025",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -24.540232412887015,
+          "std_lmp": 72.89497905669074,
+          "min_lmp": -2257.4182,
+          "max_lmp": 90.99978
+        },
+        {
+          "NODE": "CORCCITY_7_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 30.059708029247126,
+          "std_lmp": 28.340799581512165,
+          "min_lmp": -75.03708,
+          "max_lmp": 282.15207
+        },
+        {
+          "NODE": "CORCORAN_1_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 30.122409019764664,
+          "std_lmp": 28.230429337517368,
+          "min_lmp": -75.03607,
+          "max_lmp": 282.16223
+        },
+        {
+          "NODE": "CORCORAN_1_N005",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 30.059708029247126,
+          "std_lmp": 28.340799581512165,
+          "min_lmp": -75.03708,
+          "max_lmp": 282.15207
+        },
+        {
+          "NODE": "CORCORAN_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 30.122409019764664,
+          "std_lmp": 28.230429337517368,
+          "min_lmp": -75.03607,
+          "max_lmp": 282.16223
+        },
+        {
+          "NODE": "CORCRAN2_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 29.893911227007884,
+          "std_lmp": 28.48614987588131,
+          "min_lmp": -75.04728,
+          "max_lmp": 284.56985
+        },
+        {
+          "NODE": "CORSGOLD_1_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 34.49303467839597,
+          "std_lmp": 27.416221388246434,
+          "min_lmp": -56.10399,
+          "max_lmp": 324.14
+        },
+        {
+          "NODE": "CORSGOLD_1_N003",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 34.49303467839597,
+          "std_lmp": 27.416221388246434,
+          "min_lmp": -56.10399,
+          "max_lmp": 324.14
+        },
+        {
+          "NODE": "CPELCAJN_7_B1",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 52.10932167485435,
+          "std_lmp": 38.33777599540786,
+          "min_lmp": -28.47179,
+          "max_lmp": 844.05536
+        },
+        {
+          "NODE": "CSADIAB_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -32.403917391751406,
+          "std_lmp": 81.65527468656741,
+          "min_lmp": -2260.7827,
+          "max_lmp": 78.17987
+        },
+        {
+          "NODE": "CSADIAB_7_N003",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -32.31716976579459,
+          "std_lmp": 81.64714958464197,
+          "min_lmp": -2260.682,
+          "max_lmp": 78.51821
+        },
+        {
+          "NODE": "DAIRYLND_1_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 22.04176363646749,
+          "std_lmp": 33.96196329003425,
+          "min_lmp": -258.5751,
+          "max_lmp": 440.38
+        },
+        {
+          "NODE": "DAIRYLND_1_N011",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 21.80529390723181,
+          "std_lmp": 33.778578865939906,
+          "min_lmp": -258.5751,
+          "max_lmp": 159.42186
+        },
+        {
+          "NODE": "DAIRYLND_1_N013",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 22.04176363646749,
+          "std_lmp": 33.96196329003425,
+          "min_lmp": -258.5751,
+          "max_lmp": 440.38
+        },
+        {
+          "NODE": "DARYLDGN_7_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 21.80529390723181,
+          "std_lmp": 33.778578865939906,
+          "min_lmp": -258.5751,
+          "max_lmp": 159.42186
+        },
+        {
+          "NODE": "DARYLDGN_7_N003",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 21.80529390723181,
+          "std_lmp": 33.778578865939906,
+          "min_lmp": -258.5751,
+          "max_lmp": 159.42186
+        },
+        {
+          "NODE": "DFS_1_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 28.28718092196962,
+          "std_lmp": 26.12470917789344,
+          "min_lmp": -150.0,
+          "max_lmp": 155.79
+        },
+        {
+          "NODE": "DOSPALS_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 28.882376638866667,
+          "std_lmp": 27.095623704838122,
+          "min_lmp": -218.73695,
+          "max_lmp": 107.86718
+        },
+        {
+          "NODE": "DOSPALS_7_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 28.882376638866667,
+          "std_lmp": 27.095623704838122,
+          "min_lmp": -218.73695,
+          "max_lmp": 107.86718
+        },
+        {
+          "NODE": "EISEN_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 46.8491909825203,
+          "std_lmp": 52.223583004664754,
+          "min_lmp": -65.6,
+          "max_lmp": 568.0
+        },
+        {
+          "NODE": "ELCAJNEG_7_GN001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 52.00514659316806,
+          "std_lmp": 38.296322126277595,
+          "min_lmp": -28.58405,
+          "max_lmp": 843.85645
+        },
+        {
+          "NODE": "ELCAJNGT_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 52.33196941163031,
+          "std_lmp": 38.54807659513427,
+          "min_lmp": -28.34475,
+          "max_lmp": 844.78925
+        },
+        {
+          "NODE": "ELCAJNGT_7_N004",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 52.62233025819719,
+          "std_lmp": 38.75484771427776,
+          "min_lmp": -47.74848,
+          "max_lmp": 844.79614
+        },
+        {
+          "NODE": "ELCAJNGT_7_N009",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 52.62233025819719,
+          "std_lmp": 38.75484771427776,
+          "min_lmp": -47.74848,
+          "max_lmp": 844.79614
+        },
+        {
+          "NODE": "ELCAJNGT_7_N010",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 52.62233025819719,
+          "std_lmp": 38.75484771427776,
+          "min_lmp": -47.74848,
+          "max_lmp": 844.79614
+        },
+        {
+          "NODE": "ELCAJNGT_7_N011",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 52.33196941163031,
+          "std_lmp": 38.548076595134276,
+          "min_lmp": -28.34475,
+          "max_lmp": 844.78925
+        },
+        {
+          "NODE": "ELCAJON_6_B1",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 52.066059893750705,
+          "std_lmp": 38.345303901157536,
+          "min_lmp": -28.56928,
+          "max_lmp": 844.0691
+        },
+        {
+          "NODE": "ELCAJON_6_GN001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 52.03488689592139,
+          "std_lmp": 38.338725104231045,
+          "min_lmp": -28.56928,
+          "max_lmp": 844.0691
+        },
+        {
+          "NODE": "ELCAJON_6_GN002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 52.03488689592139,
+          "std_lmp": 38.338725104231045,
+          "min_lmp": -28.56928,
+          "max_lmp": 844.0691
+        },
+        {
+          "NODE": "ELCAJON_6_N027",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 52.03488689592139,
+          "std_lmp": 38.338725104231045,
+          "min_lmp": -28.56928,
+          "max_lmp": 844.0691
+        },
+        {
+          "NODE": "ELK_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 29.693671660002277,
+          "std_lmp": 30.736039220782597,
+          "min_lmp": -119.91279,
+          "max_lmp": 631.96
+        },
+        {
+          "NODE": "ELNIDO_1_N004",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 35.30805302639095,
+          "std_lmp": 27.535429193982743,
+          "min_lmp": -149.0,
+          "max_lmp": 401.18
+        },
+        {
+          "NODE": "ELPECO_6_N004",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 35.62490630298184,
+          "std_lmp": 28.372441962360906,
+          "min_lmp": -51.62327,
+          "max_lmp": 400.0
+        },
+        {
+          "NODE": "ELPECO_6_N005",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 35.62490630298184,
+          "std_lmp": 28.372441962360906,
+          "min_lmp": -51.62327,
+          "max_lmp": 400.0
+        },
+        {
+          "NODE": "FIREBAGH_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 29.174232618530795,
+          "std_lmp": 28.371875837142547,
+          "min_lmp": -189.6771,
+          "max_lmp": 183.54
+        },
+        {
+          "NODE": "FRWTG1_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 29.948444841768534,
+          "std_lmp": 28.54391486501889,
+          "min_lmp": -150.0,
+          "max_lmp": 281.4816
+        },
+        {
+          "NODE": "FTBRGD1_7_N003",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 30.83520328230321,
+          "std_lmp": 28.998686429429572,
+          "min_lmp": -116.94153,
+          "max_lmp": 320.0
+        },
+        {
+          "NODE": "FTBRGD2_7_N003",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 30.44058298868959,
+          "std_lmp": 28.361049374821928,
+          "min_lmp": -116.94634,
+          "max_lmp": 178.02
+        },
+        {
+          "NODE": "GARCIA_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 29.438616807951547,
+          "std_lmp": 28.292958699378037,
+          "min_lmp": -119.9176,
+          "max_lmp": 155.2169
+        },
+        {
+          "NODE": "GARFIELD_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 49.58832840854563,
+          "std_lmp": 34.96123888214613,
+          "min_lmp": -75.11,
+          "max_lmp": 760.4409
+        },
+        {
+          "NODE": "GILLRAN_1_LN001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 20.3930499405918,
+          "std_lmp": 36.93962564696717,
+          "min_lmp": -124.85,
+          "max_lmp": 273.73
+        },
+        {
+          "NODE": "GLASS_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 35.16294881869073,
+          "std_lmp": 26.540813495456444,
+          "min_lmp": -51.63757,
+          "max_lmp": 323.57
+        },
+        {
+          "NODE": "GLASS_6_N008",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 35.16294881869073,
+          "std_lmp": 26.540813495456444,
+          "min_lmp": -51.63757,
+          "max_lmp": 323.57
+        },
+        {
+          "NODE": "GRANITE_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 42.403671094481865,
+          "std_lmp": 29.921773339959422,
+          "min_lmp": -94.54093,
+          "max_lmp": 317.39
+        },
+        {
+          "NODE": "GRANITE_6_N001A",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 26.73844963783846,
+          "std_lmp": 34.65213908335863,
+          "min_lmp": -146.64876,
+          "max_lmp": 399.57
+        },
+        {
+          "NODE": "GRANITE_6_N007",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 46.305586972466564,
+          "std_lmp": 36.107828107715655,
+          "min_lmp": -150.0,
+          "max_lmp": 844.3846
+        },
+        {
+          "NODE": "GRANITE_6_N008",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 46.305586972466564,
+          "std_lmp": 36.107828107715655,
+          "min_lmp": -150.0,
+          "max_lmp": 844.3846
+        },
+        {
+          "NODE": "GRANITE_6_N009",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 41.89078050953955,
+          "std_lmp": 29.49363386275013,
+          "min_lmp": -94.48302,
+          "max_lmp": 317.39
+        },
+        {
+          "NODE": "GRAPEVNE_6_GN001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 24.48817335656347,
+          "std_lmp": 28.140625606435098,
+          "min_lmp": -185.89539,
+          "max_lmp": 116.21
+        },
+        {
+          "NODE": "GRAPEVNE_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 24.48817335656347,
+          "std_lmp": 28.140625606435098,
+          "min_lmp": -185.89539,
+          "max_lmp": 116.21
+        },
+        {
+          "NODE": "GRDNEAST_1_N101",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 32.52913421112762,
+          "std_lmp": 29.2657592609789,
+          "min_lmp": -107.03,
+          "max_lmp": 1000.0
+        },
+        {
+          "NODE": "GRDNEAST_1_N102",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 32.52913421112762,
+          "std_lmp": 29.2657592609789,
+          "min_lmp": -107.03,
+          "max_lmp": 1000.0
+        },
+        {
+          "NODE": "GRMWYSM_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 75.7018915137667,
+          "std_lmp": 136.95715203553712,
+          "min_lmp": -61.54,
+          "max_lmp": 1456.8976
+        },
+        {
+          "NODE": "GRNITE_7_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 41.89078050953957,
+          "std_lmp": 29.493633862750123,
+          "min_lmp": -94.48302,
+          "max_lmp": 317.39
+        },
+        {
+          "NODE": "GYSRVLLE_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 45.49000826345254,
+          "std_lmp": 28.952595081445235,
+          "min_lmp": -27.21209,
+          "max_lmp": 1000.0
+        },
+        {
+          "NODE": "GYSRVLLE_6_N003",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 45.49000826345254,
+          "std_lmp": 28.952595081445235,
+          "min_lmp": -27.21209,
+          "max_lmp": 1000.0
+        },
+        {
+          "NODE": "GYSRVLLE_6_N005",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 45.49000826345254,
+          "std_lmp": 28.952595081445235,
+          "min_lmp": -27.21209,
+          "max_lmp": 1000.0
+        },
+        {
+          "NODE": "HAMMONDS_1_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 27.78218762481436,
+          "std_lmp": 27.159586264336344,
+          "min_lmp": -112.7,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "HARTLEY_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 28.66728082600251,
+          "std_lmp": 33.704919835909294,
+          "min_lmp": -124.7299,
+          "max_lmp": 449.13
+        },
+        {
+          "NODE": "HARTLEY_6_N004",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 28.66752194447618,
+          "std_lmp": 33.704995444664085,
+          "min_lmp": -124.7299,
+          "max_lmp": 449.13
+        },
+        {
+          "NODE": "HPLNDJT_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 24.685332186678853,
+          "std_lmp": 35.977966395555065,
+          "min_lmp": -189.73901,
+          "max_lmp": 313.89
+        },
+        {
+          "NODE": "INTLTUR_6_B1",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 32.56407281731977,
+          "std_lmp": 32.74145397681326,
+          "min_lmp": -445.2996,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "INTLTUR_6_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 32.56407281731977,
+          "std_lmp": 32.74145397681326,
+          "min_lmp": -445.2996,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "JAMACHA_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 51.3482492231235,
+          "std_lmp": 37.34306971954237,
+          "min_lmp": -53.24,
+          "max_lmp": 806.9508
+        },
+        {
+          "NODE": "JAMACHA_6_N006",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 51.3482492231235,
+          "std_lmp": 37.34306971954237,
+          "min_lmp": -53.24,
+          "max_lmp": 806.9508
+        },
+        {
+          "NODE": "JAMACHA_6_N015",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 51.3482492231235,
+          "std_lmp": 37.34306971954237,
+          "min_lmp": -53.24,
+          "max_lmp": 806.9508
+        },
+        {
+          "NODE": "KEARNY_6_B1",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 38.66187831257855,
+          "std_lmp": 34.1569920466641,
+          "min_lmp": -35.0,
+          "max_lmp": 999.0
+        },
+        {
+          "NODE": "KEARNY_6_N036",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 38.66263195018851,
+          "std_lmp": 34.15755370831852,
+          "min_lmp": -35.0,
+          "max_lmp": 999.0
+        },
+        {
+          "NODE": "KETTLEMN_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 12.01185961498915,
+          "std_lmp": 56.5691158573211,
+          "min_lmp": -150.09229,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "KONOCTI6_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 23.13463916257283,
+          "std_lmp": 30.350384373593787,
+          "min_lmp": -188.37285,
+          "max_lmp": 500.0
+        },
+        {
+          "NODE": "KONOCTI6_6_N0027",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 23.135768656460638,
+          "std_lmp": 30.350178559340055,
+          "min_lmp": -188.37285,
+          "max_lmp": 500.0
+        },
+        {
+          "NODE": "KRNCNYN_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 59.709742701930764,
+          "std_lmp": 92.89237992062213,
+          "min_lmp": -150.0,
+          "max_lmp": 999.88165
+        },
+        {
+          "NODE": "KRNSNST_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 76.18970886210441,
+          "std_lmp": 136.51317368897583,
+          "min_lmp": -44.1018,
+          "max_lmp": 1456.5721
+        },
+        {
+          "NODE": "LASAGUIL_2_B1",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 26.5277806843368,
+          "std_lmp": 28.553035105438543,
+          "min_lmp": -128.01054,
+          "max_lmp": 181.09447
+        },
+        {
+          "NODE": "LEBEC_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 24.13048160744888,
+          "std_lmp": 29.797468694872542,
+          "min_lmp": -185.49298,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "LEEVINE_1_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -32.44208460527818,
+          "std_lmp": 81.66593260672312,
+          "min_lmp": -2260.41,
+          "max_lmp": 138.69608
+        },
+        {
+          "NODE": "LIVNGSTN_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 33.28607760881983,
+          "std_lmp": 30.171987464410492,
+          "min_lmp": -347.4042,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "LTBERA03_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 21.14933191705702,
+          "std_lmp": 32.653951935806774,
+          "min_lmp": -96.86207,
+          "max_lmp": 121.48469
+        },
+        {
+          "NODE": "LTBERA04_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 21.14950791614304,
+          "std_lmp": 32.650455093252376,
+          "min_lmp": -96.88299,
+          "max_lmp": 121.40534
+        },
+        {
+          "NODE": "LTBERA05_7_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 21.113378879241406,
+          "std_lmp": 32.65323409508153,
+          "min_lmp": -96.87477,
+          "max_lmp": 121.33591
+        },
+        {
+          "NODE": "LTBERA06_7_N003",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 21.056341241859936,
+          "std_lmp": 32.74303670218201,
+          "min_lmp": -96.87103,
+          "max_lmp": 121.35575
+        },
+        {
+          "NODE": "LUNDY_7_N003",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -32.90005668456527,
+          "std_lmp": 82.03180848479903,
+          "min_lmp": -2260.41,
+          "max_lmp": 399.57
+        },
+        {
+          "NODE": "MADERA_6_N014",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 35.109451447503716,
+          "std_lmp": 26.58858829754607,
+          "min_lmp": -51.63328,
+          "max_lmp": 332.0
+        },
+        {
+          "NODE": "MCSWAIN_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 33.6962769850337,
+          "std_lmp": 27.047088793045457,
+          "min_lmp": -59.37415,
+          "max_lmp": 288.0
+        },
+        {
+          "NODE": "MENDOTA_1_B1",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 21.035854174568723,
+          "std_lmp": 32.90664546945272,
+          "min_lmp": -149.0706,
+          "max_lmp": 121.52436
+        },
+        {
+          "NODE": "MERCEDFL_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 34.10540300239918,
+          "std_lmp": 28.369995447223324,
+          "min_lmp": -58.42255,
+          "max_lmp": 388.42
+        },
+        {
+          "NODE": "MERCEDFL_7_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 34.10540300239918,
+          "std_lmp": 28.369995447223324,
+          "min_lmp": -58.42255,
+          "max_lmp": 388.42
+        },
+        {
+          "NODE": "MERCED_1_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 35.63912736775963,
+          "std_lmp": 27.530399161232257,
+          "min_lmp": -150.0,
+          "max_lmp": 430.9
+        },
+        {
+          "NODE": "MERCED_7_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 35.63912736775963,
+          "std_lmp": 27.530399161232257,
+          "min_lmp": -150.0,
+          "max_lmp": 430.9
+        },
+        {
+          "NODE": "MERCED_7_N003",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 35.63912736775963,
+          "std_lmp": 27.530399161232257,
+          "min_lmp": -150.0,
+          "max_lmp": 430.9
+        },
+        {
+          "NODE": "MIDDLTWN_6_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 25.315311823374852,
+          "std_lmp": 29.629316942450977,
+          "min_lmp": -186.90448,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "MIDDLTWN_6_N101",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 25.315311823374852,
+          "std_lmp": 29.629316942450977,
+          "min_lmp": -186.90448,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "MNDCTP_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 28.16736446018507,
+          "std_lmp": 26.26153588966976,
+          "min_lmp": -101.77862,
+          "max_lmp": 240.38
+        },
+        {
+          "NODE": "MURRAYGN_7_N018",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 45.150277350622666,
+          "std_lmp": 29.1793221492318,
+          "min_lmp": -26.35538,
+          "max_lmp": 668.7643
+        },
+        {
+          "NODE": "MURRAYGN_7_N021",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 45.15027735062266,
+          "std_lmp": 29.179322149231805,
+          "min_lmp": -26.35538,
+          "max_lmp": 668.7643
+        },
+        {
+          "NODE": "MURRAYGN_7_N022",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 45.150277350622666,
+          "std_lmp": 29.179322149231805,
+          "min_lmp": -26.35538,
+          "max_lmp": 668.7643
+        },
+        {
+          "NODE": "MURRAYGN_7_N023",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 45.150277350622666,
+          "std_lmp": 29.179322149231805,
+          "min_lmp": -26.35538,
+          "max_lmp": 668.7643
+        },
+        {
+          "NODE": "MURRAYGN_7_N024",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 45.150277350622666,
+          "std_lmp": 29.179322149231805,
+          "min_lmp": -26.35538,
+          "max_lmp": 668.7643
+        },
+        {
+          "NODE": "MURRAYGN_7_N025",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 45.150277350622666,
+          "std_lmp": 29.179322149231805,
+          "min_lmp": -26.35538,
+          "max_lmp": 668.7643
+        },
+        {
+          "NODE": "MURRAYGN_7_N026",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 45.150277350622666,
+          "std_lmp": 29.179322149231805,
+          "min_lmp": -26.35538,
+          "max_lmp": 668.7643
+        },
+        {
+          "NODE": "MURRAYGN_7_N027",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 45.19532202216386,
+          "std_lmp": 29.279618744973906,
+          "min_lmp": -26.35538,
+          "max_lmp": 668.7643
+        },
+        {
+          "NODE": "MURRAY_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 45.15027735062266,
+          "std_lmp": 29.1793221492318,
+          "min_lmp": -26.35538,
+          "max_lmp": 668.7643
+        },
+        {
+          "NODE": "MURRAY_6_N004",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 45.19532202216385,
+          "std_lmp": 29.279618744973906,
+          "min_lmp": -26.35538,
+          "max_lmp": 668.7643
+        },
+        {
+          "NODE": "MURRAY_6_N005",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 45.19532202216385,
+          "std_lmp": 29.279618744973906,
+          "min_lmp": -26.35538,
+          "max_lmp": 668.7643
+        },
+        {
+          "NODE": "MURRAY_6_N015",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 45.15027735062266,
+          "std_lmp": 29.1793221492318,
+          "min_lmp": -26.35538,
+          "max_lmp": 668.7643
+        },
+        {
+          "NODE": "NEWHALL_1_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 21.269780717468297,
+          "std_lmp": 34.337316102892366,
+          "min_lmp": -150.0,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "NEWHALL_1_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 21.269780717468297,
+          "std_lmp": 34.337316102892366,
+          "min_lmp": -150.0,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "NP15SLAK_5_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 36.59239620701475,
+          "std_lmp": 15.366105870673758,
+          "min_lmp": -26.83242,
+          "max_lmp": 109.04774
+        },
+        {
+          "NODE": "OAKHURST_1_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 34.662218921512626,
+          "std_lmp": 27.46614435582316,
+          "min_lmp": -56.12114,
+          "max_lmp": 312.76
+        },
+        {
+          "NODE": "OAKHURST_1_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 34.662218921512626,
+          "std_lmp": 27.46614435582316,
+          "min_lmp": -56.12114,
+          "max_lmp": 312.76
+        },
+        {
+          "NODE": "ONEILPMP_7_LN001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 32.41825510339313,
+          "std_lmp": 32.546959831640834,
+          "min_lmp": -445.32004,
+          "max_lmp": 108.33897
+        },
+        {
+          "NODE": "ONEILPMP_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 32.41825510339313,
+          "std_lmp": 32.546959831640834,
+          "min_lmp": -445.32004,
+          "max_lmp": 108.33897
+        },
+        {
+          "NODE": "ONEILPMP_7_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 32.41825510339313,
+          "std_lmp": 32.546959831640834,
+          "min_lmp": -445.32004,
+          "max_lmp": 108.33897
+        },
+        {
+          "NODE": "ONEILPMP_7_N003",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 32.41825510339313,
+          "std_lmp": 32.546959831640834,
+          "min_lmp": -445.32004,
+          "max_lmp": 108.33897
+        },
+        {
+          "NODE": "ONEILPMP_7_N004",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 32.41825510339313,
+          "std_lmp": 32.546959831640834,
+          "min_lmp": -445.32004,
+          "max_lmp": 108.33897
+        },
+        {
+          "NODE": "ONEILPMP_7_N005",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 32.41825510339313,
+          "std_lmp": 32.546959831640834,
+          "min_lmp": -445.32004,
+          "max_lmp": 108.33897
+        },
+        {
+          "NODE": "ONEILPMP_7_N006",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 32.41825510339313,
+          "std_lmp": 32.546959831640834,
+          "min_lmp": -445.32004,
+          "max_lmp": 108.33897
+        },
+        {
+          "NODE": "ONLLPP_6_UNITS-APND",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 32.41825510339313,
+          "std_lmp": 32.546959831640834,
+          "min_lmp": -445.32004,
+          "max_lmp": 108.33897
+        },
+        {
+          "NODE": "OROLMGN_7_N004",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 33.23979525191362,
+          "std_lmp": 26.797990438561392,
+          "min_lmp": -156.90112,
+          "max_lmp": 265.08
+        },
+        {
+          "NODE": "OROLMGN_7_N005",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 33.23979525191362,
+          "std_lmp": 26.797990438561392,
+          "min_lmp": -156.90112,
+          "max_lmp": 265.08
+        },
+        {
+          "NODE": "OROLOMA_1_N005",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 33.23979525191362,
+          "std_lmp": 26.797990438561392,
+          "min_lmp": -156.90112,
+          "max_lmp": 265.08
+        },
+        {
+          "NODE": "OROLOMA_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 28.59690006055067,
+          "std_lmp": 26.707031708302786,
+          "min_lmp": -189.66364,
+          "max_lmp": 151.24
+        },
+        {
+          "NODE": "ORTIGAGN_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 37.269809861761665,
+          "std_lmp": 31.526148668708576,
+          "min_lmp": -319.47714,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "ORTIGAGN_7_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 37.269809861761665,
+          "std_lmp": 31.526148668708576,
+          "min_lmp": -319.47714,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "ORTIGAGN_7_N003",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 37.34878144293385,
+          "std_lmp": 30.860148130268147,
+          "min_lmp": -319.47714,
+          "max_lmp": 190.31
+        },
+        {
+          "NODE": "ORTIGAGN_7_N004",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 37.269809861761665,
+          "std_lmp": 31.526148668708576,
+          "min_lmp": -319.47714,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "PACIPIP_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 24.47170275562664,
+          "std_lmp": 28.952342596794338,
+          "min_lmp": -185.94865,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "PCHCOPP_6_B1",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 32.56759926196732,
+          "std_lmp": 32.78403009945967,
+          "min_lmp": -445.2996,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "PCHCOPP_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 32.56759926196732,
+          "std_lmp": 32.78403009945967,
+          "min_lmp": -445.2996,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "PHILO_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 28.914192603678746,
+          "std_lmp": 30.181218951506615,
+          "min_lmp": -124.7406,
+          "max_lmp": 260.8
+        },
+        {
+          "NODE": "PLSNTVLY_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 27.70791502570547,
+          "std_lmp": 27.084809571545595,
+          "min_lmp": -150.0,
+          "max_lmp": 378.49
+        },
+        {
+          "NODE": "PMTFMPP_1_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 21.506872271221297,
+          "std_lmp": 33.398563728374505,
+          "min_lmp": -149.0,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "PNCHVS_2_SOLAR-APND",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 26.497040912829892,
+          "std_lmp": 28.558514540891984,
+          "min_lmp": -128.01608,
+          "max_lmp": 181.07463
+        },
+        {
+          "NODE": "PNTARNA_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 30.2616527110705,
+          "std_lmp": 31.087467078503494,
+          "min_lmp": -119.93202,
+          "max_lmp": 443.83
+        },
+        {
+          "NODE": "POD_ADERA_1_SOLAR1-APND",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 22.201604324231695,
+          "std_lmp": 33.37509943629084,
+          "min_lmp": -150.646,
+          "max_lmp": 170.04706
+        },
+        {
+          "NODE": "POD_ARVINN_6_ORION1-APND",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 12.57850254084314,
+          "std_lmp": 54.89162758989475,
+          "min_lmp": -488.1239,
+          "max_lmp": 370.35
+        },
+        {
+          "NODE": "POD_ARVINN_6_ORION2-APND",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 12.57850254084314,
+          "std_lmp": 54.89162758989475,
+          "min_lmp": -488.1239,
+          "max_lmp": 370.35
+        },
+        {
+          "NODE": "POD_BISHOP_1_ALAMO-APND",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -28.81190874328801,
+          "std_lmp": 81.94984582026326,
+          "min_lmp": -2258.0225,
+          "max_lmp": 86.43183
+        },
+        {
+          "NODE": "POD_BISHOP_1_UNITS-APND",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -30.79275557066148,
+          "std_lmp": 81.69307897973869,
+          "min_lmp": -2258.0579,
+          "max_lmp": 84.39833
+        },
+        {
+          "NODE": "POD_CHWCHL_1_UNIT-APND",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 35.464889168285154,
+          "std_lmp": 26.201800228568484,
+          "min_lmp": -59.88126,
+          "max_lmp": 346.76102
+        },
+        {
+          "NODE": "POD_CONTRL_1_POOLE-APND",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -30.79275557066148,
+          "std_lmp": 81.69307897973869,
+          "min_lmp": -2258.0579,
+          "max_lmp": 84.39833
+        },
+        {
+          "NODE": "POD_CONTRL_1_QF-APND",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -30.79275557066148,
+          "std_lmp": 81.69307897973869,
+          "min_lmp": -2258.0579,
+          "max_lmp": 84.39833
+        },
+        {
+          "NODE": "POD_ELCAJN_6_UNITA1-APND",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 52.0660598937507,
+          "std_lmp": 38.345303901157536,
+          "min_lmp": -28.56928,
+          "max_lmp": 844.0691
+        },
+        {
+          "NODE": "POD_GYSRVL_7_WSPRNG-APND",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 45.490008263452545,
+          "std_lmp": 28.952595081445235,
+          "min_lmp": -27.21209,
+          "max_lmp": 1000.0
+        },
+        {
+          "NODE": "POD_MNDOTA_1_SOLAR1-APND",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 21.035854174568712,
+          "std_lmp": 32.90664546945271,
+          "min_lmp": -149.0706,
+          "max_lmp": 121.52436
+        },
+        {
+          "NODE": "POD_PNCHVS_2_SOLAR-APND",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 26.52778068433679,
+          "std_lmp": 28.553035105438546,
+          "min_lmp": -128.01054,
+          "max_lmp": 181.09447
+        },
+        {
+          "NODE": "POD_WAUKNA_1_SOLAR2-APND",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 29.92637969153433,
+          "std_lmp": 28.39366598516458,
+          "min_lmp": -75.06681,
+          "max_lmp": 281.56287
+        },
+        {
+          "NODE": "Q548_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 36.32010971438366,
+          "std_lmp": 30.88548617799103,
+          "min_lmp": -318.31046,
+          "max_lmp": 170.06
+        },
+        {
+          "NODE": "Q607GEN_7_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 21.007892489432194,
+          "std_lmp": 32.92353896070744,
+          "min_lmp": -149.0706,
+          "max_lmp": 121.53428
+        },
+        {
+          "NODE": "Q829GEN_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 26.496295342168395,
+          "std_lmp": 28.558666137299586,
+          "min_lmp": -128.01608,
+          "max_lmp": 181.07463
+        },
+        {
+          "NODE": "Q829GEN_7_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 26.49783904375643,
+          "std_lmp": 28.55835236183575,
+          "min_lmp": -128.01608,
+          "max_lmp": 181.07463
+        },
+        {
+          "NODE": "REDBUD_1_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 28.212144147149555,
+          "std_lmp": 26.0686123574545,
+          "min_lmp": -83.00505,
+          "max_lmp": 365.09
+        },
+        {
+          "NODE": "REDBUD_1_N004",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 28.212144147149555,
+          "std_lmp": 26.0686123574545,
+          "min_lmp": -83.00505,
+          "max_lmp": 365.09
+        },
+        {
+          "NODE": "RIOBRVQF_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 60.05494948360566,
+          "std_lmp": 92.83076919455368,
+          "min_lmp": -33.81535,
+          "max_lmp": 1000.0
+        },
+        {
+          "NODE": "ROSE_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 24.353775896264136,
+          "std_lmp": 28.394051248018794,
+          "min_lmp": -186.41025,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "S621AC_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 12.440889223123495,
+          "std_lmp": 54.902336319469825,
+          "min_lmp": -488.1772,
+          "max_lmp": 370.35
+        },
+        {
+          "NODE": "S621AC_7_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 12.440889223123495,
+          "std_lmp": 54.902336319469825,
+          "min_lmp": -488.1772,
+          "max_lmp": 370.35
+        },
+        {
+          "NODE": "S632_6_B1",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 26.974390775734047,
+          "std_lmp": 26.02744560909705,
+          "min_lmp": -70.67453,
+          "max_lmp": 138.7779
+        },
+        {
+          "NODE": "S632_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 26.92994713469668,
+          "std_lmp": 26.066950119204296,
+          "min_lmp": -70.63269,
+          "max_lmp": 138.78639
+        },
+        {
+          "NODE": "SC21ATP_6_B1",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 12.57850254084314,
+          "std_lmp": 54.891627589894746,
+          "min_lmp": -488.1239,
+          "max_lmp": 370.35
+        },
+        {
+          "NODE": "SHARON_1_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 36.62165695075976,
+          "std_lmp": 31.813787191926618,
+          "min_lmp": -58.94395,
+          "max_lmp": 718.67
+        },
+        {
+          "NODE": "SHERWIN_1_N004",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -32.48719437907002,
+          "std_lmp": 82.30414254060483,
+          "min_lmp": -2259.5034,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "SNBRNRD_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 19.670005205072542,
+          "std_lmp": 38.01166307997673,
+          "min_lmp": -233.6906,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "SNTANLA_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 32.91028125785445,
+          "std_lmp": 32.19820187837378,
+          "min_lmp": -424.62198,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "SNTANLA_6_N004",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 32.91028125785445,
+          "std_lmp": 32.19820187837378,
+          "min_lmp": -424.62198,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "SNTARTA_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 28.119248597052447,
+          "std_lmp": 29.50881266330283,
+          "min_lmp": -262.5784,
+          "max_lmp": 141.67
+        },
+        {
+          "NODE": "SOLBGEN_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 21.07034190106249,
+          "std_lmp": 32.760704359328805,
+          "min_lmp": -96.89569,
+          "max_lmp": 121.52436
+        },
+        {
+          "NODE": "SOLBGEN_7_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 21.07034190106249,
+          "std_lmp": 32.760704359328805,
+          "min_lmp": -96.89569,
+          "max_lmp": 121.52436
+        },
+        {
+          "NODE": "STOREY1_2_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 36.10807595795726,
+          "std_lmp": 28.615108441987164,
+          "min_lmp": -149.0,
+          "max_lmp": 368.46
+        },
+        {
+          "NODE": "STOREY1_2_N003",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 35.76143343196617,
+          "std_lmp": 30.54450010892874,
+          "min_lmp": -51.65846,
+          "max_lmp": 458.0
+        },
+        {
+          "NODE": "STOREY1_2_N006",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 35.76143343196617,
+          "std_lmp": 30.54450010892874,
+          "min_lmp": -51.65846,
+          "max_lmp": 458.0
+        },
+        {
+          "NODE": "STOREY1_2_N007",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 35.76143343196617,
+          "std_lmp": 30.54450010892874,
+          "min_lmp": -51.65846,
+          "max_lmp": 458.0
+        },
+        {
+          "NODE": "STOREY1_2_N008",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 35.76143343196617,
+          "std_lmp": 30.54450010892874,
+          "min_lmp": -51.65846,
+          "max_lmp": 458.0
+        },
+        {
+          "NODE": "STOREY2_2_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 35.76143343196617,
+          "std_lmp": 30.54450010892874,
+          "min_lmp": -51.65846,
+          "max_lmp": 458.0
+        },
+        {
+          "NODE": "SUNHRVST_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 28.11924859705245,
+          "std_lmp": 29.508812663302827,
+          "min_lmp": -262.5784,
+          "max_lmp": 141.67
+        },
+        {
+          "NODE": "TAP710_1_N004",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": -8.97328590311894,
+          "std_lmp": 65.43296990509971,
+          "min_lmp": -1092.0007,
+          "max_lmp": 303.13983
+        },
+        {
+          "NODE": "TECUYA_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 24.399715079401343,
+          "std_lmp": 28.094261568170168,
+          "min_lmp": -180.05705,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "TEJON_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 24.337500251342384,
+          "std_lmp": 27.823113656551964,
+          "min_lmp": -186.70023,
+          "max_lmp": 159.79
+        },
+        {
+          "NODE": "TEJON_6_N014",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 24.33744707414599,
+          "std_lmp": 27.823120398372698,
+          "min_lmp": -186.70023,
+          "max_lmp": 159.79
+        },
+        {
+          "NODE": "TOMATAK_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 21.542614701245295,
+          "std_lmp": 34.33595985325879,
+          "min_lmp": -150.0,
+          "max_lmp": 500.0
+        },
+        {
+          "NODE": "UKIAH_1_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 27.599686416085905,
+          "std_lmp": 26.72150774107185,
+          "min_lmp": -103.42982,
+          "max_lmp": 215.51
+        },
+        {
+          "NODE": "UKIAH_1_N005",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 27.599686416085905,
+          "std_lmp": 26.721507741071843,
+          "min_lmp": -103.42982,
+          "max_lmp": 215.51
+        },
+        {
+          "NODE": "UPPRLKE_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 28.899021288701007,
+          "std_lmp": 35.37312992686401,
+          "min_lmp": -150.0,
+          "max_lmp": 495.95
+        },
+        {
+          "NODE": "VENTSO_7_N2",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 51.92641428196046,
+          "std_lmp": 38.27528187017255,
+          "min_lmp": -28.56928,
+          "max_lmp": 844.0691
+        },
+        {
+          "NODE": "WAUKENA_1_B1",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 29.92637969153433,
+          "std_lmp": 28.393665985164578,
+          "min_lmp": -75.06681,
+          "max_lmp": 281.56287
+        },
+        {
+          "NODE": "WAUKENA_7_N003",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 30.09631100536959,
+          "std_lmp": 28.166477058687708,
+          "min_lmp": -75.06681,
+          "max_lmp": 281.6543
+        },
+        {
+          "NODE": "WEEDPTCH_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 76.1897088621044,
+          "std_lmp": 136.5131736889758,
+          "min_lmp": -44.1018,
+          "max_lmp": 1456.5721
+        },
+        {
+          "NODE": "WELLFILD_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 75.84970152633386,
+          "std_lmp": 136.4792680868466,
+          "min_lmp": -76.52,
+          "max_lmp": 1005.29486
+        },
+        {
+          "NODE": "WELLFILD_6_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 75.84970152633386,
+          "std_lmp": 136.4792680868466,
+          "min_lmp": -76.52,
+          "max_lmp": 1005.29486
+        },
+        {
+          "NODE": "WESIX_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 26.991186469781784,
+          "std_lmp": 26.187176231870072,
+          "min_lmp": -79.24,
+          "max_lmp": 138.81187
+        },
+        {
+          "NODE": "WESTLAND_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 26.859183567919562,
+          "std_lmp": 26.70982107626834,
+          "min_lmp": -150.0,
+          "max_lmp": 138.80338
+        },
+        {
+          "NODE": "WILLITS_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 29.782653498229184,
+          "std_lmp": 26.387308807873705,
+          "min_lmp": -101.54517,
+          "max_lmp": 164.04
+        },
+        {
+          "NODE": "WRGHTPP_6_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 37.143474949160286,
+          "std_lmp": 34.58551667404017,
+          "min_lmp": -413.33032,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "WRGHTPP_6_N002",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 37.143474949160286,
+          "std_lmp": 34.58551667404017,
+          "min_lmp": -413.33032,
+          "max_lmp": 250.0
+        },
+        {
+          "NODE": "WRGTSRGN_7_N001",
+          "rows": 8753,
+          "interval_starts": 8753,
+          "avg_lmp": 26.770950964240832,
+          "std_lmp": 29.051991998779,
+          "min_lmp": -149.0,
+          "max_lmp": 107.88396
+        }
+      ],
+      "selection_rule": "reference=first full-coverage NP15SLAK node by existing preference rule; panel=reference plus full-coverage nodes sorted by descending LMP stddev, NODE tiebreak"
+    }
+  }
+}

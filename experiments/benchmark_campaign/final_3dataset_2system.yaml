@@ -1,0 +1,137 @@
+version: 1
+campaign_id: final_3dataset_2system_20260607
+description: >
+  Final benchmark campaign: VIVACE async DAG over ICP versus Athena over
+  SCD2 for SpotLake, CAISO, and Wikipedia.
+output_root: results/benchmark_campaign
+registry_path: results/benchmark_campaign/campaign_runs.json
+
+execution:
+  repeats: 5
+  warmup_repeats: 1
+  memory_tier_mb: 5120
+  bfit_mib: 64
+  region: us-west-2
+  timeout_s: 300
+
+queries:
+  - q1
+  - q2
+  - q3_i
+  - q3_u
+  - q3_d
+  - q4
+  - aq_compare
+  - aq_count
+  - aq_winner
+  - aq_topk
+
+forms:
+  - id: scd2
+    title: Natural monthly SCD Type 2 source
+    cold_tier_form: scd2
+    description: Athena final baseline source relation.
+  - id: icp
+    title: Interval-clipped partitioning
+    cold_tier_form: interval
+    description: VIVACE final bounded interval layout.
+
+engines:
+  - id: vivace_async_dag_remote
+    title: VIVACE coordinatorless async DAG remote
+    runtime_mode: async_dag_remote
+    entrypoint: vivace_olap.cli.run_async_dag_lambda_matrix
+    reads_forms: [icp]
+  - id: athena
+    title: AWS Athena remote SQL baseline
+    runtime_mode: athena_remote
+    entrypoint: src/serverless_sql_baselines/athena/runner.py
+    reads_forms: [scd2]
+    timeout_s: 300
+
+datasets:
+  - id: spotlake_aws
+    title: SpotLake AWS spot market history
+    runtime_dataset_id: aws
+    window:
+      start: "2025-03-01T00:00:00Z"
+      end: "2026-03-01T00:00:00Z"
+    bundle_path: datasets/benchmark/spotlake_aws
+    query_options_path: experiments/eval_figures/02_athena_vivace_async_window_average/config/query_options_aws_10query_eval.json
+    query_options_paths:
+      vivace: experiments/eval_figures/02_athena_vivace_async_window_average/config/query_options_aws_10query_eval.json
+      athena_same_base: experiments/eval_figures/02_athena_vivace_async_window_average/config/query_options_aws_10query_eval.json
+      athena_aligned: experiments/eval_figures/02_athena_vivace_async_window_average/config/query_options_aws_aligned_boundary_state_10query.json
+    athena_tables:
+      scd2: bc_spotlake_aws_scd2
+    form_roots:
+      icp:
+        s3_root: s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260607/spotlake_aws/icp
+        local_storage_manifest: datasets/benchmark/final_sorted_20260607/manifests/spotlake_aws/icp_storage_manifest.json
+      scd2:
+        athena_s3_root: s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260607/spotlake_aws/scd2
+        local_storage_manifest: datasets/benchmark/final_sorted_20260607/manifests/spotlake_aws/scd2_storage_manifest.json
+    query_options_status: ready
+    source_notes: Final 12-month primary corpus. Final campaign reads sorted-copy roots, leaving historical roots untouched.
+
+  - id: caiso_dam_lmp
+    title: CAISO day-ahead LMP history
+    runtime_dataset_id: caiso_lmp_dam
+    window:
+      start: "2025-04-01T00:00:00Z"
+      end: "2026-04-01T00:00:00Z"
+    bundle_path: datasets/benchmark/caiso
+    query_options_path: experiments/external_temporal_datasets/power_markets/caiso_oasis/caiso_lmp_query_options_10q_panel256.json
+    query_options_paths:
+      vivace: experiments/external_temporal_datasets/power_markets/caiso_oasis/caiso_lmp_query_options_10q_panel256.json
+      athena_same_base: experiments/external_temporal_datasets/power_markets/caiso_oasis/caiso_lmp_query_options_10q_panel256.json
+      athena_aligned: experiments/external_temporal_datasets/power_markets/caiso_oasis/caiso_lmp_query_options_10q_panel256_athena_grid.json
+    athena_tables:
+      scd2: bc_caiso_dam_lmp_scd2
+    form_roots:
+      icp:
+        s3_root: s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260607/caiso_dam_lmp/icp
+        local_storage_manifest: datasets/benchmark/final_sorted_20260607/manifests/caiso_dam_lmp/icp_storage_manifest.json
+      scd2:
+        athena_s3_root: s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260607/caiso_dam_lmp/scd2
+        local_storage_manifest: datasets/benchmark/final_sorted_20260607/manifests/caiso_dam_lmp/scd2_storage_manifest.json
+    query_options_status: ready
+    source_notes: Final 12-month power-market held-out corpus with panel256 workload. Final campaign reads sorted-copy roots, leaving historical roots untouched.
+
+  - id: wiki_enwiki_revision_size
+    title: English Wikipedia revision-size history
+    runtime_dataset_id: wikipedia_revision_size_campaign_202603_202605_month
+    window:
+      start: "2026-03-01T00:00:00Z"
+      end: "2026-06-01T00:00:00Z"
+    bundle_path: datasets/benchmark/wiki
+    query_options_path: experiments/external_temporal_datasets/mediawiki_history/revision_size_full/wiki_query_options_10query_eval.json
+    query_options_paths:
+      vivace: experiments/external_temporal_datasets/mediawiki_history/revision_size_full/wiki_query_options_10query_eval.json
+      athena_same_base: experiments/external_temporal_datasets/mediawiki_history/revision_size_full/wiki_query_options_10query_eval.json
+      athena_aligned: experiments/external_temporal_datasets/mediawiki_history/revision_size_full/wiki_query_options_aligned_boundary_state_10query.json
+    athena_tables:
+      scd2: bc_wiki_revision_size_scd2
+    form_roots:
+      icp:
+        s3_root: s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260607/wiki_enwiki_revision_size/icp
+        local_storage_manifest: datasets/benchmark/final_sorted_20260607/manifests/wiki_enwiki_revision_size/icp_storage_manifest.json
+        local_layout_summary: datasets/benchmark/final_sorted_20260607/wiki_enwiki_revision_size/icp/bucket_layout_summary.json
+      scd2:
+        athena_s3_root: s3://vivace-spotlake-data/experiments/benchmark_campaign/final_sorted_20260608/wiki_enwiki_revision_size/scd2_plain
+        local_storage_manifest: datasets/benchmark/final_sorted_20260608/manifests/wiki_enwiki_revision_size/scd2_storage_manifest.json
+    query_options_status: ready
+    source_notes: Final 3-month Wiki corpus; the campaign reads sorted-copy roots. VIVACE reads the pk-bucket logical-sharding ICP layout; the Athena baseline reads the plain SCD2 copy.
+
+cost_model:
+  athena_scan_usd_per_tib: 5.0
+  athena_min_scan_mib: 10.0
+  notes: >
+    Final cost uses runtime billable units: VIVACE Lambda/S3/DynamoDB/SQS
+    metrics and Athena scan bytes with the 10 MiB minimum. CUR and Cost
+    Explorer are not used.
+
+deployment:
+  iac_root: iac
+  async_dag_terraform_file: iac/async_dag.tf
+  region: us-west-2

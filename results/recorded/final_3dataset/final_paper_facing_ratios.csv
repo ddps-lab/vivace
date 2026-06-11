@@ -1,0 +1,4 @@
+dataset,latency_speedup_vivace_vs_athena,cost_ratio_vivace_over_athena,storage_ratio_vivace_over_athena
+spotlake_aws,5.439795258120684,0.1606142240820889,1.0034455060142815
+caiso_dam_lmp,2.174713341304546,0.6995516598321622,1.0291054694876929
+wiki_enwiki_revision_size,2.4438299991770935,0.16838304678221214,0.9102330820853977

@@ -1,0 +1,159 @@
+{
+  "q3_i": {
+    "left": {
+      "column": "size",
+      "threshold": 80000,
+      "op": "ge"
+    },
+    "right": {
+      "column": "is_anon",
+      "threshold": 1,
+      "op": "ge"
+    }
+  },
+  "q2": {
+    "value_column": "size",
+    "group_columns": [
+      "is_anon"
+    ]
+  },
+  "q3_d": {
+    "left": {
+      "column": "size",
+      "threshold": 50000,
+      "op": "ge"
+    },
+    "right": {
+      "column": "size",
+      "threshold": 100000,
+      "op": "ge"
+    }
+  },
+  "q4": {
+    "group_column": "cohort",
+    "group_literal_value": "all_pages",
+    "value_column": "size",
+    "value_threshold": 50000,
+    "value_op": "ge",
+    "count_threshold": 3
+  },
+  "aq_compare": {
+    "value_column": "size",
+    "comparator": "gt",
+    "left_key": {
+      "page_id": "1470141"
+    },
+    "right_key": {
+      "page_id": "49639077"
+    }
+  },
+  "aq_count": {
+    "value_column": "size",
+    "comparator": "gt",
+    "reference_key": {
+      "page_id": "53960198"
+    },
+    "candidate_keys": [
+      {
+        "page_id": "5137507"
+      },
+      {
+        "page_id": "34745517"
+      },
+      {
+        "page_id": "83073874"
+      },
+      {
+        "page_id": "1470141"
+      },
+      {
+        "page_id": "81858235"
+      },
+      {
+        "page_id": "45523149"
+      },
+      {
+        "page_id": "1743794"
+      },
+      {
+        "page_id": "51518"
+      },
+      {
+        "page_id": "49639077"
+      }
+    ]
+  },
+  "aq_winner": {
+    "value_column": "size",
+    "comparator": "gt",
+    "candidate_keys": [
+      {
+        "page_id": "53960198"
+      },
+      {
+        "page_id": "5137507"
+      },
+      {
+        "page_id": "34745517"
+      },
+      {
+        "page_id": "83073874"
+      },
+      {
+        "page_id": "1470141"
+      },
+      {
+        "page_id": "81858235"
+      },
+      {
+        "page_id": "45523149"
+      },
+      {
+        "page_id": "1743794"
+      },
+      {
+        "page_id": "51518"
+      },
+      {
+        "page_id": "49639077"
+      }
+    ]
+  },
+  "aq_topk": {
+    "value_column": "size",
+    "comparator": "gt",
+    "k": 3,
+    "candidate_keys": [
+      {
+        "page_id": "53960198"
+      },
+      {
+        "page_id": "5137507"
+      },
+      {
+        "page_id": "34745517"
+      },
+      {
+        "page_id": "83073874"
+      },
+      {
+        "page_id": "1470141"
+      },
+      {
+        "page_id": "81858235"
+      },
+      {
+        "page_id": "45523149"
+      },
+      {
+        "page_id": "1743794"
+      },
+      {
+        "page_id": "51518"
+      },
+      {
+        "page_id": "49639077"
+      }
+    ]
+  }
+}
