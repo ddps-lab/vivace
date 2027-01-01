@@ -1,0 +1,109 @@
+{
+  "schema": "vivace_planner_time_form_v1",
+  "form": "refit_v4",
+  "formula": [
+    "Task seconds = t0 R + max(0, B - burst_bytes) / sustained_bytes_per_second + W g(M)",
+    "W = w0 + k_byte (B + B_out) + k_row N + k_event E + k_x X",
+    "c = min(cores_limit, M / core_mb). For c >= 1, g(M) = sigma + (1 - sigma) / c. Otherwise g(M) = 1 / c.",
+    "N counts rows in retained row groups plus output rows for a task that reads a source. E counts rows merged and produced by a task without a source read.",
+    "For a single wave, stage seconds = d0 + S(w) + slowest max(task), where S(w) = s1 (w - 16) for w > 32 and zero otherwise.",
+    "Client seconds = a0 + u1 P for P result objects read from storage."
+  ],
+  "constants": {
+    "w0": {
+      "value": 0.02489,
+      "kind": "fitted",
+      "unit": "one-core seconds",
+      "meaning": "Fixed work per invocation."
+    },
+    "k_byte": {
+      "value": 8.604e-09,
+      "kind": "fitted",
+      "unit": "one-core seconds per byte",
+      "meaning": "source bytes a task reads and exchange bytes a join producer writes"
+    },
+    "k_row": {
+      "value": 6.063e-08,
+      "kind": "fitted",
+      "unit": "one-core seconds per row unit",
+      "meaning": "Time per row in retained row groups or output from a source task."
+    },
+    "k_event": {
+      "value": 9.127e-08,
+      "kind": "fitted",
+      "unit": "one-core seconds per row",
+      "meaning": "Time per row merged or produced by a task that reads intermediate results."
+    },
+    "sigma": {
+      "value": 0.05,
+      "kind": "fitted",
+      "unit": "share",
+      "meaning": "share of the work that more cores do not shorten"
+    },
+    "k_x": {
+      "value": 0.0003265,
+      "kind": "fitted",
+      "unit": "one-core seconds per input",
+      "meaning": "Processing time per fetched input."
+    },
+    "slowest": {
+      "kind": "fitted",
+      "unit": "factor",
+      "meaning": "Stage multiplier on the longest task time in a wave.",
+      "value": 1.311
+    },
+    "u1": {
+      "value": 0.004,
+      "kind": "fitted",
+      "unit": "seconds per result object",
+      "meaning": "Client time per result object."
+    },
+    "t0": {
+      "value": 0.03071,
+      "kind": "measured",
+      "unit": "seconds",
+      "meaning": "first-chunk wait of one request round (footer or body of a source read)"
+    },
+    "burst_bytes": {
+      "value": 200000000.0,
+      "kind": "measured",
+      "unit": "bytes",
+      "meaning": "bytes an execution environment receives at its full rate"
+    },
+    "sustained_bytes_per_second": {
+      "value": 95000000.0,
+      "kind": "measured",
+      "unit": "bytes per second",
+      "meaning": "transfer rate above the burst bytes, the same on every tier"
+    },
+    "d0": {
+      "kind": "measured",
+      "unit": "seconds per stage",
+      "meaning": "Fixed overhead per dispatched stage.",
+      "value": 0.07284
+    },
+    "s1": {
+      "value": 0.001133,
+      "kind": "measured",
+      "unit": "seconds per task",
+      "meaning": "Additional dispatch time per worker above 16 for stages wider than 32."
+    },
+    "a0": {
+      "value": 0.0,
+      "kind": "measured",
+      "unit": "seconds",
+      "meaning": "Fixed time to receive results at the client."
+    }
+  },
+  "structure": {
+    "core_mb": 1769.0,
+    "cores_limit": 3.73,
+    "spread_offset": 16,
+    "spread_threshold": 32,
+    "event_count": "merged",
+    "row_count": "kept"
+  },
+  "fit": {
+    "method": "Relative least squares for task time with equal weight per plan and stage. The stage multiplier is the median ratio of measured to predicted slowest task times."
+  }
+}

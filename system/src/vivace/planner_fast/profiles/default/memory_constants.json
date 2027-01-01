@@ -1,0 +1,95 @@
+{
+  "active_runtime_floor_bytes": 285212672,
+  "base_derived_constants_sha256": "a04addca5549ab5c1c3f89597879cf5bb446e6cb1dacd19b058b375efe759669",
+  "calibration_inputs_sha256": "25b2d95dc93dae7798d0a6104c65cb46326a57d5be39ccd596abfdc4faf8dabe",
+  "constants": {
+    "non_time_workspace_scale": 0.13613,
+    "time_workspace_bytes_per_state_row": 88
+  },
+  "derived_floor_bytes_by_tier": {
+    "10240": 4870058616,
+    "1769": 1401116703,
+    "5120": 4384470375
+  },
+  "fit_manifest_sha256": "25b2d95dc93dae7798d0a6104c65cb46326a57d5be39ccd596abfdc4faf8dabe",
+  "floor_derivation": {
+    "baseline_constants_sha256": "4e48b6979e5b292305dc0e9bde32cc6a3186ce10a17c22ac26aac4613976a373",
+    "by_tier": {
+      "10240": {
+        "admitted_plan_count": 4,
+        "admitted_task_count": 74,
+        "catalog_plan_count": 4,
+        "catalog_task_count": 74,
+        "excluded_plan_count": 0,
+        "excluded_task_count": 0,
+        "maximum_task_requirement_bytes": 4870058615.887935,
+        "witness": {
+          "node": "read_all",
+          "receipt_sha256": "07193b43861cc564813c0f9777880e68eb1522dae9062cc75bd3fafce348e8ba",
+          "role": "worker",
+          "template_key": "5701dfeb3e01687f00560629be9acc58ba1b63b43c250edffa8b6efbf8a19c57"
+        }
+      },
+      "1769": {
+        "admitted_plan_count": 2,
+        "admitted_task_count": 392,
+        "catalog_plan_count": 2,
+        "catalog_task_count": 392,
+        "excluded_plan_count": 0,
+        "excluded_task_count": 0,
+        "maximum_task_requirement_bytes": 1401116702.45,
+        "witness": {
+          "node": "direct",
+          "receipt_sha256": "cb5412388e95314b2a9bd8c1e051c01ddabffd0bb0839886c7ba7ff8601499ee",
+          "role": "root",
+          "template_key": "eligible_1769_R2"
+        }
+      },
+      "5120": {
+        "admitted_plan_count": 18,
+        "admitted_task_count": 6143,
+        "catalog_plan_count": 20,
+        "catalog_task_count": 7914,
+        "excluded_plan_count": 2,
+        "excluded_task_count": 1771,
+        "maximum_task_requirement_bytes": 4384470375,
+        "witness": {
+          "node": "time_first",
+          "receipt_sha256": "6806acbf081de00cf2a6450282cea8b8adc611b57dedae65ac7aff8a8e446006",
+          "role": "root",
+          "template_key": "e8a8e4a2f560fa05d70c5bfeb179b0d595eade2f2766751338d76984ed29c5f4"
+        }
+      }
+    },
+    "catalog_plan_count": 26,
+    "catalog_sha256": "c0a4ed02bb7994fd3e1938d837004c507e4bd8a3f488cf3ace685f1820d38482",
+    "catalog_task_count": 8380,
+    "excluded_catalog_task_count": 1771,
+    "fully_admitted_rule": "every task requirement <= min(candidate memory limit, (1 - tier_headroom_fraction) * effective tier bytes); existing physical rejections preserved",
+    "headroom_applied_to": "Apply the memory margin to each task before deriving the baseline from the admitted plans.",
+    "method": "max_task_requirement_in_fully_admitted_fit_plans",
+    "rounding": "ceil to one byte",
+    "task_manifest_sha256": "de77a32d2e8c68a41280a061b2564117d341ba508e7a82b060536a0d4450764b",
+    "tier_headroom_fraction": 0.1
+  },
+  "held_out_rows_used": 0,
+  "price_constants_sha256": "d70672cd6fc85368696f985ca8241945bb1e7f2f3d8f4f68daafe6867822d65c",
+  "schema": "vivace_planner_v5_1_1_memory_constants_v1",
+  "tier_headroom_fraction": 0.1,
+  "workspace_fit_manifest_sha256": "8af793d151259dbdab52e8c94b16af72050d40c76cdac5abe050ebdc5c16bfd9",
+  "workspace_fit_tiers_mb": [
+    5120
+  ],
+  "process_floor": {
+    "method": "For each memory size, take the largest difference between peak RSS and estimated working memory in the same calibration run. Use at least the base footprint of the next smaller size.",
+    "evidence": "Worker RSS and task memory estimates from calibration runs.",
+    "bytes_by_tier": {
+      "512": 258819144,
+      "1024": 361318721,
+      "1769": 646979064,
+      "3008": 646979064,
+      "5120": 646979064,
+      "10240": 788622830
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "candidate_trials": 1788,
+  "cases": 58,
+  "decisions": 116,
+  "distinct_main_candidates": 112,
+  "main_warm_trials": 336,
+  "measured_candidates": 596,
+  "outputs": [
+    "figures/fig10a.csv",
+    "figures/fig10b.csv",
+    "figures/fig11a.csv",
+    "figures/fig11b.csv",
+    "figures/fig12ab.csv",
+    "figures/fig12c.csv",
+    "figures/fig12d.csv",
+    "figures/fig2-cost.csv",
+    "figures/fig2-latency.csv",
+    "figures/fig6.csv",
+    "figures/fig7.csv",
+    "figures/fig8.csv",
+    "figures/fig9.csv",
+    "headlines.csv",
+    "tables/table3.csv",
+    "tables/table4.csv",
+    "tables/table5.csv",
+    "tables/table6.csv"
+  ],
+  "region": "us-west-2",
+  "reported_tolerances_pct": {
+    "C": 100,
+    "L": 15
+  },
+  "title": "Vivace: Query Planning for Serverless Interval Analytics"
+}

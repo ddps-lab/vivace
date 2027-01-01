@@ -1,0 +1,81 @@
+{
+  "schema": "vivace_planner_profile_v1",
+  "entry_point": "vivace.planner_fast.entry.plan",
+  "tiers_mb": [
+    512,
+    1024,
+    1769,
+    3008,
+    5120,
+    10240
+  ],
+  "slots": {
+    "512": 64,
+    "1024": 64,
+    "1769": 129,
+    "3008": 64,
+    "5120": 160,
+    "10240": 129
+  },
+  "polars_threads": {
+    "512": 3,
+    "1024": 3,
+    "1769": 3,
+    "3008": 3,
+    "5120": 3,
+    "10240": 6
+  },
+  "time_form": {
+    "file": "time_form.json",
+    "sha256": "16b958afa034713e492a5065144b355d8d6c991c6e46b00f4525fc5fdef38a3c"
+  },
+  "d1_source_part_bytes": 16777216,
+  "answer_end": "table_ready",
+  "objectives": {
+    "planner": {
+      "objective": "cost",
+      "latency_bound_factor": 1.15
+    },
+    "cost_first": {
+      "objective": "cost",
+      "latency_bound_factor": 2.0
+    }
+  },
+  "select_options": {
+    "tier_headroom_fraction": 0.1,
+    "task_timeout_margin": 0.5,
+    "root_continuation": true,
+    "terminal_delivery": "either"
+  },
+  "policies": {
+    "row_bounds": "declared_v2",
+    "cpu_terms": "event_join_v1",
+    "start_tier": "admission_with_headroom",
+    "reader": {
+      "hedge_single_ms": 100,
+      "hedge_floor_ms": 20,
+      "hedge_factor": 1.25
+    },
+    "price_existence_probes": true,
+    "wide_closer": true,
+    "planned_reads": true,
+    "exchange_store": {
+      "get": 3e-08,
+      "put": 1.13e-06
+    }
+  },
+  "memory_constants_sha256": "1eab15c9604668143c26951205403daff0743b644ebf053ebc26052706200714",
+  "accounting": {
+    "wru_task": 5.9,
+    "wru_per_ref": 0.0,
+    "rru_task": 6.0,
+    "inline_output_bytes": 8192,
+    "single_put_packs": true,
+    "control_puts": 3,
+    "control_gets": 2
+  },
+  "client": {
+    "graph_seconds_per_time_link": 0.00015,
+    "graph_seconds_per_key_link": 1.2e-05
+  }
+}

@@ -1,0 +1,143 @@
+\section{Query model}
+\label{sec:model}
+
+\subsection{Interval histories and snapshot equivalence}
+\label{sec:histories}
+
+Fix a query window $W=[t_s,t_e)$ with $t_s<t_e$ and a finite set of keys
+$\Keys$. An interval row $(k,v,[l,r))$ has key $k$ and state value $v$.
+It is valid at exactly those instants $t$ with $l\le t<r$. Clip its interval
+to $W$ and discard an empty intersection. In each input history, at most
+one row per key is valid at any instant. All column values, including
+grouping attributes, are constant over the interval.
+
+\paragraph{Snapshot reducibility.}
+Write $H(t)$ for the bag of rows valid at $t$. An operator $o$ evaluated
+at each instant applies the corresponding relational operator to this bag,
+so its result satisfies
+\[
+                 (oH)(t)=o_{\rm rel}(H(t)).
+\]
+The endpoints of the clipped input intervals partition the query window.
+Between successive endpoints the input bag is constant. Evaluating the
+operator at the left endpoint therefore gives its result for that interval.
+
+\paragraph{Events and scalar rows.}
+An event has one timestamp, which determines whether it falls within $W$.
+Two sales at the same timestamp can contribute twice even when their column
+values agree. A scalar row has no time interval. A period aggregation produces
+a scalar row per output group. Each occurrence contributes once when
+another operator consumes it.
+
+\paragraph{Snapshot equivalence and coalescing.}
+Interval outputs are snapshot equivalent if the rows and their multiplicities
+agree at every instant. Each supported output history has a key, such as an
+order identifier or a group, with at most one valid row per key at any
+instant. An ungrouped instant sum forms a single history.
+
+Coalescing merges adjacent intervals with equal column values. The resulting
+intervals are the maximal intervals on which those values occur for the key.
+The snapshots uniquely determine them. Conversely, evaluating the coalesced
+history at $t$ recovers the snapshot at $t$. This gives the canonical form
+used in Theorem~4.1.
+
+For events and scalar rows, canonicalization preserves duplicate rows.
+Otherwise a count could not distinguish two identical sales from one.
+Projection must preserve the key needed to distinguish interval histories.
+Vivace rejects projections that would violate this condition.
+
+\paragraph{Defined values and absent rows.}
+Selection retains a row only when its predicate is true. A comparison with
+an unknown operand has an unknown result. Before division the operator also
+checks that the result is defined, for example by testing $n>0$.
+A missing group, a group containing only $\nul$ values and a defined sum of
+zero require different treatment. The rules in Section~\ref{sec:aggregates}
+specify when an output row exists.
+
+\subsection{Completion requirements}
+\label{sec:requirements}
+
+The \emph{completion requirement} of an operator specifies how much input
+history is needed to compute each output. A worker's \emph{assigned range}
+$K\times I$ consists of a key subset $K\subseteq\Keys$ and a time range
+$I\subseteq W$. A node can also cover a union of such ranges. If the union
+has a gap, its bounding rectangle would overstate the coverage.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{21mm}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Requirement & Scope & Operators\\
+\midrule
+By time & All keys at that instant & Instant aggregation, instant top-$k$, temporal join with a reference row\\
+By key & Whole period of that key & Period aggregation, key semijoin, event aggregation per key, groupjoin\\
+Whole & All keys over the whole period & Period aggregation, key semijoin, result or event aggregation across keys\\
+None & No axis constraint & Selection, projection, comparison with the preceding interval, temporal equijoin, interval-timestamp join\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Let $K_i$ be the $i$th key range and $I_j$ the $j$th time range.
+A worker covering $\Keys\times I_j$ meets a \emph{by time} requirement
+within $I_j$. One covering $K_i\times W$ meets a \emph{by key} requirement
+for keys in $K_i$. If a group spans several key ranges, the Plan Generator
+must also ensure that all contributions to that group reach the same worker.
+
+\paragraph{Operators without an axis constraint.}
+Selection and projection distribute over bag union. For a predicate $f$
+and bags $A,B$, for example,
+$\sel_f(A\uplus B)=\sel_f(A)\uplus\sel_f(B)$ because the decision for
+each occurrence depends only on that occurrence. Clipping also commutes
+with a local expression when the expression cannot inspect an artificial
+interval boundary. Projection retains the key of the output history.
+
+Operators with requirement \emph{none} may still need additional input.
+A comparison needs the preceding interval at a partition boundary.
+A join requires matching inputs to be co-located. Sections~\ref{sec:semijoins} and~\ref{sec:joins} establish those two cases.
+
+\subsection{Query Q}
+\label{sec:example}
+
+Query~Q in Figures~1, 4 and 5 of the paper asks for the peak total value of
+open orders. File~1 reaches its maximum of \$20 in March, and File~2 reaches
+\$30 in February. Adding these maxima would give \$50, which never occurs.
+
+\begin{center}\small
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}llllr@{}}
+\toprule
+File & Order & Opens & Closes & Value \\
+\midrule
+1 & $k_1$ & Jan 10 & Mar 1 & \$10\\
+1 & $k_2$ & Mar 10 & Apr 1 & \$20\\
+2 & $k_3$ & Jan 15 & Feb 10 & \$30\\
+2 & $k_4$ & Feb 20 & Apr 1 & \$10\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The query window is $[\text{Feb 1},\text{Apr 1})$. Order $k_1$ contributes
+\$10 at the start of February and is no longer open at the start of March.
+The instant sum gives a total-value history with five intervals.
+
+\begin{center}\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Period starting & Feb 1 & Feb 10 & Feb 20 & Mar 1 & Mar 10\\
+\midrule
+File 1 & 10 & 10 & 10 & 0 & 20\\
+File 2 & 30 & 0 & 10 & 10 & 10\\
+\textbf{Sum} & \textbf{40} & 10 & 20 & 10 & \textbf{30}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Time exchange assigns February and March to different reducers.
+
+The February reducer covers $\Keys\times I_{\rm Feb}$ and meets the
+\emph{by time} requirement of the instant sum for February. The period
+maximum has a \emph{whole} requirement relative to the original orders.
+The root covers $\Keys\times W$ and merges the monthly maxima of \$40 and \$30, returning \$40.
+
+\paragraph{Early reduction.} A worker can build a partial state for the
+next operator as soon as it completes the preceding operator. Completing
+the next operator requires all contributions to the requested output.

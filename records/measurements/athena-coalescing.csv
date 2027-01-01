@@ -1,0 +1,25 @@
+case,trial,engine_ms,stage_input,stage_output,exchange,keys,ordered_windows
+q06,1,7828,31214257,284866,HASH,instancetype region az,2
+q06,2,8080,31214257,284866,HASH,instancetype region az,2
+q06,3,7267,31214257,284866,HASH,instancetype region az,2
+q10,1,5439,2305697,1056484,HASH,instancetype region az,2
+q10,2,5135,2305697,1056484,HASH,instancetype region az,2
+q10,3,5563,2305697,1056484,HASH,instancetype region az,2
+q12,1,6368,28908560,1290154,HASH,instancetype region az,2
+q12,2,7924,28908560,1290154,HASH,instancetype region az,2
+q12,3,7210,28908560,1290154,HASH,instancetype region az,2
+q14,1,18144,222604289,14494236,HASH,instancetype region az,2
+q14,2,17597,222604289,14494236,HASH,instancetype region az,2
+q14,3,18219,222604289,14494236,HASH,instancetype region az,2
+q21,1,14715,55487931,4489675,HASH,instancetier instancetype region az,2
+q21,2,18139,55487931,4489675,HASH,instancetier instancetype region az,2
+q21,3,11948,55487931,4489675,HASH,instancetier instancetype region az,2
+q23,1,8397,2266371,300982,HASH,instancetier instancetype region az,2
+q23,2,7886,2266371,300982,HASH,instancetier instancetype region az,2
+q23,3,9208,2266371,300982,HASH,instancetier instancetype region az,2
+q24,1,10437,53221560,4405105,HASH,instancetier instancetype region az,2
+q24,2,10736,53221560,4405105,HASH,instancetier instancetype region az,2
+q24,3,11294,53221560,4405105,HASH,instancetier instancetype region az,2
+q25,1,19486,184555286,15046928,HASH,instancetier instancetype region az,2
+q25,2,20064,184555286,15046928,HASH,instancetier instancetype region az,2
+q25,3,18973,184555286,15046928,HASH,instancetier instancetype region az,2

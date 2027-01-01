@@ -1,0 +1,122 @@
+\section{Partial states and data exchange}
+\label{sec:states}
+
+\subsection{Partial states for aggregation}
+\label{sec:aggregates}
+
+Let $h_1$ and $h_2$ contain input contributions from disjoint assigned
+ranges. An interval can contribute to both on disjoint time ranges.
+Each event belongs to exactly one range. For an operator $o$, the
+\emph{state builder} $\sigma$ maps input $h$ to a partial state,
+$\oplus$ merges partial states, and $\final$ reconstructs $o(h)$ once
+$h$ meets the completion requirement. We require
+\begin{equation}
+\label{eq:state}
+ \sigma(h_1)\oplus\sigma(h_2)\equiv\sigma(h_1\uplus h_2),
+ \qquad \final(\sigma(h))\equiv o(h).
+\end{equation}
+For partial states, $\equiv$ means that after any further legal merges,
+finalization yields the same result. For interval outputs it denotes
+snapshot equivalence. If a plan uses time exchange, the partial state
+must also support the restrictions in Section~\ref{sec:slices}.
+
+\paragraph{Four aggregation contexts.}
+For instant aggregation use weight $w=1$ per valid row. For period
+aggregation use the duration of overlap with the query window. For event
+or result aggregation use one per occurrence. For a groupjoin use one per
+matching event in the left interval. Let $r=\sum w$ be the total weight.
+Over known values $v$ let $n=\sum w$, $s=\sum wv$, $q=\sum wv^2$,
+and let $v_{\min},v_{\max}$ be their extrema. An empty minimum or maximum
+has no value.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{36mm}>{\raggedright\arraybackslash}p{31mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Aggregate & Partial state & Output on its domain\\
+\midrule
+Count (all or known) & $r$ or $n$ & Corresponding weight, possibly zero\\
+Sum & $s,n$ & $s$ if $n>0$\\
+Mean & $s,n$ & $s/n$ if $n>0$\\
+Population variance & $s,q,n$ & $q/n-(s/n)^2$ if $n>0$\\
+Minimum, maximum & $v_{\min}$ or $v_{\max}$ & Corresponding known extreme, if any\\
+Statistics & $s,n,v_{\min},v_{\max}$ & Mean, weight of known values and extrema\\
+Interval bounds & $\min l_i,\max r_i$ & Earliest start and latest end, for period aggregation only\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Unknown numeric results are $\nul$. Statistics in a groupjoin expose the
+mean under the requested alias. The scalar domain contains one group even
+for empty input. A grouped result needs an existing group, with an additional
+positive weight check when requested. For counts of all rows and interval
+bounds, this tests row presence. Other aggregates test the weight of known values.
+
+\paragraph{Proof of Equation~(1).} Each additive coordinate sums individual contributions.
+Splitting an interval preserves its duration by additivity.
+Extrema compose by taking extrema of present local extrema. Interval bounds
+take the first start and last end, including intervals with unknown values.
+Empty states are identities. These operations are associative and commutative.
+The formulas in the table recover each result, proving both parts of (1).
+A mean over orders first requires one completed duration per eligible order.
+Counting order fragments in its denominator would overcount long orders.
+
+\subsection{Time exchange}
+\label{sec:slices}
+
+For an instant sum, each interval $[l,r)$ of value $v$ contributes a
+\emph{value delta} $+v$ at $l$ and $-v$ at $r$. Sum deltas at identical
+timestamps to obtain $d(t)$. The partial state $x=\sigma(h)$ records these
+deltas. Accumulating them chronologically gives the total
+$A(t)=\sum_{u\le t}d(u)$. A count of valid rows with known values
+distinguishes an empty sum from a defined sum of zero.
+
+With \emph{partial state transfer}, a leaf sends its partial state to the
+next stage. With \emph{time exchange}, the leaf sends each reducer the
+slice for that reducer's assigned time range.
+
+\paragraph{The slice for one time range.}
+For $I=[a,b)$ a leaf sends the initial value $A(a)$ at $a$, the deltas
+strictly inside $I$ and a boundary row subtracting $A(b^-)=\sum_{u<b}d(u)$
+at $b$. This last row resets the sum to zero outside $I$. A delta at $a$
+is included in the initial value. A delta at $b$ enters the initial value
+of the next time range.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{16mm}p{16mm}p{22mm}Xp{21mm}@{}}
+\toprule
+File & Month & Initial value & Deltas inside the month & End delta\\
+\midrule
+1 & Feb & $+10$ & None & $-10$\\
+2 & Feb & $+30$ & Feb 10 $-30$, Feb 20 $+10$ & $-10$\\
+1 & Mar & $0$ & Mar 10 $+20$ & $-20$\\
+2 & Mar & $+10$ & None & $-10$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+At the start of March, $k_1$ ends and $k_4$ is still open. The March reducer
+starts at $0+10$. Reusing the total immediately before this boundary would
+incorrectly include $k_1$.
+
+\paragraph{Restriction laws.}
+Let $\res{h}{I}$ be input $h$ clipped to $I$ and $\res{x}{I}$ the slice
+of partial state $x$ on $I$. For another partial state $y$, we require
+\begin{equation}
+\label{eq:restrict}
+ \res{\sigma(h)}{I}\equiv\sigma(\res{h}{I}),\qquad
+ \res{(x\oplus y)}{I}\equiv \res{x}{I}\oplus\res{y}{I}.
+\end{equation}
+\paragraph{Proof of Equation~(2).} For $a\le t<b$ the reconstructed value is
+$A(a)+\sum_{a<u\le t}d(u)=A(t)$. Direct clipping gives the same active
+contributions at $t$, proving the first identity. Initial values, interior
+deltas and end deltas add coordinate by coordinate. This proves
+the second identity for additive states. More generally, a pointwise
+state can be restricted by intersecting its constant intervals with $I$.
+Evaluating both sides at every $t$ then proves the same laws for any
+pointwise merge, including extrema and capped counts.
+
+Selection or projection can precede time exchange. A key semijoin
+over the whole period can depend on rows outside the clipped input.
+The example in Section~\ref{sec:semijoins} explains why.

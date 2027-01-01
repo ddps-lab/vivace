@@ -1,0 +1,55 @@
+{
+  "schema": "vivace_planner_v5_1_1_memory_constants_v1",
+  "constants": {
+    "time_workspace_bytes_per_state_row": 88,
+    "non_time_workspace_scale": 0.13613
+  },
+  "active_runtime_floor_bytes": 285212672,
+  "workspace_fit_tiers_mb": [
+    5120
+  ],
+  "derived_floor_bytes_by_tier": {
+    "5120": 5002961087,
+    "1769": 1401116703
+  },
+  "floor_derivation": {
+    "method": "max_task_requirement_in_fully_admitted_fit_plans",
+    "catalog_sha256": "353254019dc9eebc5b6a32a0693a6155788a17224cc3d61269ebd3278d9c3546",
+    "task_manifest_sha256": "a96809eb52396c6987e944391cb6f066090acbf104b14d38d81ad7ef39b34459",
+    "baseline_constants_sha256": "4e48b6979e5b292305dc0e9bde32cc6a3186ce10a17c22ac26aac4613976a373",
+    "catalog_plan_count": 22,
+    "catalog_task_count": 8306,
+    "rounding": "ceil to one byte",
+    "by_tier": {
+      "5120": {
+        "catalog_task_count": 7914,
+        "admitted_task_count": 7914,
+        "maximum_task_requirement_bytes": 5002961086.15625,
+        "witness": {
+          "template_key": "524a72e2fcecf8672ebc62c38943a21a5081010a60c9e21614fdaa1ea05b6988",
+          "receipt_sha256": "63d56d5b34953bc5d78f15991066ee480a3f97106bb0debbdacb67e799bd64bc",
+          "node": "key/t0k12",
+          "role": "key"
+        },
+        "catalog_plan_count": 20,
+        "admitted_plan_count": 20
+      },
+      "1769": {
+        "catalog_task_count": 392,
+        "admitted_task_count": 392,
+        "maximum_task_requirement_bytes": 1401116702.45,
+        "witness": {
+          "template_key": "eligible_1769_R2",
+          "receipt_sha256": "cb5412388e95314b2a9bd8c1e051c01ddabffd0bb0839886c7ba7ff8601499ee",
+          "node": "direct",
+          "role": "root"
+        },
+        "catalog_plan_count": 2,
+        "admitted_plan_count": 2
+      }
+    }
+  },
+  "fit_manifest_sha256": "052179563c3f79eaba07591730578ec6a200710dca8931b613de46056d3be0b2",
+  "workspace_fit_manifest_sha256": "8af793d151259dbdab52e8c94b16af72050d40c76cdac5abe050ebdc5c16bfd9",
+  "held_out_rows_used": 0
+}

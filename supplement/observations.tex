@@ -1,0 +1,165 @@
+\section{Additional partial state representations}
+\label{sec:optional}
+
+This appendix gives sufficient conditions for smaller partial states when
+the downstream operators need only a function of an aggregate. The conditions
+apply separately to each query. Early reduction in Section~\ref{sec:example}
+instead starts a subsequent operator on a completed result.
+
+\subsection{Threshold comparisons}
+\label{sec:thresholds}
+
+Suppose a query reports when the instant count of open orders is at least 1,000. If a
+worker alone has 1,050 open orders, its change to 1,051 cannot affect this
+decision. A subsequent fall to 999 can. The worker must retain enough
+information to detect that fall.
+
+\paragraph{Sufficient conditions.}
+Starting from the output, trace every use of the aggregate, including selection
+predicates, calculations, missing-value checks and the existence of output rows.
+Let $D$ be the required downstream calculation. It may discard rows.
+Let $x$ be a partial state and $R(x)$ its proposed encoding. It suffices to
+construct a merge $\otimes$ and an output function $g$ such that
+\[
+  R(x\oplus y)=R(x)\otimes R(y),\qquad
+  g(R(x))=D(\final(x)).
+\]
+Induction over the partitions gives (1) for the combined operators.
+If the query also returns the exact count, two counts can yield different
+outputs even when both pass the test. For example, S6 reports the count
+at each instant when it exceeds 100, so its partial state must retain the
+exact count.
+
+\paragraph{Counting rows.}
+For a nonnegative count $c$ and integer threshold $\tau\ge0$, put $b=\tau+1$
+and $R(c)=\min(c,b)$. The encoding distinguishes equality from strict excess.
+For all nonnegative $c,d$,
+\[
+ \min(c+d,b)=\min\big(\min(c,b)+\min(d,b),b\big).
+\]
+If either input reaches $b$, both sides equal $b$. Otherwise both inner minima
+are their arguments. Every comparison with $\tau$ is constant on the range
+mapped to $b$. The same proof applies when all uses are comparisons against
+a finite set of thresholds and $b$ exceeds the largest one. The implementation
+sets $b$ to the larger of 1 and the largest threshold plus 1. Positive counts remain
+detectable. Only a proved nonnegative additive coordinate can use this rule.
+
+\paragraph{Expirations.} Let $b=3$ and let the local count run through
+$2,3,4,3,2$. The transmitted levels are $2,3,3,3,2$. Updating a saturated
+counter with the decrements would give $2,3,3,2,1$. The sender maintains
+the true count and encodes its levels. The receiver caps the sum of decoded
+local levels at every instant.
+
+\paragraph{Minimum and maximum.}
+Keep each threshold distinct and assign one ordered representative to
+each open interval between thresholds. With one threshold $\tau$, the
+representatives are $\tau-1,\tau,\tau+1$.
+The map is monotone, so $R(\min(x,y))=\min(R(x),R(y))$, and likewise for
+maximum. An absent extreme stays absent. Each comparison has a constant
+truth value per cell. The sender tracks active multiplicities locally so
+that expiration of the current extreme can reveal the next one.
+
+\subsection{Expressions over weighted averages}
+\label{sec:expressions}
+
+Two workers report local means of 10 and 30. Knowing their means alone
+cannot determine whether the combined mean exceeds 20. With weights
+3 and 1 the answer is no. With weights 1 and 3 the answer is yes. A different
+single number per worker suffices for this particular decision.
+
+\paragraph{One comparison of a mean.}
+Let $s$ and $n$ be the weighted sum and the weight of known values. When $n>0$,
+\[
+ \frac{s}{n}\ge\theta \quad\Longleftrightarrow\quad z=s-\theta n\ge0,
+ \qquad z_{A\uplus B}=z_A+z_B.
+\]
+The sign test after merging gives the required result. The sign alone
+cannot be sent from each worker, since magnitudes on opposite sides of
+the threshold matter. With weights 3 and 1 the local residuals at $\theta=20$
+are $-30$ and $+10$, giving $-20$ after merging.
+
+\paragraph{Zero weight.} A residual of zero can mean a mean of exactly $\theta$
+or no known value. If the downstream result differs in those cases, also
+send $[n>0]$ and merge it by logical OR. For an existing-group result, a
+separate presence bit can be necessary even when every value is unknown.
+This is why a reduction in numeric coordinates need not halve the physical
+row width.
+
+\paragraph{Several uses of the same value.}
+If a downstream expression is constant between thresholds, sort the
+thresholds and evaluate the expression on each open interval, at each
+threshold and for an undefined input. A threshold is redundant only if
+both adjacent intervals and the threshold itself yield the same output,
+including whether the row exists. With no thresholds left, only row
+presence and definedness may matter. For one threshold use the residual
+above. For several, retain $s,n$ and test $s-\theta_i n$ for each
+threshold $\theta_i$. The tests preserve the output on each interval
+and at each threshold.
+
+\paragraph{General additive coordinates.}
+Write $m$ for the vector of additive moments, and substitute the aggregate
+decoder into every live expression. If the required linear parts are the rows
+of $A$, choose a row basis $B$ for them. Then $A=DB$ for some matrix $D$.
+The worker sends $Bm$. Since $B(m_1+m_2)=Bm_1+Bm_2$, the receiver can
+recover $Am$ by multiplication by $D$. Constants enter once during decoding.
+Extrema and logical conditions use their own merge rules.
+
+When a polynomial needs a nonlinear term, the derivation retains the
+coordinates needed for evaluating it after the merge. It preserves denominator
+guards during cancellation and uses the sign of a denominator before
+reversing or retaining a comparison. If a rewrite cannot be justified, the
+original partial state remains available.
+
+\subsection{Duration and overlapping support}
+\label{sec:support}
+
+Consider a period average of an instant sum over times with a known
+contribution. Suppose one file contributes 2 on $[0,2)$ and another
+contributes 4 on $[1,3)$. The instant sums are 2, 6 and 4 on the three
+unit intervals. The numerator is $2\cdot2+4\cdot2=12$. The denominator
+is the length of $[0,3)$, so the answer is 4. Adding the local durations
+would count the shared interval twice and return 3.
+
+\paragraph{Composition of partial states.}
+Let $m(t)$ contain additive coordinates of an instant aggregate with fixed
+grouping. Suppose its value after pointwise expressions can be written
+\[
+             f(t)=a^\top m(t)+b
+\]
+where it is defined. Write $D$ for that set of times. The rule requires two
+properties. Each weighted coordinate in $a^\top m$ must contribute zero
+outside $D$, and the local supports must satisfy
+$D_{A\uplus B}=D_A\cup D_B$. Examples of the latter include the whole
+window, the times with any contributing row and the times with a known
+value. These follow from nonnegative presence counts. A predicate on the
+global sum is insufficient for such a union.
+
+A worker emits $J_i=\int_W a^\top m_i(t)\,dt$ and its local support.
+Integration means the sum of a constant value times the duration of its
+interval. The receiving worker adds the integrals and unions the supports.
+It computes
+\[
+       J=\sum_i J_i,\qquad d=\Bigl|\bigcup_i D_i\Bigr|,
+       \qquad \int_D f(t)\,dt=J+b\,d.
+\]
+For an average, divide by $d$ when $d>0$. Apply the empty and grouping rules
+in Section~\ref{sec:aggregates}. A separate existence bit preserves a group with
+no defined values when the query requests that distinction.
+
+\paragraph{Proof of the composition rule.} Expand $m(t)=\sum_i m_i(t)$ and use finite additivity of the
+integral. The zero-outside condition allows integration of the linear part
+over $W$. The constant contributes once per unit of the union. Both addition
+and union are associative, so any merge tree gives the same $J$ and $D$.
+When $b=0$ for a sum, support may reduce to an existence bit. An average
+of a constant also needs only a definedness test.
+
+\paragraph{Limits of the rule.}
+A remaining ratio, a product of variable coordinates or a change of grouping
+can invalidate the factorization. A row count can remain positive in a region
+where every value is unknown, so it cannot be integrated under a known-value
+guard without a separate argument. A period maximum of an instant sum also
+fails this test, as the running example shows. Early reduction can start
+the period maximum as soon as the instant sum is complete.
+
+Time exchange requires a partial state satisfying (2).
+The integrated value alone need not determine its slices.

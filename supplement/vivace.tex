@@ -1,0 +1,52 @@
+% Supplementary material. Build from this directory with ./build.sh.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx}
+\usepackage{microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks,bookmarksopen]{hyperref}
+\hypersetup{pdftitle={Vivace: Operator Semantics, State Laws, and Plan Selection},
+ pdfauthor={Woohyeok Park, Taeyoon Kim, Hyunjoon Kim, Kyungyong Lee},
+ pdfsubject={Supplementary material for Vivace: Query Planning for Serverless Interval Analytics}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\emergencystretch=1.5em
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{5pt}
+\newcommand{\nul}{\mathsf{NULL}}
+\newcommand{\Keys}{\mathcal K}
+\newcommand{\final}{\operatorname{finalize}}
+\newcommand{\sel}{\operatorname{select}}
+\newcommand{\res}[2]{{#1}\vert_{#2}}
+\newtheorem*{exactness}{Theorem 4.1 (Exactness of generated plans)}
+
+\begin{document}
+
+\begin{center}
+{\large Supplementary Material\par}
+\medskip
+{\LARGE\bfseries Vivace: Operator Semantics, State Laws,\\[2pt] and Plan Selection\par}
+\medskip
+Woohyeok Park, Taeyoon Kim, Hyunjoon Kim, and Kyungyong Lee
+\end{center}
+
+\noindent
+This supplement to \emph{Vivace: Query Planning for Serverless Interval Analytics}
+gives the operator definitions and the proof of Theorem~4.1, derives the
+row bounds and selection model, and specifies the sampling procedure for Table~5.
+Equations~(1) and~(2) retain their numbers from the paper.
+
+\input{domain}
+\input{states}
+\input{operators}
+\input{planning}
+\appendix
+\input{observations}
+\end{document}

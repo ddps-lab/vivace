@@ -1,0 +1,59 @@
+case,dataset,source,window,query,kind
+q00,SpotLake,AWS,33 mo,S7,instant
+q02,SpotLake,AWS,33 mo,S9,instant
+q04,SpotLake,AWS,33 mo,S8,instant
+q06,SpotLake,AWS,33 mo,S1,non-instant
+q08,SpotLake,AWS,33 mo,S5,non-instant
+q10,SpotLake,AWS,33 mo,S4,non-instant
+q12,SpotLake,AWS,33 mo,S2,non-instant
+q14,SpotLake,AWS,33 mo,S3,non-instant
+q16,SpotLake,AWS,33 mo,S6,instant
+q18,SpotLake,Azure,1 y,S7,instant
+q19,SpotLake,Azure,1 y,S9,instant
+q20,SpotLake,Azure,1 y,S8,instant
+q21,SpotLake,Azure,1 y,S1,non-instant
+q22,SpotLake,Azure,1 y,S5,non-instant
+q23,SpotLake,Azure,1 y,S4,non-instant
+q24,SpotLake,Azure,1 y,S2,non-instant
+q25,SpotLake,Azure,1 y,S3,non-instant
+q26,SpotLake,Azure,1 y,S6,instant
+q27,TPC-BiH,h4,10 y,R2,non-instant
+q28,TPC-BiH,h4,10 y,R3a,instant
+q29,TPC-BiH,h4,10 y,R3b,instant
+q30,TPC-BiH,h4,10 y,R4,non-instant
+q31,TPC-BiH,h4,10 y,R5,join
+q32,TPC-BiH,h4,10 y,R6,join
+q33,TPC-BiH,h16,full,R1,non-instant
+q34,TPC-BiH,h16,10 y,R2,non-instant
+q35,TPC-BiH,h16,10 y,R3a,instant
+q36,TPC-BiH,h16,10 y,R3b,instant
+q37,TPC-BiH,h16,10 y,R4,non-instant
+q38,TPC-BiH,h16,10 y,R5,join
+q39,TPC-BiH,h16,10 y,R6,join
+q40,TPC-BiH,h16,full,R7,non-instant
+q41,TPC-BiH,h8,10 y,R2,non-instant
+q42,TPC-BiH,h8,10 y,R3a,instant
+q43,TPC-BiH,h8,10 y,R3b,instant
+q44,TPC-BiH,h8,10 y,R4,non-instant
+q45,TPC-BiH,h8,10 y,R5,join
+q46,TPC-BiH,h8,10 y,R6,join
+q47,TPC-BiH,h1,full,R1,non-instant
+q48,TPC-BiH,h2,full,R1,non-instant
+q49,TPC-BiH,h4,full,R1,non-instant
+q50,TPC-BiH,h8,full,R1,non-instant
+q51,TPC-BiH,h1,full,R7,non-instant
+q52,TPC-BiH,h2,full,R7,non-instant
+q53,TPC-BiH,h4,full,R7,non-instant
+q54,TPC-BiH,h8,full,R7,non-instant
+q67,TPC-BiH,h1,10 y,R2,non-instant
+q68,TPC-BiH,h1,10 y,R3a,instant
+q69,TPC-BiH,h1,10 y,R3b,instant
+q70,TPC-BiH,h1,10 y,R4,non-instant
+q71,TPC-BiH,h1,10 y,R5,join
+q72,TPC-BiH,h1,10 y,R6,join
+q73,TPC-BiH,h2,10 y,R2,non-instant
+q74,TPC-BiH,h2,10 y,R3a,instant
+q75,TPC-BiH,h2,10 y,R3b,instant
+q76,TPC-BiH,h2,10 y,R4,non-instant
+q77,TPC-BiH,h2,10 y,R5,join
+q78,TPC-BiH,h2,10 y,R6,join

@@ -1,0 +1,213 @@
+\section{Interval-aware plan selection}
+\label{sec:selector}
+
+\subsection{Plan-dependent row bounds}
+\label{sec:bounds}
+
+In Query~Q the February reducer sends one monthly maximum. To find it,
+the reducer builds three rows of the total-value history. The number of
+rows sent therefore accounts for only part of the worker's memory usage.
+
+\paragraph{Interval distribution histograms.}
+An interval $[l,r)$ overlaps a worker's assigned time range $I=[a,b)$
+when $l<b$ and $r>a$. The exact count equals the number of starts before
+$b$ minus the number of ends at or before $a$. Each subtracted interval has
+already started. An interval distribution histogram gives an upper bound
+by including every start that could precede $b$ and subtracting only ends
+that must be at or before $a$.
+
+Suppose January and February share a bin. File 1 has one endpoint in this
+bin, the start on Jan 10. File 2 has three, the start on Jan 15, the end
+on Feb 10 and the start on Feb 20. The bound for February includes the
+two January starts. Distinct endpoint timestamps can give a tighter bound.
+If the \$10 order in File 2 starts on Feb 10 instead, File 2 has three
+endpoints at two distinct timestamps. The two deltas on Feb 10 combine
+into a single delta of $-30+10=-20$.
+
+\paragraph{Rows received, built and sent.}
+For leaf $\ell$, let $E_\ell(I)$ bound the delta records inside $I$.
+For a single group, sum distinct endpoint counts over bins overlapping
+$I$. For multiple groups, sum start and end counts because a single
+timestamp can change several groups. Each of at most $G_\ell$ groups also
+has two boundary rows. The first adds the initial value and the last
+subtracts the final cumulative value. Thus
+$N_{\mathrm{recv}}=\sum_\ell (2G_\ell+E_\ell(I))$.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}Xrrl@{}}
+\toprule
+February reducer & Bound & Actual & Reason\\
+\midrule
+$N_{\mathrm{read}}$ & 0 & 0 & No direct file read\\
+$N_{\mathrm{recv}}$ & 8 & 6 & $(2+1)+(2+3)$ vs.\ $2+4$\\
+$N_{\mathrm{build}}$ & 5 & 3 & One initial value plus at most four changes\\
+$N_{\mathrm{send}}$ & 1 & 1 & One monthly maximum\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+For $G$ merged groups, the reducer builds at most
+$N_{\mathrm{build}}=G+\sum_\ell E_\ell(I)$ rows. Forwarding the full
+history gives $N_{\mathrm{send}}=N_{\mathrm{build}}$. With early reduction
+the reducer sends one maximum per group, so $N_{\mathrm{send}}=G$.
+
+Each leaf reads two orders. At a leaf, summing the row counts of retained
+row groups in the Parquet footers bounds the input rows held in memory
+at once, $N_{\mathrm{read}}$. At the reducer, $N_{\mathrm{recv}}$ instead
+bounds rows received from the leaves.
+
+\subsection{Overlapping interval pairs}
+\label{sec:pairs}
+
+A worker executing a temporal equijoin can build many more rows than it
+sends. In R5 and R6, each version of an order can overlap several balance
+intervals of the same customer. We first bound the overlapping interval
+pairs per customer, then add the bounds for the worker's assigned range.
+
+\paragraph{One join key.}
+Fix a non-null join key $j$ and a common time range. Let $n_L(j)$ and
+$n_R(j)$ count qualifying versions on each input before the join predicate
+is applied. Let $k_L(j)$ count distinct left identities among those versions.
+For R5 and R6 the identities are orders. Versions of one order have disjoint
+validity intervals. The right side has at most one active version of a given
+customer at any instant. Write $J_j$ for the number of overlapping pairs.
+Then, suppressing $j$ on the right,
+\[
+              J_j \le U_j=\min\{n_L n_R,\; n_L+k_L n_R\}.
+\]
+
+\paragraph{Proof of the join bound.} There are at most $n_L n_R$ possible pairs. For the second
+bound, assign each nonempty intersection to the later of its two starts,
+breaking ties in favor of the left start. A left start belongs to at most
+one right interval. At a right start at most one version of each of the
+$k_L$ left identities is active. These assignments account for at most
+$n_L$ and $k_L n_R$ intersections, respectively. Half-open ends exclude
+pairs that merely touch. Filtering may remove matches. Either empty side
+gives the zero product bound.\hfill$\square$
+
+When an identity count is unavailable, assigning a different identity to
+each left row gives a safe fallback. The second argument uses the stated
+non-overlap properties. For a general bag with overlapping versions on both
+sides the product bound still holds.
+
+\paragraph{From join keys to a worker.}
+Catalog registration aligns the two inputs on join-key buckets. For bucket $B$ it
+stores $\sum_{j\in B}U_j$ and the two input row counts. For a worker's assigned key
+range $K$, summing these quantities for all $B$ intersecting $K$ gives
+three upper bounds. If a range boundary cuts a bucket, include it in both
+intersecting ranges for memory admission. This may enlarge the estimates.
+The Executor tests the actual key when routing a row. Time partitioning
+similarly counts only versions that can meet that time range, or uses a
+covering scope when finer counts are unavailable.
+
+\paragraph{Example.} With ten order versions belonging to two orders and six
+balance versions, the two bounds are 60 and 22. A range covering two such
+customers has at most 44 overlapping pairs. A subsequent count can still return one
+scalar. Sizing the join from that scalar would miss the intermediate work.
+
+\subsection{Memory admission and plan selection}
+\label{sec:selection}
+
+\paragraph{Memory requirements.}
+The Metadata-Based Selector uses the four row bounds in Section~\ref{sec:bounds}
+to estimate each worker's memory usage.
+\[
+ \widehat{M}=m_0+c_{\mathrm{read}}N_{\mathrm{read}}
+ +c_{\mathrm{recv}}N_{\mathrm{recv}}
+ +c_{\mathrm{build}}N_{\mathrm{build}}
+ +c_{\mathrm{send}}N_{\mathrm{send}}.
+\]
+Here $m_0$ is the worker's base memory footprint. For each configured memory
+size, Vivace subtracts estimated working memory from peak RSS in calibration
+runs and keeps the largest difference. At each larger memory size, it uses
+at least the preceding value of $m_0$. Each coefficient combines the row width
+derived from column types with per-row processing memory. For example, decoding, merging, constructing the output history and encoding
+use 128, 390, 281 and 150 bytes per row, respectively.
+Joins also require bounds on input rows and overlapping interval pairs.
+When two operators share an invocation, the estimate includes any buffers they hold concurrently.
+
+For allocated memory $M$, memory admission requires $\widehat M\le 0.9M$
+at every worker. The configured memory sizes are 512, 1,024, 1,769, 3,008,
+5,120 and 10,240 MiB. A candidate plan paired with a per-worker memory
+allocation forms an \emph{execution candidate}.
+
+\paragraph{Estimated latency and cost.}
+For a leaf, let $R$ count read rounds, $B$ the compressed bytes read and $N$
+the rows in retained row groups plus output rows. For a worker merging prior
+outputs, $E$ counts rows merged and produced. Let $B'$ count outgoing bytes
+included in the CPU estimate and $X$ the inputs fetched from object storage.
+Unused terms are zero. For $M$ in MiB, let $c=\min(3.73,M/1769)$ and
+$g(M)=1/c$ below one core, $0.05+0.95/c$ otherwise. Worker execution time is estimated as
+\[
+ \tau=t_0 R+\frac{\max(0,B-B_0)}{v}
+      +g(M)\,[w_0+k_b(B+B')+k_rN+k_eE+k_xX].
+\]
+The coefficients in \texttt{time\_form.json} convert bytes, rows and
+requests to seconds. The stage estimate adds dispatch overhead to the
+predicted duration of the slowest worker in each wave. Concurrency limits
+determine how many waves a stage needs.
+
+Estimated latency $\widehat L(p)$ includes execution graph construction,
+the stages of plan $p$ and result reception at the client. Estimated cost
+$\widehat C(p)$ combines function charges with charges for object storage
+and stage coordination.
+
+\paragraph{Plan selection.} Among execution candidates $p\in\mathcal{P}$ that pass
+memory admission, let $L_{\min}=\min_{p\in\mathcal{P}}\widehat L(p)$.
+At latency tolerance $\epsilon$, select the candidate with the lowest
+$\widehat C(p)$ subject to $\widehat L(p)\le(1+\epsilon)L_{\min}$.
+
+\section{Sampling execution candidates}
+\label{sec:sampling}
+
+Table~5 compares Vivace and an oracle on the same measured candidates.
+Each of the 58 configurations specifies a query, an input history and a
+query window. A candidate specifies both the plan and the memory allocation
+for every worker. Two allocations for the same plan can differ in latency
+and cost.
+
+\paragraph{Candidate pool.}
+For each configuration we sampled candidates at the estimated latency
+and cost minima, low-cost alternatives in several latency ranges, and
+alternative partitions. We also drew from a seeded permutation of candidates
+whose estimated latency was at most four times the minimum. The sampling
+procedure in \texttt{study\_checks.py} uses the seed for each configuration
+in \texttt{sampling.csv}.
+
+We included the selections from the latency tolerance sweep in Figure~11b
+and from searches restricted to one partition axis. Counting each candidate
+once per configuration gives 7--15 candidates per configuration and 596 in total.
+
+\begin{center}
+\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Source & New candidates\\
+\midrule
+Selected plans, extrema, alternatives and random samples & 463\\
+Latency tolerance sweep in Figure~11b & 106\\
+Restrictions to one partition axis & 27\\
+\midrule
+Total, with three warm runs each & \textbf{596}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\paragraph{Selection by Oracle L and Oracle C.}
+For each execution candidate take the median of graph construction time
+plus execution time over its three warm runs. Independently take the median
+total cost. Oracle~L and Oracle~C apply the selection rule in Section~\ref{sec:selection} to
+these measured values at the same tolerances as Vivace~L and Vivace~C,
+15\% and 100\%, respectively. Each tolerance is relative to the lowest
+measured latency in that configuration. Totals sum the per-configuration
+medians. P90 uses linear interpolation at index $0.9(n-1)$ starting from zero.
+
+\paragraph{Sensitivity to the candidate pool at h16.}
+For all h16 queries except R6, we estimated latency and cost for 2,229
+execution candidates. Discard $p$ if some $r$ satisfies both
+$\widehat L(p)\ge1.25\widehat L(r)$ and $\widehat C(p)\ge1.25\widehat C(r)$.
+Of the 717 remaining candidates, 55 belong to the original 59. Including the
+other four gives 721 IDs. Forty refer to duplicate execution graphs and
+allocations, leaving 681 distinct graphs. All 14 oracle selections agree
+at the 20\% and 25\% cutoffs.

@@ -1,0 +1,157 @@
+\section{Operator-specific correctness arguments}
+\label{sec:other}
+
+\subsection{Key semijoins, ranking and interval comparisons}
+\label{sec:semijoins}
+
+\paragraph{Key semijoin.}
+A key semijoin keeps all rows of a key $k$ if at least one row for $k$
+satisfies a predicate $f$ within the query window. For the input $h_i$
+assigned to one worker, form the set
+\[
+              U_i=\{k:\exists r\in h_i,\ r.k=k,\ f(r)=\mathrm{true}\}.
+\]
+The complete set of qualifying keys is $\bigcup_i U_i$. Every qualifying
+row belongs to at least one assigned range, and each key in a local set
+has a qualifying row there. For a test involving several keys, gather
+all contributions for each identifier used by the test.
+
+R2 averages the open duration of orders fulfilled in the query window. If an order is open in
+February and is fulfilled in March, a February-only key semijoin loses its
+open duration. A worker can either obtain all qualifying keys before
+filtering or defer the test and keep the rows to which it applies.
+Deferral is valid through operators that preserve the key and prevent one
+key from affecting the result for another. For a per-key sum,
+filtering a whole key commutes with summing within that key. For a global
+sum it generally fails. A plan must therefore apply a deferred key semijoin
+before a global sum or before returning the result.
+
+\paragraph{Instant and global top-$k$.}
+Fix an instant and use the requested score direction followed by a deterministic
+order of candidate keys. Exclude unknown scores. Let $T_k(B)$ keep the first $k$
+eligible rows of bag $B$. For a disjoint partition by candidate key,
+\[
+      T_k\Bigl(\biguplus_i B_i\Bigr)
+        =T_k\Bigl(\biguplus_i T_k(B_i)\Bigr).
+\]
+Every discarded row has at least $k$ preceding rows in its own partition.
+They also precede it globally. Conversely all global winners remain available.
+Compute final ranks after merging. Apply this rule at each instant for
+instant top-$k$ or once to completed scalar rows for global top-$k$.
+All scores must be complete, and equal scores must be ordered consistently.
+A request to return every tie would need another rule.
+
+\paragraph{Comparison with the preceding interval.}
+A change event occurs at an interior instant $t$ when two consecutive
+intervals of the same key meet and the selected column values differ,
+using null-safe equality. An artificial split of an unchanged interval
+produces no event. A gap also produces no event. At a partition boundary,
+a leaf reads the preceding interval or defers the comparison until that
+interval is available. Only the worker whose assigned range contains $t$
+for that key emits the event. The preceding interval supplies context only.
+Thus each event occurs exactly once, as in an unpartitioned execution.
+
+\paragraph{Example (R7).} A part--supplier pair has a supply cost of 100 cents on $[0,10)$ and $[10,20)$, then
+200 cents on $[20,30)$. The supply cost increase must report $[10,20)$ as its
+preceding interval. R7 keeps the original start and end as columns. The
+first two rows differ in those fields. A physical split changes only the
+interval covered and preserves the original timestamps.
+
+\subsection{Temporal joins}
+\label{sec:joins}
+
+\paragraph{Temporal equijoin.}
+For a pair with equal non-null join keys and intervals $[l_1,r_1)$,
+$[l_2,r_2)$, set $a=\max(l_1,l_2)$ and $b=\min(r_1,r_2)$. Emit the joined
+row on $[a,b)$ exactly when $a<b$. Both rows are valid at $t$ if
+and only if $a\le t<b$. The open right endpoint excludes pairs that
+merely touch. The join preserves the multiplicity of each matching pair
+subject to the declared output key and history constraints.
+
+With \emph{key-range exchange}, both rows meet at the worker assigned the
+range containing the join key. With matching time partitions, leaves within
+each period cover disjoint key ranges of the left input and share the right
+input for that period. The left row determines which leaf produces the
+match at $t$. Thus each match contributes once at each instant, including
+the start of a period. A match spanning two periods contributes on disjoint
+time ranges. R5 merges sets of qualifying order IDs before counting.
+In R6, two qualifying orders of the same value both contribute to the sum.
+
+\paragraph{Temporal join with a reference row.}
+At each instant, find the unique valid row for the reference key. An absent reference or an unknown
+reference value yields no joined rows for that instant. Vivace rejects ambiguous
+reference keys. With one defined reference, copying the value
+to each valid candidate row gives the requested temporal join.
+S7 then counts candidate keys priced below the reference key.
+
+\paragraph{Interval-timestamp join.}
+An event at $t$ contributes to each matching interval
+with $l\le t<r$. The assigned time range containing $t$ determines the period.
+At its boundary, the ending interval excludes the event and the starting
+interval includes it. Each matching pair must be co-located.
+Multiple equal events remain separate contributions.
+
+\paragraph{Groupjoin over a coalesced interval.}
+Suppose a left row lasts from day 0 to day 2 and two matching sales of
+values 1 and 2 occur in different daily pieces. The requested total for
+the entire interval is 3. Two separate daily totals would change the answer.
+
+First coalesce adjacent left intervals with the same key and column values.
+Each worker keeps its portion of the coalesced interval and a partial state
+over matching events, even when the state is empty. Adjacent portions have
+disjoint event contributions. Merge their partial states by (1) and join the
+intervals before finalization. A gap or a change in the left row's values
+starts a new interval. Keeping an empty portion is essential because it can
+connect two portions that both contain events. Apply any test on the presence
+of matching events only after completion. The result equals aggregation over
+the event bag of each coalesced left interval.
+
+\section{Correctness of generated plans}
+\label{sec:proof}
+
+\begin{exactness}
+Let \(q\) be a supported query, \(H\) an input history immutable during execution, and \(W\) a query window. For any generated plan \(P\), suppose each worker reads its assigned inputs without omission and terminates normally. Under exact arithmetic, the output \(Y\) of \(P\) satisfies
+\[
+\operatorname{canonical}(Y)=\operatorname{canonical}(q(H,W)).
+\]
+
+\end{exactness}
+
+\begin{proof}
+
+We induct on the merge tree, then on the steps that extend a partial plan
+at each node. Each partial plan produces the exact output or partial state
+specified by its interface on its assigned range. The interface identifies
+the completed operators and any partial state forwarded to the parent.
+The partial state retains the group, output domain and conditions needed
+for finalization. A deferred key semijoin retains the qualifying keys until
+its input is complete (Section~\ref{sec:semijoins}).
+
+\paragraph{Leaf initialization in \textsc{Search}.} The plan partitions $\Keys\times W$ into disjoint ranges.
+Clipping to half-open ranges assigns every instant of each primary row and
+every event occurrence to one range. A preceding interval read for a
+comparison supplies context. The worker assigned the key and timestamp produces the event. Under time exchange, (2) makes each slice equivalent
+to the state computed directly for its range. One physical leaf worker can
+supply several slices, each a logical leaf.
+
+\paragraph{Merge in \textsc{Search}.} The children partition the parent's range and expose matching
+interfaces. Each merge uses one result from each child, even if a function invocation is repeated. By induction,
+completed outputs over disjoint assigned ranges combine by bag union.
+Partial states combine by (1). The merged input thus satisfies the same invariant
+on the parent range.
+
+\paragraph{Operator placement in \textsc{Expand}.} Selection and projection distribute over bag union.
+Whenever a join is placed, the rules in Section~\ref{sec:joins} supply
+each match once per instant, even when leaves share the right input for a
+period. A worker can build a partial state for a supported operator from
+its assigned input. It can complete that operator only when it meets the
+completion requirement and the input conditions in Section~\ref{sec:requirements}. Direct evaluation
+or finalization by (1) then gives the required output. Forming the next
+operator's partial state on that output justifies early reduction. Each retained
+extension preserves the invariant, including after pruning.
+
+\paragraph{Root.} The root covers $\Keys\times W$, completes $q$ and applies
+every deferred test. The snapshots agree at every instant, and events and
+scalar rows agree as bags. The uniqueness argument in
+Section~\ref{sec:histories} gives the claimed equality.
+\end{proof}

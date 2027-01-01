@@ -1,0 +1,30 @@
+def join_requests(source, query, *, rules=RULES, lefts=None):
+    """Every contract the planner prices for a query, in the existing pool's order.
+
+    `lefts`: the producer manifests from the left original's histogram document
+    (`join_producer_ranges`); without them the footer cuts of the left original.
+    """
+    contract, manifests = source['contract'], source['manifests']
+    if lefts:
+        manifests = dict(manifests, left=lefts)
+    timed = any(op.kind == 'at' for op in query.ops)
+    count = lambda manifest: len(manifest['ranges'])
+
+    def request(left, right, parts, kind, label='raw'):
+        made = {**contract, 'left_manifests': [left], 'right_manifests': [right], 'time_parts': [parts],
+                'exchange_kinds': [kind]}
+        if label != 'raw':
+            made['label'] = label
+        return made
+    found = []
+    for label, rights in join_key_ranges(source):
+        for left in manifests['left']:
+            for right in rights:
+                found.append(request(left, right, 1, 'range', label))
+                if (timed and count(left) >= rules.join_time_min_left and count(right) >= rules.join_time_min_right):
+                    found += [request(left, right, parts, 'range', label) for parts in rules.join_time_parts]
+    if not timed:
+        right = next(m for m in manifests['right'] if count(m) == rules.broadcast_right)
+        found += [request(left, right, 1, 'broadcast') for left in manifests['left']]
+    found += [request(left, right, parts, kind) for left, right, parts, kind in source['extras']]
+    return found

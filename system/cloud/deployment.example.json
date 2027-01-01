@@ -1,0 +1,25 @@
+{
+  "region": "us-west-2",
+  "zone_id": "usw2-az1",
+  "source_bucket": "example-vivace-inputs",
+  "exchange_bucket": "example-vivace-exchange--usw2-az1--x-s3",
+  "prefix": "vivace/study",
+  "table": "example-vivace-jobs",
+  "queue_url": "https://sqs.us-west-2.amazonaws.com/ACCOUNT_ID/example-vivace-failures",
+  "functions": {
+    "512": "example-vivace-512",
+    "1024": "example-vivace-1024",
+    "1769": "example-vivace-1769",
+    "3008": "example-vivace-3008",
+    "5120": "example-vivace-5120",
+    "10240": "example-vivace-10240"
+  },
+  "versions": {
+    "512": "1",
+    "1024": "1",
+    "1769": "1",
+    "3008": "1",
+    "5120": "1",
+    "10240": "1"
+  }
+}
